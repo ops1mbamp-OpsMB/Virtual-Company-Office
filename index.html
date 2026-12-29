@@ -2818,5 +2818,126 @@
 
     window.addEventListener("load", () => setTimeout(v81RenderExtensions, 400));
   </script>
+  <script id="patch-broadcast-all-hands">
+(function () {
+  // Status default: aktifkan Broadcast ke semua 14 karyawan
+  window.BROADCAST_ALL_HANDS = true;
+  window.AUTO_BYPASS_HITL = false; // Ubah ke true jika ingin melewati persetujuan risiko saat uji coba
+
+  // 1. Tambahkan kontrol toggle kecil di pojok kanan bawah
+  function mountBroadcastToggle() {
+    if (document.getElementById('broadcast-toggle-panel')) return;
+    const panel = document.createElement('div');
+    panel.id = 'broadcast-toggle-panel';
+    panel.style.cssText = `
+      position: fixed; bottom: 16px; right: 16px; z-index: 9999;
+      background: rgba(15, 23, 42, 0.92); color: #e2e8f0;
+      border: 1px solid #38bdf8; border-radius: 10px;
+      padding: 10px 14px; font-family: sans-serif; font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4); display: flex; gap: 10px; align-items: center;
+    `;
+    panel.innerHTML = `
+      <label style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+        <input type="checkbox" id="chk-broadcast-all" checked />
+        <span><strong>Broadcast 14 Staf</strong></span>
+      </label>
+      <label style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+        <input type="checkbox" id="chk-bypass-hitl" />
+        <span>Auto-Approve HITL</span>
+      </label>
+    `;
+    document.body.appendChild(panel);
+
+    document.getElementById('chk-broadcast-all').addEventListener('change', (e) => {
+      window.BROADCAST_ALL_HANDS = e.target.checked;
+    });
+    document.getElementById('chk-bypass-hitl').addEventListener('change', (e) => {
+      window.AUTO_BYPASS_HITL = e.target.checked;
+    });
+  }
+
+  // 2. Fungsi pembantu untuk mengirim perintah ke seluruh staf yang tersedia di state aplikasi
+  function broadcastCommandToAll(commandText) {
+    const staffList =
+      window.EMPLOYEES ||
+      window.employees ||
+      window.STATE?.employees ||
+      window.appState?.employees ||
+      [];
+
+    if (!Array.isArray(staffList) || staffList.length === 0) {
+      console.warn('[Broadcast Patch] Daftar karyawan tidak ditemukan di scope global.');
+      return;
+    }
+
+    const now = new Date().toLocaleTimeString('id-ID');
+
+    staffList.forEach((emp) => {
+      // Tandai staf sedang mengerjakan perintah
+      emp.status = 'In Progress';
+      emp.currentTask = commandText;
+      emp.lastCommand = commandText;
+      emp.progress = Math.min(100, Math.max(emp.progress || 0, 5));
+      emp.updatedAt = now;
+
+      // Jika ada daftar tugas di masing-masing karyawan, tambahkan
+      if (Array.isArray(emp.tasks)) {
+        emp.tasks.unshift({
+          title: commandText,
+          status: 'In Progress',
+          progress: 5,
+          createdAt: now
+        });
+      }
+    });
+
+    // Jika aplikasi punya fungsi render ulang, panggil agar tampilan langsung update
+    ['renderAll', 'renderDashboard', 'renderEmployees', 'renderSLA', 'updateUI'].forEach((fn) => {
+      if (typeof window[fn] === 'function') {
+        try { window[fn](); } catch (e) {}
+      }
+    });
+
+    // Jika Auto-Approve HITL aktif, otomatis klik tombol Setujui yang muncul
+    if (window.AUTO_BYPASS_HITL) {
+      setTimeout(() => {
+        document.querySelectorAll('button').forEach((btn) => {
+          const txt = (btn.innerText || '').trim().toLowerCase();
+          if (txt === 'setujui' || txt === 'approve') {
+            btn.click();
+          }
+        });
+      }, 300);
+    }
+
+    console.log(`[Broadcast Patch] Perintah "${commandText}" dikirim ke ${staffList.length} karyawan.`);
+  }
+
+  // 3. Kaitkan ke tombol "Kirim Perintah" di CEO Command Dispatch
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const label = (btn.innerText || '').trim().toLowerCase();
+
+    if (label.includes('kirim perintah') && window.BROADCAST_ALL_HANDS) {
+      // Ambil teks perintah dari input/textarea terdekat
+      const input =
+        document.querySelector('textarea') ||
+        document.querySelector('input[type="text"]');
+      const commandText = input ? input.value.trim() : 'Instruksi CEO (Broadcast)';
+      if (!commandText) return;
+
+      // Beri jeda singkat agar handler asli selesai dulu, lalu broadcast ke semua staf
+      setTimeout(() => broadcastCommandToAll(commandText), 150);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBroadcastToggle);
+  } else {
+    mountBroadcastToggle();
+  }
+})();
+</script>
 </body>
 </html>
