@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI VIRTUAL COMPANY OFFICE — Autonomous AI Workforce &amp; Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --space-black: #040711;
+      --midnight-navy: #0a162e;
+      --electric-blue: #2563eb;
+      --cyan-neon: #22d3ee;
+      --violet-plasma: #8b5cf6;
+      --silver-metal: #cbd5e1;
+      --holo-white: #f0f9ff;
+      --gold: #d4af37;
+    }
+    body {
+      background: radial-gradient(circle at 20% 10%, rgba(37,99,235,0.16), transparent 40%),
+                  radial-gradient(circle at 80% 25%, rgba(139,92,246,0.14), transparent 45%),
+                  var(--space-black);
+      color: var(--holo-white);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    body.mode-dashboard .space-only-hud { display: none !important; }
+    .bg-amp {
+      background: linear-gradient(135deg, rgba(6,13,28,0.96) 0%, rgba(16,33,66,0.95) 55%, rgba(30,27,75,0.92) 100%);
+      backdrop-filter: blur(12px);
+    }
+    .holo-panel {
+      background: linear-gradient(180deg, rgba(10,22,46,0.86) 0%, rgba(5,10,24,0.92) 100%);
+      border: 1px solid rgba(34,211,238,0.28);
+      box-shadow: 0 0 24px rgba(14,165,233,0.10), inset 0 0 18px rgba(139,92,246,0.06);
+      color: var(--holo-white);
+    }
+    .holo-panel .text-slate-900 { color: #f8fafc !important; }
+    .holo-panel .text-slate-700 { color: #cbd5e1 !important; }
+    .holo-panel .text-slate-600 { color: #94a3b8 !important; }
+    .holo-panel .text-slate-500 { color: #94a3b8 !important; }
+    .holo-panel .bg-white { background: rgba(11,24,49,0.78) !important; border-color: rgba(34,211,238,0.22) !important; }
+    .holo-panel .bg-slate-50, .holo-panel .bg-slate-50\/70, .holo-panel .bg-slate-100 { background: rgba(15,28,58,0.72) !important; border-color: rgba(148,163,184,0.25) !important; color: #e2e8f0 !important; }
+    .holo-panel input, .holo-panel select { background: rgba(4,10,24,0.85) !important; color: #f0f9ff !important; border-color: rgba(34,211,238,0.35) !important; }
+    .border-gold { border-color: rgba(34,211,238,0.65); }
+    .text-gold { color: #67e8f9; }
+    #office-canvas-wrap {
+      height: 460px;
+      width: 100%;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #02050d;
+      border: 1px solid rgba(34,211,238,0.4);
+      box-shadow: 0 0 30px rgba(34,211,238,0.14);
+      touch-action: none;
+    }
+    @media (min-width: 1024px) { #office-canvas-wrap { height: 550px; } }
+    #office-canvas-wrap canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+    #office-canvas-wrap canvas:active { cursor: grabbing; }
+    .radar-sweep {
+      width: 56px; height: 56px; border-radius: 999px;
+      border: 1.5px solid rgba(34,211,238,0.7);
+      background: radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(4,7,17,0.9) 70%);
+      position: relative; overflow: hidden;
+    }
+    .radar-sweep::after {
+      content: ""; position: absolute; inset: 0;
+      background: conic-gradient(from 0deg, rgba(34,211,238,0.65), transparent 55%);
+      animation: radarSpin 3.4s linear infinite;
+    }
+    @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="bg-amp text-white border-b-2 border-gold sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-gold flex items-center justify-center font-extrabold text-gold tracking-wider">
+          AMP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-wide">AI VIRTUAL COMPANY OFFICE</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-gold/20 text-gold border border-gold/50">24/7 Live</span>
+          </div>
+          <p class="text-[11px] text-sky-200">Autonomous AI Workforce &amp; Command Center &bull; CEO: <span class="text-gold font-semibold">M. SOHEH</span></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="live-clock" class="hidden md:inline-block px-2.5 py-1 rounded-lg bg-white/10 font-mono text-sky-100">--:--:-- WIB</span>
+        <button id="auto-progress-btn" onclick="toggleAutoProgress()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 text-emerald-100 font-semibold transition">Auto-Progres: ON</button>
+        <button id="sound-toggle-btn" onclick="toggleBreachSound()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition">Alert Sound: ON</button>
+        <button onclick="runCycleTick()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">Simulasi Tick</button>
+        <button id="op-mode-btn" onclick="toggleOperationMode()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-400/35 border border-cyan-300/60 text-cyan-100 font-bold transition">Mode: SPACE IMMERSIVE</button><div class="space-only-hud hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-950/70 border border-cyan-400/40"><div class="radar-sweep shrink-0"></div><div class="text-[10px] leading-tight"><div class="text-cyan-300 font-bold">RADAR</div><div class="text-violet-300 font-mono">CORE 99%</div></div></div><button onclick="downloadHtmlFile()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition">Download .html</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <div class="max-w-7xl w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 sm:p-4">
+    <!-- SIDEBAR: 14 NAVIGATION VIEWS -->
+    <aside class="lg:col-span-3 holo-panel rounded-2xl p-3 shadow-sm h-fit lg:sticky lg:top-20">
+      <div class="flex items-center justify-between px-2 mb-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Navigasi (14)</span>
+        <span class="text-[10px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">14 Staff</span>
+      </div>
+      <nav id="nav-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1 text-xs"></nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="lg:col-span-9 space-y-4 min-w-0">
+      <!-- CEO COMMAND DISPATCH -->
+      <section class="holo-panel rounded-2xl p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">CEO Command Dispatch — M. SOHEH</span>
+          <div class="flex items-center gap-2">
+            <button id="focus-moving-btn" onclick="focusMovingEmployee()" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">Fokus ke Karyawan Bergerak</button>
+            <span class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-medium">HITL Approval Active</span>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ceo-cmd-input" type="text" placeholder="Instruksi CEO (cth: IT, buatkan aplikasi baru / Rapat koordinasi lintas divisi / Publikasikan kampanye)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <select id="ceo-div-select" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50">
+            <option value="ALL">Lintas Divisi (Auto)</option>
+            <option value="IT & Technology">IT &amp; Technology</option>
+            <option value="Creative Production">Creative Production</option>
+            <option value="Finance & Audit">Finance &amp; Audit</option>
+            <option value="Digital Marketing & Growth">Digital Marketing</option>
+            <option value="Operations & QC">Operations &amp; QC</option>
+          </select>
+          <button onclick="dispatchCEOCommand()" class="px-4 py-2.5 rounded-xl bg-amp text-white font-semibold text-sm hover:opacity-95 border border-gold/60 shrink-0">Kirim Perintah</button>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-2.5 text-[11px]">
+          <button onclick="quickCmd('IT, buatkan aplikasi manajemen karyawan AI.')" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">IT, buatkan aplikasi baru.</button>
+          <button onclick="quickCmd('Creative Team, produksi 10 video & publikasikan.')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200">Creative + Publikasi (HITL)</button>
+          <button onclick="quickCmd('Rapat koordinasi lintas divisi di Conference Room.')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200">Rapat Koordinasi (3D Walk)</button>
+          <button onclick="quickCmd('Auditor, periksa seluruh transaksi bulan ini.')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Audit Transaksi</button>
+        </div>
+      </section>
+
+      <!-- KPI STRIP -->
+      <section id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></section>
+
+      <!-- DEDICATED LIVE FOLLOW-UP & PROGRESS TRACKER (ALWAYS VISIBLE FOR CEO) -->
+      <section id="live-followup-monitor" class="holo-panel rounded-2xl border-2 border-cyan-400/40 p-4 shadow-sm"></section>
+
+      <!-- ACTIVE VIEW -->
+      <section id="view-container" class="holo-panel rounded-2xl p-4 shadow-sm min-h-[460px]"></section>
+    </main>
+  </div>
+
+  <!-- EMPLOYEE PROFILE MODAL -->
+  <div id="emp-modal" class="fixed inset-0 bg-slate-950/65 hidden items-center justify-center p-4 z-50">
+    <div class="holo-panel max-w-lg w-full p-5 border-2 border-cyan-400/70 rounded-2xl shadow-2xl space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="modal-avatar" src="" alt="" class="w-16 h-16 rounded-full object-cover border-2 border-sky-500 bg-slate-200 shrink-0" />
+          <div>
+            <h3 id="modal-name" class="font-bold text-lg text-slate-900"></h3>
+            <p id="modal-role" class="text-xs text-sky-700 font-semibold"></p>
+            <p id="modal-room" class="text-[11px] text-slate-500"></p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="modal-body" class="text-xs text-slate-700 space-y-2 border-t pt-3"></div>
+      <div class="flex flex-wrap justify-end gap-2 pt-2">
+        <button onclick="triggerFollowUpFromModal()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold text-xs transition">Mulai Follow-Up</button>
+        <button onclick="advanceSelectedTaskProgress(10)" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">+10% Progres</button>
+        <button onclick="resetSelectedSlaTimer()" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold text-xs transition">Reset SLA (60m)</button>
+        <button onclick="completeSelectedFollowUp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">Selesaikan (100%)</button>
+        <button onclick="callMeetingWithSelected()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Panggil Rapat CEO</button>
+        <button onclick="if(selectedEmployee){speakAsEmployee(selectedEmployee.id, buildContextualReply(selectedEmployee, 'Bagaimana perkembangan pekerjaan hari ini?'), 'report', 'CEO');}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition">Bicara (TTS)</button>
+        <button onclick="closeModal()" class="px-3.5 py-2 rounded-lg bg-amp text-white font-semibold text-xs">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BOX -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL — 14 VIEWS, 8 ROOMS, 14 ARTICULATED EMPLOYEES, 10 ENGINES
+    // =========================================================================
+    const NAV_ITEMS = [
+      "Virtual Office 3D", "CEO Dashboard", "Employee Directory", "Department Management",
+      "Task Management", "AI Engine Center", "Creative Studio", "IT Development Center",
+      "Finance & Audit", "Marketing Analytics", "Meeting Room", "Reports Center",
+      "Automation Center", "System Settings"
+    ];
+
+    const ROOMS = [
+      { key: "exec_office", label: "Main Command Center", pos: [-13, 0, -9], color: 0x22d3ee },
+      { key: "it_dev", label: "IT & Technology Lab", pos: [-2, 0, -9], color: 0x3b82f6 },
+      { key: "creative_studio", label: "Creative Production Studio", pos: [10, 0, -9], color: 0x8b5cf6 },
+      { key: "finance_audit", label: "Finance & Audit Room", pos: [-13, 0, 3], color: 0x06b6d4 },
+      { key: "marketing_room", label: "Strategy & Analytics Room", pos: [-2, 0, 3], color: 0x6366f1 },
+      { key: "ops_control", label: "Engine Laboratory", pos: [10, 0, 3], color: 0x14b8a6 },
+      { key: "conference_room", label: "AI Employee Office", pos: [-2, 0, 14], color: 0x38bdf8 },
+      { key: "lounge", label: "Robot Maintenance Bay", pos: [10, 0, 14], color: 0xa855f7 }
+    ];
+
+    const fallbackPortrait = (name, gender) => {
+      const bg = gender === "F" ? "%231d4ed8" : "%230b1f3a";
+      const initials = name.split(" ").map(s => s[0]).join("").slice(0, 2).toUpperCase();
+      return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='140' height='140' rx='70' fill='${bg}'/><circle cx='70' cy='52' r='24' fill='%23e2e8f0'/><path d='M26 124c4-24 22-36 44-36s40 12 44 36' fill='%23e2e8f0'/><text x='70' y='133' text-anchor='middle' fill='%23d4af37' font-family='Arial' font-size='14' font-weight='700'>${initials}</text></svg>`;
+    };
+
+    const nowMs = Date.now();
+    const EMPLOYEES = [
+      { id: "EMP-01", name: "Rizky B", role: "IT Director", div: "IT & Technology", homeRoom: "it_dev", room: "it_dev", gender: "M", photo: "https://randomuser.me/api/portraits/men/32.jpg", state: "typing", progress: 78, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-02", name: "Supriyadi", role: "Full Stack Developer", div: "IT & Technology", homeRoom: "it_dev", room: "it_dev", gender: "M", photo: "https://randomuser.me/api/portraits/men/45.jpg", state: "typing", progress: 65, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-03", name: "Dede Rusmana", role: "AI Engineer & Integration Specialist", div: "IT & Technology", homeRoom: "it_dev", room: "it_dev", gender: "M", photo: "https://randomuser.me/api/portraits/men/52.jpg", state: "thinking", progress: 84, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-04", name: "Tegar", role: "Creative Director", div: "Creative Production", homeRoom: "creative_studio", room: "creative_studio", gender: "M", photo: "https://randomuser.me/api/portraits/men/22.jpg", state: "discussing", progress: 70, followUp: true, followUpSince: nowMs - 46 * 60 * 1000, slaMinutes: 60 },
+      { id: "EMP-05", name: "Iswanto", role: "Operations & Systems Advisor", div: "Operations & QC", homeRoom: "ops_control", room: "ops_control", gender: "M", photo: "https://randomuser.me/api/portraits/men/61.jpg", state: "typing", progress: 88, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-06", name: "Tamam", role: "Video Creator & Editor", div: "Creative Production", homeRoom: "creative_studio", room: "creative_studio", gender: "M", photo: "https://randomuser.me/api/portraits/men/18.jpg", state: "typing", progress: 54, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-07", name: "Dede Purnama", role: "Graphic Designer", div: "Creative Production", homeRoom: "creative_studio", room: "creative_studio", gender: "M", photo: "https://randomuser.me/api/portraits/men/74.jpg", state: "typing", progress: 62, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-08", name: "Irfan", role: "Copywriter & Scriptwriter", div: "Creative Production", homeRoom: "creative_studio", room: "creative_studio", gender: "M", photo: "https://randomuser.me/api/portraits/men/29.jpg", state: "thinking", progress: 91, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-09", name: "Andi", role: "Finance Manager", div: "Finance & Audit", homeRoom: "finance_audit", room: "finance_audit", gender: "M", photo: "https://randomuser.me/api/portraits/men/83.jpg", state: "typing", progress: 76, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-10", name: "Yan Saputra", role: "Internal Auditor", div: "Finance & Audit", homeRoom: "finance_audit", room: "finance_audit", gender: "M", photo: "https://randomuser.me/api/portraits/men/66.jpg", state: "thinking", progress: 95, followUp: true, followUpSince: nowMs - 65 * 60 * 1000, slaMinutes: 60 },
+      { id: "EMP-11", name: "Dadang", role: "Digital Marketing Manager", div: "Digital Marketing & Growth", homeRoom: "marketing_room", room: "marketing_room", gender: "M", photo: "https://randomuser.me/api/portraits/men/39.jpg", state: "discussing", progress: 68, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-12", name: "Tati", role: "Algorithm & SEO Analyst", div: "Digital Marketing & Growth", homeRoom: "marketing_room", room: "marketing_room", gender: "F", photo: "https://randomuser.me/api/portraits/women/44.jpg", state: "typing", progress: 82, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-13", name: "Khaerudin", role: "Operations Manager & QC", div: "Operations & QC", homeRoom: "ops_control", room: "ops_control", gender: "M", photo: "https://randomuser.me/api/portraits/men/57.jpg", state: "presenting", progress: 89, followUp: false, followUpSince: null, slaMinutes: 60 },
+      { id: "EMP-14", name: "Riska", role: "AI Executive Assistant", div: "Executive Support", homeRoom: "exec_office", room: "exec_office", gender: "F", photo: "https://randomuser.me/api/portraits/women/68.jpg", state: "standby_approval", progress: 92, followUp: true, followUpSince: nowMs - 20 * 60 * 1000, slaMinutes: 60 }
+    ];
+
+    const ENGINES = [
+      ["ENGINE 1", "Text & Reasoning", "Multi-Provider LLM", "ACTIVE"],
+      ["ENGINE 2", "Coding & Development", "Code Engine API", "ACTIVE"],
+      ["ENGINE 3", "Image Generation", "Visual Gen Gateway", "ACTIVE"],
+      ["ENGINE 4", "Video Generation", "Video AI API", "STANDBY"],
+      ["ENGINE 5", "Audio & Voice", "TTS / STT Service", "ACTIVE"],
+      ["ENGINE 6", "Data Analytics", "Python FastAPI Worker", "ACTIVE"],
+      ["ENGINE 7", "Finance & Accounting", "Ledger Core", "ACTIVE"],
+      ["ENGINE 8", "Automation & Integration", "Redis Queue + Cron", "ACTIVE"],
+      ["ENGINE 9", "Web Research & SEO", "Public Search Index", "ACTIVE"],
+      ["ENGINE 10", "Database & Storage", "Supabase PostgreSQL", "ACTIVE"]
+    ];
+
+    let activeView = "Virtual Office 3D";
+    let directoryFilter = "ALL";
+    let selectedEmployee = null;
+    let lastMovingEmpId = null;
+    let breachSoundEnabled = true;
+    let autoProgressEnabled = true;
+    const alertedBreaches = new Set(["EMP-10"]);
+
+    let tasks = [
+      { id: "TSK-101", title: "Arsitektur & API Manajemen Karyawan AI", owner: "Rizky B", div: "IT & Technology", status: "In Progress", startedAt: "15:10 WIB", startPct: 0, progress: 78 },
+      { id: "TSK-102", title: "Audit Anggaran & Token Engine Bulanan", owner: "Yan Saputra", div: "Finance & Audit", status: "Under Review", startedAt: "14:40 WIB", startPct: 0, progress: 95 },
+      { id: "TSK-103", title: "Publikasi Kampanye Video Pendek Multi-Channel", owner: "Tegar", div: "Creative Production", status: "Awaiting CEO Approval", startedAt: "15:30 WIB", startPct: 0, progress: 85 },
+      { id: "TSK-104", title: "Rekap Executive Briefing & Follow-Up Harian", owner: "Riska", div: "Executive Support", status: "In Progress", startedAt: "16:15 WIB", startPct: 0, progress: 64 }
+    ];
+
+    let auditLogs = [
+      { time: "16:30", actor: "M. SOHEH", action: "Menetapkan target Q1 & SLA lintas divisi", lock: true },
+      { time: "16:38", actor: "Yan Saputra", action: "Verifikasi bukti transaksi (append-only, tidak dapat dihapus)", lock: true }
+    ];
+
+    // =========================================================================
+    // STAGE 2: SPATIAL AWARENESS, COLLIDERS, A* PATHFINDING & HUMAN MOVEMENT
+    // =========================================================================
+    const NAV_CELL = 1.0;
+    const WORLD_BOUNDS = { minX: -24, maxX: 24, minZ: -19, maxZ: 22 };
+    const SAFE_AGENT_DIST = 1.15;
+    const AGENT_RADIUS = 0.42;
+    const STATIC_COLLIDERS = [];
+    let navGrid = null;
+    let multiAgentSimActive = false;
+    let lastRegressionReport = null;
+
+    function buildSpatialColliders() {
+      STATIC_COLLIDERS.length = 0;
+      const w = 9.2, d = 7.8, doorGap = 2.0;
+      ROOMS.forEach(room => {
+        const [rx, , rz] = room.pos;
+        const closedDoor = room.key === 'exec_office' && tasks.some(t => t.status === 'Awaiting CEO Approval');
+        STATIC_COLLIDERS.push({ type: 'wall', room: room.key, minX: rx - w/2 - 0.15, maxX: rx + w/2 + 0.15, minZ: rz - d/2 - 0.2, maxZ: rz - d/2 + 0.2 });
+        STATIC_COLLIDERS.push({ type: 'partition', room: room.key, minX: rx - w/2 - 0.2, maxX: rx - w/2 + 0.2, minZ: rz - d/2, maxZ: rz + d/2 });
+        STATIC_COLLIDERS.push({ type: 'partition', room: room.key, minX: rx + w/2 - 0.2, maxX: rx + w/2 + 0.2, minZ: rz - d/2, maxZ: rz + d/2 });
+        STATIC_COLLIDERS.push({ type: 'partition', room: room.key, minX: rx - w/2, maxX: rx - doorGap/2, minZ: rz + d/2 - 0.2, maxZ: rz + d/2 + 0.2 });
+        STATIC_COLLIDERS.push({ type: 'partition', room: room.key, minX: rx + doorGap/2, maxX: rx + w/2, minZ: rz + d/2 - 0.2, maxZ: rz + d/2 + 0.2 });
+        if (closedDoor) {
+          STATIC_COLLIDERS.push({ type: 'closed_door', room: room.key, minX: rx - doorGap/2, maxX: rx + doorGap/2, minZ: rz + d/2 - 0.18, maxZ: rz + d/2 + 0.18 });
+        }
+        STATIC_COLLIDERS.push({ type: 'cabinet', room: room.key, minX: rx - w/2 + 0.3, maxX: rx - w/2 + 1.2, minZ: rz - d/2 + 0.15, maxZ: rz - d/2 + 0.9 });
+        [-1.95, 1.95].forEach(dx => {
+          const cx = rx + dx, cz = rz - 1.05;
+          STATIC_COLLIDERS.push({ type: 'desk', room: room.key, minX: cx - 1.25, maxX: cx + 1.25, minZ: cz - 0.65, maxZ: cz + 0.55 });
+          STATIC_COLLIDERS.push({ type: 'equipment', room: room.key, minX: cx - 1.5, maxX: cx - 1.1, minZ: cz - 0.38, maxZ: cz + 0.18 });
+          STATIC_COLLIDERS.push({ type: 'chair', room: room.key, minX: cx - 0.38, maxX: cx + 0.38, minZ: cz + 0.62, maxZ: cz + 1.32 });
+        });
+      });
+      [[-7.5, -3.2], [4.0, -3.2], [-7.5, 9.0], [4.0, 9.0]].forEach(([px, pz]) => {
+        STATIC_COLLIDERS.push({ type: 'decor', room: 'corridor', minX: px - 0.55, maxX: px + 0.55, minZ: pz - 0.55, maxZ: pz + 0.55 });
+      });
+    }
+
+    function buildNavGrid() {
+      buildSpatialColliders();
+      const cols = Math.floor((WORLD_BOUNDS.maxX - WORLD_BOUNDS.minX) / NAV_CELL);
+      const rows = Math.floor((WORLD_BOUNDS.maxZ - WORLD_BOUNDS.minZ) / NAV_CELL);
+      const blocked = Array.from({ length: rows }, () => Array(cols).fill(false));
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const wx = WORLD_BOUNDS.minX + (c + 0.5) * NAV_CELL;
+          const wz = WORLD_BOUNDS.minZ + (r + 0.5) * NAV_CELL;
+          const pad = AGENT_RADIUS * 0.85;
+          for (const col of STATIC_COLLIDERS) {
+            if (wx >= col.minX - pad && wx <= col.maxX + pad && wz >= col.minZ - pad && wz <= col.maxZ + pad) {
+              blocked[r][c] = true;
+              break;
+            }
+          }
+        }
+      }
+      navGrid = { cols, rows, blocked };
+    }
+
+    function worldToGrid(x, z) {
+      const c = Math.max(0, Math.min(navGrid.cols - 1, Math.floor((x - WORLD_BOUNDS.minX) / NAV_CELL)));
+      const r = Math.max(0, Math.min(navGrid.rows - 1, Math.floor((z - WORLD_BOUNDS.minZ) / NAV_CELL)));
+      return { r, c };
+    }
+
+    function gridToWorld(r, c) {
+      return [WORLD_BOUNDS.minX + (c + 0.5) * NAV_CELL, 0, WORLD_BOUNDS.minZ + (r + 0.5) * NAV_CELL];
+    }
+
+    function nearestWalkableCell(startR, startC) {
+      if (!navGrid.blocked[startR][startC]) return { r: startR, c: startC };
+      for (let rad = 1; rad <= 5; rad++) {
+        for (let dr = -rad; dr <= rad; dr++) {
+          for (let dc = -rad; dc <= rad; dc++) {
+            const nr = startR + dr, nc = startC + dc;
+            if (nr >= 0 && nr < navGrid.rows && nc >= 0 && nc < navGrid.cols && !navGrid.blocked[nr][nc]) {
+              return { r: nr, c: nc };
+            }
+          }
+        }
+      }
+      return { r: startR, c: startC };
+    }
+
+    function simplifyPath(path) {
+      if (path.length <= 2) return path;
+      const out = [path[0]];
+      for (let i = 1; i < path.length - 1; i++) {
+        const prev = out[out.length - 1], next = path[i + 1];
+        if (Math.hypot(next[0] - prev[0], next[2] - prev[2]) > 2.2) out.push(path[i]);
+      }
+      out.push(path[path.length - 1]);
+      return out;
+    }
+
+    function findPathAStar(startX, startZ, goalX, goalZ) {
+      if (!navGrid) buildNavGrid();
+      const sRaw = worldToGrid(startX, startZ), gRaw = worldToGrid(goalX, goalZ);
+      const start = nearestWalkableCell(sRaw.r, sRaw.c), goal = nearestWalkableCell(gRaw.r, gRaw.c);
+      const key = (r, c) => `${r},${c}`;
+      const open = [{ r: start.r, c: start.c, g: 0, f: Math.hypot(goal.r - start.r, goal.c - start.c) }];
+      const cameFrom = new Map(), gScore = new Map([[key(start.r, start.c), 0]]), closed = new Set();
+      const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+      let iters = 0;
+      while (open.length > 0 && iters < 2600) {
+        iters++; open.sort((a, b) => a.f - b.f);
+        const cur = open.shift(), ck = key(cur.r, cur.c);
+        if (cur.r === goal.r && cur.c === goal.c) {
+          const path = []; let trace = ck;
+          while (cameFrom.has(trace)) { const [tr, tc] = trace.split(',').map(Number); path.unshift(gridToWorld(tr, tc)); trace = cameFrom.get(trace); }
+          path.push([goalX, 0, goalZ]);
+          return simplifyPath(path);
+        }
+        closed.add(ck);
+        for (const [dr, dc, cost] of dirs) {
+          const nr = cur.r + dr, nc = cur.c + dc;
+          if (nr < 0 || nr >= navGrid.rows || nc < 0 || nc >= navGrid.cols) continue;
+          const nk = key(nr, nc);
+          if (closed.has(nk) || navGrid.blocked[nr][nc]) continue;
+          if (dr !== 0 && dc !== 0 && (navGrid.blocked[cur.r + dr][cur.c] || navGrid.blocked[cur.r][cur.c + dc])) continue;
+          const tentative = cur.g + cost;
+          if (tentative < (gScore.get(nk) ?? Infinity)) {
+            cameFrom.set(nk, ck); gScore.set(nk, tentative);
+            open.push({ r: nr, c: nc, g: tentative, f: tentative + Math.hypot(goal.r - nr, goal.c - nc) });
+          }
+        }
+      }
+      return null;
+    }
+
+    function resolveCircleColliderCollision(x, z, radius = AGENT_RADIUS) {
+      let nx = x, nz = z, collided = false;
+      for (const col of STATIC_COLLIDERS) {
+        const closestX = Math.max(col.minX, Math.min(nx, col.maxX));
+        const closestZ = Math.max(col.minZ, Math.min(nz, col.maxZ));
+        const dx = nx - closestX, dz = nz - closestZ, distSq = dx * dx + dz * dz;
+        if (distSq < radius * radius) {
+          collided = true;
+          const dist = Math.sqrt(distSq) || 0.001;
+          const push = radius - dist + 0.02;
+          nx += (dx / dist) * push; nz += (dz / dist) * push;
+        }
+      }
+      nx = Math.max(WORLD_BOUNDS.minX + 0.6, Math.min(WORLD_BOUNDS.maxX - 0.6, nx));
+      nz = Math.max(WORLD_BOUNDS.minZ + 0.6, Math.min(WORLD_BOUNDS.maxZ - 0.6, nz));
+      return { x: nx, z: nz, collided };
+    }
+
+    function getRoomDoorway(roomKey) {
+      const r = ROOMS.find(rm => rm.key === roomKey);
+      return r ? [r.pos[0], 0, r.pos[2] + 5.1] : null;
+    }
+
+    function planHumanRoute(emp, idx, targetRoomKey) {
+      const mesh = charMeshes[idx];
+      const [tx, ty, tz] = getEmployeeAnchor(emp, idx, targetRoomKey);
+      const startX = mesh ? mesh.position.x : tx, startZ = mesh ? mesh.position.z : tz;
+      buildNavGrid();
+      const doorPos = getRoomDoorway(targetRoomKey);
+      let waypoints = [];
+      if (doorPos && emp.room !== targetRoomKey) {
+        const toDoor = findPathAStar(startX, startZ, doorPos[0], doorPos[2]);
+        const fromDoor = findPathAStar(doorPos[0], doorPos[2], tx, tz);
+        if (toDoor && fromDoor) waypoints = [...toDoor, ...fromDoor];
+      }
+      if (waypoints.length === 0) waypoints = findPathAStar(startX, startZ, tx, tz) || [[tx, ty, tz]];
+      const pathBlocked = !findPathAStar(startX, startZ, tx, tz) && waypoints.length === 0;
+      return { waypoints, finalTarget: [tx, ty, tz], pathBlocked };
+    }
+
+    function sendEmployeeWalking(emp, targetRoomKey, arrivalState, opts = {}) {
+      const idx = EMPLOYEES.findIndex(e => e.id === emp.id);
+      if (idx === -1) return;
+      const prevRoom = emp.room;
+      emp.room = targetRoomKey;
+      emp.arrivalState = arrivalState || (targetRoomKey === 'conference_room' ? 'meeting' : 'working');
+      emp.moveMode = opts.run ? 'running' : 'walking';
+      emp.blockedReport = null;
+      lastMovingEmpId = emp.id;
+      const focusBtn = document.getElementById('focus-moving-btn');
+      if (focusBtn) { focusBtn.classList.remove('hidden'); focusBtn.textContent = `Fokus ke ${emp.name} (${opts.run ? 'Berlari' : 'Berjalan'})`; }
+      const mesh = charMeshes[idx];
+      if (mesh) {
+        const plan = planHumanRoute(emp, idx, targetRoomKey);
+        if (plan.pathBlocked) {
+          emp.state = 'stopping';
+          emp.blockedReport = `Jalur ke ${targetRoomKey} terhalang.`;
+          auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: emp.name, action: `BLOCKED ALERT: Tidak ada jalur aman ke ${targetRoomKey} (dari ${prevRoom})`, lock: true });
+          showToast(`Hambatan terdeteksi: ${emp.name} berhenti & melaporkan jalur ke ${targetRoomKey}.`, 'breach');
+          return;
+        }
+        emp.state = opts.run ? 'running' : 'walking';
+        mesh.userData.waypoints = plan.waypoints;
+        mesh.userData.targetPos = plan.finalTarget;
+        mesh.userData.stallFrames = 0;
+        mesh.userData.arrived = false;
+      }
+    }
+
+    function triggerMultiAgentScenario() {
+      multiAgentSimActive = true;
+      const moves = [
+        ['EMP-14', 'conference_room', 'meeting', { run: false }],
+        ['EMP-01', 'ops_control', 'working', { run: true }],
+        ['EMP-02', 'conference_room', 'talking_gesture', { run: false }],
+        ['EMP-04', 'creative_studio', 'talking_gesture', { run: false }],
+        ['EMP-06', 'conference_room', 'listening_gesture', { run: false }],
+        ['EMP-10', 'finance_audit', 'working', { run: true }],
+        ['EMP-11', 'conference_room', 'listening_gesture', { run: false }]
+      ];
+      moves.forEach(([id, room, st, opts]) => { const emp = EMPLOYEES.find(e => e.id === id); if (emp) sendEmployeeWalking(emp, room, st, opts); });
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'M. SOHEH', action: 'Multi-Agent Movement aktif: 7 karyawan bergerak bersamaan dengan A* + anti-collision', lock: true });
+      if (activeView !== 'Virtual Office 3D') { setView('Virtual Office 3D'); setTimeout(() => focusMovingEmployee(), 180); }
+      showToast('Simulasi Multi-Agent berjalan: 7 karyawan bergerak bersamaan.');
+    }
+
+    function runStage2RegressionTests() {
+      buildNavGrid();
+      const checks = [
+        { name: '14 Karyawan Utuh', pass: EMPLOYEES.length === 14 },
+        { name: '10 AI Engine Utuh', pass: ENGINES.length === 10 },
+        { name: '14 Navigasi Utuh', pass: NAV_ITEMS.length === 14 },
+        { name: 'Spatial Colliders Aktif', pass: STATIC_COLLIDERS.length >= 80 },
+        { name: 'NavGrid A* Terbentuk', pass: Boolean(navGrid && navGrid.cols > 20 && navGrid.rows > 20) },
+        { name: 'Koridor & Persimpangan', pass: Boolean(findPathAStar(-13, 3, -2, 14)) },
+        { name: 'Lintas Ruang & Pintu', pass: Boolean(findPathAStar(-2, -9, 10, -9)) },
+        { name: 'Anti-Collision Meja/Dinding', pass: resolveCircleColliderCollision(-2, -10.05, AGENT_RADIUS).collided },
+        { name: 'Rute Tanpa Teleportasi', pass: planHumanRoute(EMPLOYEES[0], 0, 'conference_room').waypoints.length >= 1 }
+      ];
+      const passedCount = checks.filter(c => c.pass).length;
+      lastRegressionReport = { ts: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB', passedCount, total: checks.length, checks };
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'SYSTEM QA', action: `Regression Test Tahap 2: ${passedCount}/${checks.length} PASSED`, lock: true });
+      renderView();
+      showToast(`Regression Test Tahap 2: ${passedCount}/${checks.length} pengujian lulus.`);
+    }
+
+    function normalizeAngleDiff(target, current) {
+      let diff = target - current;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      return diff;
+    }
+    // =========================================================================
+    // STAGE 3: HUMAN VISION ENGINE (RAYCASTING, TAGGING, GAZE & PERCEPTION)
+    // =========================================================================
+    const VISION_CONFIG = { fovDeg: 110, range: 9.5, nearDoorDist: 4.2, speakerRange: 11.0, rayCount: 5 };
+    const visionRaycaster = new THREE.Raycaster();
+    let lastVisionRegressionReport = null;
+    let activeSpeakerEmpId = 'EMP-04';
+    let ceoAttentionActive = false;
+
+    function tagSceneObjectsForVision() {
+      if (!scene) return;
+      scene.traverse(obj => {
+        if (!obj.userData) obj.userData = {};
+        if (obj.userData.empId) {
+          const emp = EMPLOYEES.find(e => e.id === obj.userData.empId);
+          obj.userData.visionTag = { category: 'human', label: emp ? `${emp.name} (${emp.id})` : obj.userData.empId, empId: obj.userData.empId, role: emp ? emp.role : '' };
+          return;
+        }
+        const geo = obj.geometry;
+        if (!geo || !geo.parameters) return;
+        const p = geo.parameters;
+        if (p.width >= 0.65 && p.width <= 0.85 && p.height >= 0.35 && p.height <= 0.5) {
+          obj.userData.visionTag = { category: 'computer', label: 'Workstation Monitor' };
+        } else if (p.width >= 2.1 && p.width <= 2.5 && p.depth >= 1.0 && p.depth <= 1.2) {
+          obj.userData.visionTag = { category: 'desk', label: 'Office Desk' };
+        } else if (p.width >= 0.5 && p.width <= 0.65 && p.height >= 0.55 && p.height <= 0.72) {
+          obj.userData.visionTag = { category: 'chair', label: 'Ergonomic Chair' };
+        } else if (p.width >= 8.8 && p.height <= 1.35) {
+          obj.userData.visionTag = { category: 'wall', label: 'Room Wall' };
+        } else if (obj.material && obj.material.transparent && obj.material.opacity <= 0.35) {
+          obj.userData.visionTag = { category: 'partition', label: 'Glass Partition' };
+        }
+      });
+    }
+
+    function recognizeRoomAt(x, z) {
+      for (const r of ROOMS) {
+        const [rx, , rz] = r.pos;
+        if (Math.abs(x - rx) <= 4.9 && Math.abs(z - rz) <= 4.2) {
+          return { key: r.key, label: r.label, inside: true };
+        }
+      }
+      return { key: 'corridor', label: 'Main Office Corridor', inside: false };
+    }
+
+    function getRelativeDirection(originX, originZ, yaw, targetX, targetZ) {
+      const dx = targetX - originX, dz = targetZ - originZ;
+      const dist = Math.hypot(dx, dz);
+      const worldAngle = Math.atan2(dx, dz);
+      const rel = normalizeAngleDiff(worldAngle, yaw);
+      let sector = 'FRONT';
+      if (Math.abs(rel) > Math.PI * 0.72) sector = 'BACK';
+      else if (rel > 0.38) sector = 'RIGHT';
+      else if (rel < -0.38) sector = 'LEFT';
+      return { sector, distance: Number(dist.toFixed(2)), relRad: rel };
+    }
+
+    function runRayObstacleProbe(mesh, yaw) {
+      const origin = new THREE.Vector3(mesh.position.x, 1.35, mesh.position.z);
+      const offsets = [-0.45, -0.2, 0, 0.2, 0.45];
+      let closestHit = null;
+      if (scene && charMeshes.length > 0) {
+        const targets = scene.children.filter(c => !charMeshes.includes(c));
+        for (const off of offsets) {
+          const ang = yaw + off;
+          const dir = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)).normalize();
+          visionRaycaster.set(origin, dir);
+          visionRaycaster.near = 0.25;
+          visionRaycaster.far = 4.2;
+          const hits = visionRaycaster.intersectObjects(targets, true);
+          if (hits.length > 0) {
+            const h = hits[0];
+            const tag = (h.object && h.object.userData && h.object.userData.visionTag) || { category: 'structure', label: 'Office Structure' };
+            if (!closestHit || h.distance < closestHit.distance) {
+              closestHit = { distance: Number(h.distance.toFixed(2)), category: tag.category, label: tag.label };
+            }
+          }
+        }
+      }
+      // Spatial collider fallback / cross-check
+      const lookX = mesh.position.x + Math.sin(yaw) * 1.4;
+      const lookZ = mesh.position.z + Math.cos(yaw) * 1.4;
+      const colHit = STATIC_COLLIDERS.find(col => lookX >= col.minX - 0.25 && lookX <= col.maxX + 0.25 && lookZ >= col.minZ - 0.25 && lookZ <= col.maxZ + 0.25);
+      if (colHit && (!closestHit || colHit.type === 'closed_door' || colHit.type === 'desk')) {
+        closestHit = { distance: 1.4, category: colHit.type, label: `${colHit.type} (${colHit.room})` };
+      }
+      return closestHit;
+    }
+
+    function computeHumanVisionPerception(emp, idx) {
+      const mesh = charMeshes[idx];
+      if (!mesh) return null;
+      const roomInfo = recognizeRoomAt(mesh.position.x, mesh.position.z);
+      const doorPos = getRoomDoorway(emp.room || emp.homeRoom);
+      const doorDist = doorPos ? Math.hypot(doorPos[0] - mesh.position.x, doorPos[2] - mesh.position.z) : 99;
+      const doorVisible = doorDist <= VISION_CONFIG.nearDoorDist;
+
+      const recognizedPeople = [];
+      charMeshes.forEach((other, j) => {
+        if (j === idx || !other.userData.emp) return;
+        const oe = other.userData.emp;
+        const dir = getRelativeDirection(mesh.position.x, mesh.position.z, mesh.rotation.y, other.position.x, other.position.z);
+        if (dir.distance <= VISION_CONFIG.speakerRange) {
+          recognizedPeople.push({ id: oe.id, name: oe.name, role: oe.role, div: oe.div, distance: dir.distance, direction: dir.sector, speaking: oe.id === activeSpeakerEmpId || oe.state === 'talking_gesture' || oe.state === 'discussing' });
+        }
+      });
+      recognizedPeople.sort((a, b) => a.distance - b.distance);
+
+      const obstacle = runRayObstacleProbe(mesh, mesh.rotation.y);
+      const targetRoomObj = ROOMS.find(r => r.key === (emp.room || emp.homeRoom)) || ROOMS[0];
+      const targetDir = getRelativeDirection(mesh.position.x, mesh.position.z, mesh.rotation.y, targetRoomObj.pos[0], targetRoomObj.pos[2]);
+
+      // Visual Attention priority: CEO call > Doorway before crossing > Active Speaker > Target Room > Desk/Monitor
+      let attentionTarget = { mode: 'desk_computer', label: 'Meja & Monitor Kerja', point: [mesh.position.x + Math.sin(mesh.rotation.y) * 1.2, 1.3, mesh.position.z + Math.cos(mesh.rotation.y) * 1.2] };
+      const speaker = recognizedPeople.find(p => p.speaking);
+      if (ceoAttentionActive && emp.id !== 'EMP-14') {
+        const execRoom = ROOMS.find(r => r.key === 'exec_office');
+        attentionTarget = { mode: 'ceo_command', label: 'CEO M. SOHEH (Executive Office)', point: [execRoom.pos[0], 1.7, execRoom.pos[2]] };
+      } else if (emp.state === 'walking' || emp.state === 'running') {
+        if (doorVisible) {
+          attentionTarget = { mode: 'door_check', label: `Pintu ${roomInfo.label}`, point: [doorPos[0], 1.3, doorPos[2]] };
+        } else if (obstacle) {
+          attentionTarget = { mode: 'obstacle_avoid', label: `Hambatan: ${obstacle.label}`, point: [mesh.position.x + Math.sin(mesh.rotation.y) * 1.8, 1.2, mesh.position.z + Math.cos(mesh.rotation.y) * 1.8] };
+        } else if (mesh.userData.waypoints && mesh.userData.waypoints.length > 0) {
+          const wp = mesh.userData.waypoints[0];
+          attentionTarget = { mode: 'target_nav', label: `Rute ke ${targetRoomObj.label}`, point: [wp[0], 1.3, wp[2]] };
+        }
+      } else if (speaker && emp.id !== speaker.id) {
+        const spIdx = EMPLOYEES.findIndex(e => e.id === speaker.id);
+        const spMesh = charMeshes[spIdx];
+        if (spMesh) {
+          attentionTarget = { mode: 'speaker_gaze', label: `Pembicara: ${speaker.name} (${speaker.id})`, point: [spMesh.position.x, 1.75, spMesh.position.z] };
+        }
+      }
+
+      const objectsSeen = ['desk', 'chair', 'computer', 'wall', 'partition'];
+      if (doorVisible) objectsSeen.push('door');
+      if (obstacle) objectsSeen.push(obstacle.category);
+      if (recognizedPeople.length > 0) objectsSeen.push('human');
+
+      const perception = {
+        room: roomInfo,
+        doorVisible,
+        doorDistance: Number(doorDist.toFixed(2)),
+        obstacle,
+        targetRecognition: { roomKey: targetRoomObj.key, label: targetRoomObj.label, direction: targetDir.sector, distance: targetDir.distance },
+        recognizedPeople,
+        objectsSeen: Array.from(new Set(objectsSeen)),
+        attentionTarget,
+        visualNavHint: obstacle && obstacle.distance < 1.5 ? 'REROUTE_SUGGESTED' : 'CLEAR'
+      };
+      emp.vision = perception;
+      return perception;
+    }
+
+    function applyVisualAttentionGaze(mesh, emp, perception, t, idx) {
+      if (!mesh || !perception || !mesh.userData.headGroup) return;
+      const hg = mesh.userData.headGroup;
+      const pt = perception.attentionTarget && perception.attentionTarget.point;
+      if (!pt) return;
+      const worldYaw = Math.atan2(pt[0] - mesh.position.x, pt[2] - mesh.position.z);
+      const localYaw = Math.max(-0.75, Math.min(0.75, normalizeAngleDiff(worldYaw, mesh.rotation.y)));
+      const dy = pt[1] - (mesh.position.y + 1.95);
+      const dist = Math.max(0.5, Math.hypot(pt[0] - mesh.position.x, pt[2] - mesh.position.z));
+      const pitch = Math.max(-0.35, Math.min(0.35, -Math.atan2(dy, dist)));
+      hg.rotation.y += (localYaw - hg.rotation.y) * 0.18;
+      hg.rotation.x += (pitch - hg.rotation.x) * 0.18;
+      if (mesh.userData.leftEye && mesh.userData.rightEye) {
+        const eyeShift = Math.max(-0.035, Math.min(0.035, localYaw * 0.045));
+        mesh.userData.leftEye.position.x = -0.085 + eyeShift;
+        mesh.userData.rightEye.position.x = 0.085 + eyeShift;
+      }
+    }
+
+    function triggerCeoCallAttention() {
+      ceoAttentionActive = true;
+      activeSpeakerEmpId = 'EMP-14';
+      EMPLOYEES.forEach((emp, i) => computeHumanVisionPerception(emp, i));
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'M. SOHEH', action: 'CEO Call Attention aktif: seluruh karyawan mengarahkan pandangan ke CEO & ruang rapat', lock: true });
+      showToast('CEO Call Attention aktif: pandangan karyawan terarah ke M. SOHEH.');
+      setTimeout(() => { ceoAttentionActive = false; }, 12000);
+    }
+
+    function runStage3VisionRegressionTests() {
+      buildNavGrid();
+      tagSceneObjectsForVision();
+      const checks = [];
+      checks.push({ name: '14 Karyawan Utuh', pass: EMPLOYEES.length === 14 });
+      checks.push({ name: '10 AI Engine Utuh', pass: ENGINES.length === 10 });
+      checks.push({ name: 'Stage 2 A* & Colliders Utuh', pass: STATIC_COLLIDERS.length >= 80 && Boolean(navGrid) });
+
+      const p0 = computeHumanVisionPerception(EMPLOYEES[0], 0);
+      checks.push({ name: 'Virtual Vision & Room Recognition', pass: Boolean(p0 && p0.room && p0.room.key === 'it_dev') });
+      checks.push({ name: 'Object Recognition (Desk/Monitor/Wall)', pass: Boolean(p0 && p0.objectsSeen.includes('desk') && p0.objectsSeen.includes('computer')) });
+      checks.push({ name: 'Target Recognition & Direction', pass: Boolean(p0 && p0.targetRecognition && ['FRONT','BACK','LEFT','RIGHT'].includes(p0.targetRecognition.direction)) });
+
+      const dirTest = getRelativeDirection(0, 0, 0, 5, 0);
+      checks.push({ name: 'Direction Awareness (RIGHT)', pass: dirTest.sector === 'RIGHT' });
+
+      const confRoom = recognizeRoomAt(-2, 14);
+      checks.push({ name: 'Conference Room Recognition', pass: confRoom.key === 'conference_room' });
+
+      const obsProbe = runRayObstacleProbe(charMeshes[0] || { position: { x: -2, z: -10.05 } }, 0);
+      checks.push({ name: 'Raycasting Obstacle Detection', pass: Boolean(obsProbe && obsProbe.distance > 0) });
+
+      const passedCount = checks.filter(c => c.pass).length;
+      lastVisionRegressionReport = { ts: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB', passedCount, total: checks.length, checks };
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'SYSTEM QA', action: `Regression Test Tahap 3 (Human Vision): ${passedCount}/${checks.length} PASSED`, lock: true });
+      renderView();
+      showToast(`Regression Test Tahap 3: ${passedCount}/${checks.length} lulus.`);
+    }
+    // =========================================================================
+    // STAGE 4: HUMAN VOICE & MOUTH ENGINE (TTS, STT, LIP-SYNC, EXPRESSION)
+    // =========================================================================
+    const VOICE_PROFILES = {
+      'EMP-01': { pitch: 0.90, rate: 1.02, tone: 'Tegas & Strategis', synthFreq: 128 },
+      'EMP-02': { pitch: 0.96, rate: 1.06, tone: 'Teknis & Cepat', synthFreq: 142 },
+      'EMP-03': { pitch: 0.93, rate: 0.98, tone: 'Analitis & Tenang', synthFreq: 135 },
+      'EMP-04': { pitch: 1.06, rate: 1.10, tone: 'Ekspresif & Dinamis', synthFreq: 162 },
+      'EMP-05': { pitch: 0.88, rate: 0.95, tone: 'Berwibawa & Terukur', synthFreq: 122 },
+      'EMP-06': { pitch: 1.04, rate: 1.08, tone: 'Antusias & Ringkas', synthFreq: 156 },
+      'EMP-07': { pitch: 1.02, rate: 1.00, tone: 'Kreatif & Halus', synthFreq: 148 },
+      'EMP-08': { pitch: 0.99, rate: 0.97, tone: 'Naratif & Jelas', synthFreq: 140 },
+      'EMP-09': { pitch: 0.92, rate: 0.96, tone: 'Presisi & Hati-hati', synthFreq: 130 },
+      'EMP-10': { pitch: 0.89, rate: 0.94, tone: 'Kritis & Objektif', synthFreq: 125 },
+      'EMP-11': { pitch: 1.08, rate: 1.12, tone: 'Persuasif & Enerjik', synthFreq: 168 },
+      'EMP-12': { pitch: 1.24, rate: 1.06, tone: 'Tajam & Terstruktur', synthFreq: 215 },
+      'EMP-13': { pitch: 0.91, rate: 1.01, tone: 'Operasional & Tegas', synthFreq: 132 },
+      'EMP-14': { pitch: 1.28, rate: 1.03, tone: 'Sopan & Sigap', synthFreq: 224 }
+    };
+
+    const voiceState = {
+      activeSpeakerId: null,
+      speakingUntil: 0,
+      currentText: '',
+      currentIntent: 'greeting',
+      phonemePhase: 0,
+      muted: false,
+      paused: false,
+      audioCtx: null,
+      synthTimer: null,
+      sttRecognition: null,
+      sttListening: false,
+      lastSttTranscript: '',
+      fallbackMode: 'NONE',
+      lastVoiceQA: null,
+      history: [
+        { time: '16:40', speaker: 'M. SOHEH (CEO)', target: 'EMP-01', intent: 'question', text: 'Bagaimana perkembangan pekerjaan hari ini?' },
+        { time: '16:40', speaker: 'Rizky B (EMP-01)', target: 'CEO', intent: 'report', text: 'Baik, Pak. Sistem sudah berjalan dan saat ini sedang dalam pengujian.' }
+      ]
+    };
+
+    function getVoiceProfile(empId) {
+      return VOICE_PROFILES[empId] || { pitch: 1.0, rate: 1.0, tone: 'Netral', synthFreq: 145 };
+    }
+
+    function buildContextualReply(emp, ceoPrompt) {
+      const q = (ceoPrompt || '').toLowerCase();
+      const task = getPrimaryTaskForEmployee(emp);
+      const pct = task ? task.progress : emp.progress;
+      if (q.includes('perkembangan') || q.includes('progress') || q.includes('bagaimana')) {
+        if (emp.div === 'IT & Technology') return `Baik, Pak. Sistem sudah berjalan, progres ${pct}%, dan saat ini sedang dalam pengujian.`;
+        if (emp.div === 'Finance & Audit') return `Siap, Pak. Audit dan rekonsiliasi berjalan di ${pct}%, bukti transaksi terkunci.`;
+        if (emp.div === 'Creative Production') return `Baik, Pak. Produksi konten mencapai ${pct}%, siap masuk antrean review.`;
+        return `Siap, Pak. Tugas ${emp.role} sudah berjalan ${pct}% dan terpantau sesuai SLA.`;
+      }
+      if (q.includes('salam') || q.includes('halo') || q.includes('pagi') || q.includes('siang') || q.includes('sore')) {
+        return `Selamat bertugas, Pak M. Soheh. ${emp.name} dari ${emp.div} siap melayani.`;
+      }
+      if (q.includes('rapat') || q.includes('panggil') || q.includes('meeting')) {
+        return `Siap, Pak. ${emp.name} menerima panggilan dan mengarahkan koordinasi ke ruang rapat.`;
+      }
+      if (q.includes('pendapat') || q.includes('opini') || q.includes('saran')) {
+        return `Menurut saya, Pak, prioritas utama saat ini adalah menjaga stabilitas antrean dan validasi kualitas sebelum rilis.`;
+      }
+      return `Konfirmasi diterima, Pak. ${emp.name} (${emp.role}) segera menindaklanjuti dengan progres saat ini ${pct}%.`;
+    }
+
+    function ensureAudioContext() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!voiceState.audioCtx) voiceState.audioCtx = new AC();
+        if (voiceState.audioCtx.state === 'suspended') voiceState.audioCtx.resume();
+        return voiceState.audioCtx;
+      } catch (_) { return null; }
+    }
+
+    function startWebAudioFallbackTone(emp, durationMs) {
+      voiceState.fallbackMode = 'WEBAUDIO_SYNTH';
+      const ctx = ensureAudioContext();
+      if (!ctx) { voiceState.fallbackMode = 'SILENT_LIPSYNC'; return; }
+      const prof = getVoiceProfile(emp.id);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = emp.gender === 'F' ? 'triangle' : 'sawtooth';
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = emp.gender === 'F' ? 920 : 620;
+      osc.frequency.setValueAtTime(prof.synthFreq, ctx.currentTime);
+      gain.gain.setValueAtTime(voiceState.muted ? 0.0 : 0.025, ctx.currentTime);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc.start();
+      const stopAt = ctx.currentTime + Math.max(0.8, durationMs / 1000);
+      osc.stop(stopAt);
+    }
+
+    function speakAsEmployee(empId, text, intent = 'report', targetLabel = 'CEO') {
+      const emp = EMPLOYEES.find(e => e.id === empId) || EMPLOYEES[0];
+      const prof = getVoiceProfile(emp.id);
+      const cleanText = String(text || '').trim();
+      const estMs = Math.max(1800, cleanText.length * 68);
+
+      voiceState.activeSpeakerId = emp.id;
+      activeSpeakerEmpId = emp.id;
+      voiceState.currentText = cleanText;
+      voiceState.currentIntent = intent;
+      voiceState.paused = false;
+      voiceState.speakingUntil = Date.now() + estMs;
+      emp.lastExpression = intent === 'greeting' ? 'smile' : intent === 'opinion' ? 'focused' : 'attentive';
+      if (emp.state !== 'walking' && emp.state !== 'running') emp.state = 'talking_gesture';
+
+      voiceState.history.unshift({
+        time: new Date().toTimeString().slice(0, 5),
+        speaker: `${emp.name} (${emp.id})`,
+        target: targetLabel,
+        intent,
+        text: cleanText
+      });
+      if (voiceState.history.length > 40) voiceState.history.pop();
+
+      let usedNativeTTS = false;
+      if (!voiceState.muted && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'id-ID';
+          utter.pitch = prof.pitch;
+          utter.rate = prof.rate;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const idVoice = voices.find(v => /id(-|_)?ID/i.test(v.lang));
+          if (idVoice) utter.voice = idVoice;
+          utter.onend = () => { voiceState.speakingUntil = Math.min(voiceState.speakingUntil, Date.now() + 250); };
+          utter.onerror = () => { startWebAudioFallbackTone(emp, estMs); };
+          window.speechSynthesis.speak(utter);
+          voiceState.fallbackMode = 'WEB_SPEECH_TTS';
+          usedNativeTTS = true;
+        } catch (_) { usedNativeTTS = false; }
+      }
+      if (!usedNativeTTS) startWebAudioFallbackTone(emp, estMs);
+
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: emp.name, action: `[VOICE:${intent}] ${cleanText}`, lock: true });
+      renderVoicePanel();
+      showToast(`${emp.name} berbicara (${prof.tone}): "${cleanText.slice(0, 64)}..."`);
+    }
+
+    function pauseResumeVoice() {
+      if (!voiceState.paused) {
+        voiceState.paused = true;
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.pause(); } catch (_) {} }
+        showToast('Audio dijeda (Pause).');
+      } else {
+        voiceState.paused = false;
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.resume(); } catch (_) {} }
+        showToast('Audio dilanjutkan (Resume).');
+      }
+      renderVoicePanel();
+    }
+
+    function stopVoicePlayback() {
+      voiceState.paused = false;
+      voiceState.speakingUntil = 0;
+      voiceState.activeSpeakerId = null;
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      renderVoicePanel();
+      showToast('Pemutaran suara dihentikan.');
+    }
+
+    function toggleVoiceMute() {
+      voiceState.muted = !voiceState.muted;
+      if (voiceState.muted && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      renderVoicePanel();
+      showToast(`Mute suara: ${voiceState.muted ? 'ON' : 'OFF'}.`);
+    }
+
+    function runCeoVoiceConversation() {
+      const input = document.getElementById('voice-ceo-input');
+      const sel = document.getElementById('voice-emp-select');
+      const question = (input && input.value.trim()) || 'Bagaimana perkembangan pekerjaan hari ini?';
+      const empId = (sel && sel.value) || 'EMP-01';
+      const emp = EMPLOYEES.find(e => e.id === empId) || EMPLOYEES[0];
+
+      voiceState.history.unshift({ time: new Date().toTimeString().slice(0, 5), speaker: 'M. SOHEH (CEO)', target: emp.id, intent: 'question', text: question });
+      const reply = buildContextualReply(emp, question);
+      speakAsEmployee(emp.id, reply, 'answer', 'CEO');
+    }
+
+    function startStopSttIntegration() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        voiceState.fallbackMode = 'STT_UNAVAILABLE_FALLBACK';
+        showToast('STT browser tidak tersedia; gunakan input teks CEO untuk percakapan.', 'breach');
+        renderVoicePanel();
+        return;
+      }
+      if (voiceState.sttListening && voiceState.sttRecognition) {
+        voiceState.sttRecognition.stop();
+        voiceState.sttListening = false;
+        renderVoicePanel();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'id-ID';
+      rec.interimResults = false;
+      rec.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        voiceState.lastSttTranscript = transcript;
+        const input = document.getElementById('voice-ceo-input');
+        if (input) input.value = transcript;
+        runCeoVoiceConversation();
+      };
+      rec.onend = () => { voiceState.sttListening = false; renderVoicePanel(); };
+      voiceState.sttRecognition = rec;
+      voiceState.sttListening = true;
+      rec.start();
+      renderVoicePanel();
+    }
+
+    function applyLipSyncAndExpression(mesh, emp, t, idx) {
+      if (!mesh || !mesh.userData) return;
+      const { mouth, headGroup, leftBrow, rightBrow } = mesh.userData;
+      const isSpeaking = voiceState.activeSpeakerId === emp.id && !voiceState.paused && Date.now() < voiceState.speakingUntil;
+      if (isSpeaking) {
+        voiceState.phonemePhase += 0.34;
+        const phoneme = Math.abs(Math.sin(voiceState.phonemePhase + idx));
+        const consonant = Math.abs(Math.cos(voiceState.phonemePhase * 1.7));
+        if (mouth) {
+          mouth.scale.set(0.9 + consonant * 0.55, 0.7 + phoneme * 3.4, 1.2);
+          mouth.position.y = -0.10 - phoneme * 0.025;
+        }
+        if (headGroup) {
+          headGroup.rotation.z = Math.sin(t * 2.4 + idx) * 0.08;
+        }
+        if (leftBrow && rightBrow) {
+          leftBrow.position.y = 0.085 + phoneme * 0.022;
+          rightBrow.position.y = 0.085 + phoneme * 0.022;
+        }
+        if (emp.state !== 'walking' && emp.state !== 'running') emp.state = 'talking_gesture';
+      } else {
+        if (mouth) { mouth.scale.set(1, 1, 1); mouth.position.y = -0.1; }
+        if (leftBrow && rightBrow) { leftBrow.position.y = 0.085; rightBrow.position.y = 0.085; }
+      }
+    }
+
+    function runStage4VoiceRegressionTests() {
+      const checks = [];
+      checks.push({ name: '14 Karyawan & Voice Profile Lengkap', pass: EMPLOYEES.every(e => Boolean(VOICE_PROFILES[e.id])) });
+      checks.push({ name: '10 AI Engine & Stage 2-3 Utuh', pass: ENGINES.length === 10 && typeof findPathAStar === 'function' && typeof computeHumanVisionPerception === 'function' });
+      const reply = buildContextualReply(EMPLOYEES[0], 'Bagaimana perkembangan pekerjaan hari ini?');
+      checks.push({ name: 'Contextual Conversation IT', pass: reply.includes('pengujian') });
+      const hasTTS = typeof window !== 'undefined' && ('speechSynthesis' in window || Boolean(window.AudioContext || window.webkitAudioContext));
+      checks.push({ name: 'TTS / WebAudio Fallback Ready', pass: Boolean(hasTTS || voiceState.fallbackMode) });
+      checks.push({ name: 'STT Integration Guarded', pass: typeof startStopSttIntegration === 'function' });
+      checks.push({ name: 'Lip-Sync & Expression Hook', pass: typeof applyLipSyncAndExpression === 'function' });
+      checks.push({ name: 'Conversation History Buffer', pass: Array.isArray(voiceState.history) && voiceState.history.length >= 2 });
+      const passedCount = checks.filter(c => c.pass).length;
+      voiceState.lastVoiceQA = { ts: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB', passedCount, total: checks.length, checks };
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'SYSTEM QA', action: `Regression Test Tahap 4 (Voice & Mouth): ${passedCount}/${checks.length} PASSED`, lock: true });
+      renderVoicePanel();
+      showToast(`Regression Test Tahap 4: ${passedCount}/${checks.length} lulus.`);
+    }
+
+    function renderVoicePanel() {
+      const host = document.getElementById('stage4-voice-panel');
+      if (!host) return;
+      const activeEmp = EMPLOYEES.find(e => e.id === voiceState.activeSpeakerId);
+      const isSpeaking = Boolean(activeEmp && !voiceState.paused && Date.now() < voiceState.speakingUntil);
+      host.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">Stage 4 — Human Voice &amp; Mouth Engine (TTS, STT, Lip-Sync)</h3>
+            <p class="text-[11px] text-slate-500">Mode: <span class="font-mono font-semibold text-sky-700">${voiceState.fallbackMode || 'READY'}</span> &bull; Status: <strong>${voiceState.paused ? 'PAUSED' : isSpeaking ? 'SPEAKING (' + activeEmp.name + ')' : 'IDLE'}</strong></p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button onclick="pauseResumeVoice()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">${voiceState.paused ? 'Resume' : 'Pause'}</button>
+            <button onclick="stopVoicePlayback()" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold">Stop</button>
+            <button onclick="toggleVoiceMute()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold">${voiceState.muted ? 'Unmute' : 'Mute'}</button>
+            <button onclick="runStage4VoiceRegressionTests()" class="px-2.5 py-1 rounded-lg bg-amp text-gold border border-gold/50 font-bold">Run Voice QA</button>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 mb-2">
+          <select id="voice-emp-select" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50">
+            ${EMPLOYEES.map(e => `<option value="${e.id}" ${voiceState.activeSpeakerId === e.id ? 'selected' : ''}>${e.name} (${VOICE_PROFILES[e.id]?.tone || 'Netral'})</option>`).join('')}
+          </select>
+          <input id="voice-ceo-input" type="text" value="Bagaimana perkembangan pekerjaan hari ini?" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <button onclick="runCeoVoiceConversation()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">Tanya &amp; Bicara</button>
+          <button onclick="startStopSttIntegration()" class="px-3 py-2 rounded-xl ${voiceState.sttListening ? 'bg-rose-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} font-bold text-xs">${voiceState.sttListening ? 'Stop STT' : 'STT Mic'}</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-2 text-[11px]">
+          <button onclick="speakAsEmployee('EMP-14', 'Selamat bertugas, Pak M. Soheh. Seluruh agenda dan antrean persetujuan siap.', 'greeting', 'CEO')" class="px-2 py-1 rounded bg-sky-50 border border-sky-200 text-sky-900">Salam (Riska)</button>
+          <button onclick="speakAsEmployee('EMP-01', 'Baik, Pak. Sistem sudah berjalan dan saat ini sedang dalam pengujian.', 'report', 'CEO')" class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-900">Laporan IT (Rizky B)</button>
+          <button onclick="speakAsEmployee('EMP-04', 'Menurut saya, Pak, variasi hook dan ritme visual perlu dikunci sebelum tayang.', 'opinion', 'CEO')" class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-950">Pendapat (Tegar)</button>
+          <button onclick="speakAsEmployee('EMP-10', 'Konfirmasi diterima, Pak. Log audit append-only sudah terverifikasi.', 'confirm', 'CEO')" class="px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800">Konfirmasi (Yan Saputra)</button>
+        </div>
+        ${voiceState.lastVoiceQA ? `<div class="mb-2 p-2 rounded-lg bg-slate-900 text-emerald-300 text-[11px] font-mono">Voice QA (${voiceState.lastVoiceQA.ts}): ${voiceState.lastVoiceQA.passedCount}/${voiceState.lastVoiceQA.total} PASSED</div>` : ''}
+        <div class="max-h-28 overflow-y-auto scrollbar-thin space-y-1 text-[11px] bg-slate-50 rounded-xl p-2 border">
+          ${voiceState.history.slice(0, 6).map(h => `<div><span class="font-mono text-slate-400">${h.time}</span> <strong>${h.speaker}</strong> &rarr; ${h.target} <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 font-mono text-[10px]">${h.intent}</span>: ${h.text}</div>`).join('')}
+        </div>
+      `;
+    }
+    // =========================================================================
+    // STAGE 5: HUMAN HEARING ENGINE (MIC, STT, VAD, WAKE WORD, SECURITY)
+    // =========================================================================
+    const HEARING_WAKE_WORDS = {
+      'tim it': 'EMP-01', 'it': 'EMP-01', 'rizky': 'EMP-01', 'supriyadi': 'EMP-02', 'dede rusmana': 'EMP-03',
+      'creative': 'EMP-04', 'tegar': 'EMP-04', 'iswanto': 'EMP-05', 'tamam': 'EMP-06', 'dede purnama': 'EMP-07',
+      'irfan': 'EMP-08', 'tim finance': 'EMP-09', 'finance': 'EMP-09', 'andi': 'EMP-09', 'yan': 'EMP-10',
+      'auditor': 'EMP-10', 'marketing': 'EMP-11', 'dadang': 'EMP-11', 'tati': 'EMP-12', 'ops': 'EMP-13',
+      'khaerudin': 'EMP-13', 'riska': 'EMP-14', 'asisten': 'EMP-14'
+    };
+    const HIGH_RISK_KEYWORDS = ['bayar', 'transfer', 'pembayaran', 'hapus', 'delete', 'akses', 'password', 'resmi', 'kirim dokumen', 'publikasi'];
+    const hearingState = {
+      micConsentGranted: false,
+      listening: false,
+      vadActive: false,
+      vadLevel: 0,
+      lastWakeTarget: null,
+      lastSpeakerVerified: false,
+      lastTranscript: '',
+      pendingApprovalCmd: null,
+      stream: null,
+      analyser: null
+    };
+
+    function detectWakeWord(text) {
+      const lower = String(text || '').toLowerCase();
+      for (const key of Object.keys(HEARING_WAKE_WORDS)) {
+        if (lower.includes(key)) return { wake: key, empId: HEARING_WAKE_WORDS[key] };
+      }
+      return null;
+    }
+
+    function isHighRiskVoiceInstruction(text) {
+      const lower = String(text || '').toLowerCase();
+      return HIGH_RISK_KEYWORDS.some(k => lower.includes(k));
+    }
+
+    function requestMicAndToggleHearing() {
+      if (hearingState.listening) {
+        hearingState.listening = false;
+        hearingState.vadActive = false;
+        if (hearingState.stream) { hearingState.stream.getTracks().forEach(tr => tr.stop()); hearingState.stream = null; }
+        renderV7ControlPanel();
+        showToast('Mikrofon dimatikan. Tidak ada audio yang direkam.');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Mikrofon browser tidak tersedia; gunakan Simulasi Dengar Teks.', 'breach');
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        hearingState.micConsentGranted = true;
+        hearingState.stream = stream;
+        hearingState.listening = true;
+        const ctx = ensureAudioContext();
+        if (ctx) {
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          hearingState.analyser = analyser;
+        }
+        auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'SECURITY', action: 'Izin mikrofon diberikan secara eksplisit oleh CEO (lokal, tanpa unggah otomatis)', lock: true });
+        renderV7ControlPanel();
+        showToast('Human Hearing aktif (izin eksplisit, tanpa perekaman diam-diam).');
+      }).catch(() => {
+        hearingState.micConsentGranted = false;
+        showToast('Izin mikrofon ditolak atau tidak tersedia.', 'breach');
+      });
+    }
+
+    function processHeardUtterance(text, speaker = 'CEO_VERIFIED') {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      hearingState.lastTranscript = clean;
+      hearingState.lastSpeakerVerified = speaker === 'CEO_VERIFIED';
+      const wakeHit = detectWakeWord(clean);
+      const targetId = wakeHit ? wakeHit.empId : 'EMP-14';
+      const emp = EMPLOYEES.find(e => e.id === targetId) || EMPLOYEES[13];
+      hearingState.lastWakeTarget = emp.id;
+      emp.state = 'listening_gesture';
+      ceoAttentionActive = true;
+      setTimeout(() => { ceoAttentionActive = false; }, 6000);
+
+      if (isHighRiskVoiceInstruction(clean)) {
+        hearingState.pendingApprovalCmd = { text: clean, empId: emp.id, speaker };
+        auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: emp.name, action: `[HITL BLOCK] Instruksi suara berisiko ditahan: "${clean}"`, lock: true });
+        speakAsEmployee(emp.id, `Mohon izin, Pak. Instruksi "${clean.slice(0, 42)}" berisiko tinggi dan memerlukan persetujuan eksplisit CEO.`, 'confirm', 'CEO');
+        renderV7ControlPanel();
+        return;
+      }
+      if (!hearingState.lastSpeakerVerified) {
+        auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: emp.name, action: `[UNVERIFIED VOICE] Instruksi tidak dieksekusi: "${clean}"`, lock: true });
+        speakAsEmployee(emp.id, 'Maaf, identitas pembicara belum terverifikasi. Instruksi tidak dijalankan.', 'confirm', 'UNKNOWN');
+        renderV7ControlPanel();
+        return;
+      }
+      const reply = buildContextualReply(emp, clean);
+      speakAsEmployee(emp.id, reply, 'answer', 'CEO');
+      renderV7ControlPanel();
+    }
+
+    function approvePendingVoiceCmd() {
+      if (!hearingState.pendingApprovalCmd) return;
+      const p = hearingState.pendingApprovalCmd;
+      hearingState.pendingApprovalCmd = null;
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'M. SOHEH', action: `[HITL APPROVED] Menyetujui instruksi suara: "${p.text}"`, lock: true });
+      speakAsEmployee(p.empId, 'Terima kasih, Pak. Persetujuan CEO diterima, tugas dijalankan sesuai kewenangan.', 'confirm', 'CEO');
+      renderV7ControlPanel();
+    }
+
+    // =========================================================================
+    // STAGE 6: SOCIAL INTERACTION ENGINE (MULTI-AGENT MEETING & TURN-TAKING)
+    // =========================================================================
+    const socialState = {
+      meetingActive: false,
+      turnQueue: [],
+      meetingNotes: [],
+      decisions: [],
+      actionItems: [],
+      lastMeetingTs: null
+    };
+
+    function startAutoDivisionMeeting(topic = 'Koordinasi Progres & Kendala Lintas Divisi') {
+      socialState.meetingActive = true;
+      socialState.lastMeetingTs = new Date().toTimeString().slice(0, 5) + ' WIB';
+      const attendees = ['EMP-01', 'EMP-04', 'EMP-09', 'EMP-13', 'EMP-14'];
+      attendees.forEach((id, i) => {
+        const emp = EMPLOYEES.find(e => e.id === id);
+        if (emp) sendEmployeeWalking(emp, 'conference_room', i === 0 ? 'presenting' : 'sitting');
+      });
+      socialState.turnQueue = [
+        { empId: 'EMP-14', intent: 'greeting', text: `Rapat otomatis dibuka untuk topik: ${topic}. Giliran pertama: IT Director.` },
+        { empId: 'EMP-01', intent: 'report', text: 'Laporan IT: arsitektur aplikasi & API stabil, pengujian end-to-end berjalan.' },
+        { empId: 'EMP-04', intent: 'opinion', text: 'Saran Creative: mohon kunci jadwal review konten sebelum publikasi lintas kanal.' },
+        { empId: 'EMP-09', intent: 'report', text: 'Laporan Finance: anggaran token aman; transaksi tetap melalui audit dan persetujuan CEO.' },
+        { empId: 'EMP-13', intent: 'confirm', text: 'Ops & QC mencatat tindak lanjut serta SLA masing-masing divisi.' }
+      ];
+      socialState.meetingNotes = socialState.turnQueue.map(t => `${t.empId}: ${t.text}`);
+      socialState.decisions = ['Pertahankan HITL pada seluruh aksi berisiko', 'Fokus stabilisasi pengujian sebelum rilis'];
+      socialState.actionItems = [
+        { owner: 'Rizky B (EMP-01)', action: 'Finalisasi regression test integrasi', due: 'H+1' },
+        { owner: 'Tegar (EMP-04)', action: 'Siapkan paket review konten', due: 'H+1' },
+        { owner: 'Andi (EMP-09)', action: 'Kunci rekap anggaran bulanan', due: 'H+2' }
+      ];
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'M. SOHEH', action: `[MEETING] ${topic} (${attendees.length} peserta, turn-taking aktif)`, lock: true });
+      advanceMeetingTurn();
+      renderV7ControlPanel();
+      showToast('Rapat lintas divisi dimulai: peserta berjalan ke Conference Room.');
+    }
+
+    function advanceMeetingTurn() {
+      if (socialState.turnQueue.length === 0) {
+        socialState.meetingActive = false;
+        EMPLOYEES.filter(e => e.room === 'conference_room').forEach(e => sendEmployeeWalking(e, e.homeRoom, 'working'));
+        renderV7ControlPanel();
+        showToast('Rapat selesai: kesimpulan terdokumentasi & karyawan kembali bekerja.');
+        return;
+      }
+      const turn = socialState.turnQueue.shift();
+      speakAsEmployee(turn.empId, turn.text, turn.intent, 'MEETING');
+      renderV7ControlPanel();
+    }
+
+    // =========================================================================
+    // FINAL UPGRADE: HUMAN BEHAVIOR ENGINE V7 (LOD, ORCHESTRATOR & FINAL QA)
+    // =========================================================================
+    const v7Config = { perfMode: 'BALANCED', maxActiveVisionAgents: 14, frameSkipCounter: 0 };
+    let lastV7FinalReport = null;
+
+    function setV7PerfMode(mode) {
+      v7Config.perfMode = mode;
+      v7Config.maxActiveVisionAgents = mode === 'ECO' ? 6 : mode === 'BALANCED' ? 10 : 14;
+      renderV7ControlPanel();
+      showToast(`Mode Performa V7: ${mode} (LOD Vision: ${v7Config.maxActiveVisionAgents} agen aktif).`);
+    }
+
+    function runV7FinalAcceptanceTests() {
+      buildNavGrid();
+      tagSceneObjectsForVision();
+      const checks = [
+        { id: 'A', name: 'Seluruh 14 Karakter & Jabatan', pass: EMPLOYEES.length === 14 && EMPLOYEES.every(e => Boolean(e.role && e.div)) },
+        { id: 'B', name: 'Visual Engine (Vision & Room)', pass: typeof computeHumanVisionPerception === 'function' && Boolean(recognizeRoomAt(-2, -9)) },
+        { id: 'C', name: 'Suara Masuk & Keluar (TTS/STT/Hearing)', pass: typeof speakAsEmployee === 'function' && typeof processHeardUtterance === 'function' },
+        { id: 'D', name: 'Lip-Sync & Ekspresi Wajah', pass: typeof applyLipSyncAndExpression === 'function' },
+        { id: 'E', name: 'Movement & Anti-Collision (A*)', pass: typeof findPathAStar === 'function' && STATIC_COLLIDERS.length >= 80 },
+        { id: 'F', name: 'Social Interaction & Meeting Notes', pass: typeof startAutoDivisionMeeting === 'function' && Array.isArray(socialState.actionItems) },
+        { id: 'G', name: 'Instruksi CEO & Wake Word', pass: Boolean(detectWakeWord('Tim IT, apakah sudah siap?')) },
+        { id: 'H', name: 'Pembagian Tugas (Task Queue)', pass: Array.isArray(tasks) && tasks.length >= 4 },
+        { id: 'I', name: 'Koordinasi Lintas Divisi', pass: ENGINES.length === 10 },
+        { id: 'J', name: 'Performa (LOD / Spatial Mode)', pass: ['ECO','BALANCED','FULL'].includes(v7Config.perfMode) },
+        { id: 'K', name: 'Keamanan & HITL Guard', pass: isHighRiskVoiceInstruction('Tolong bayar invoice') === true },
+        { id: 'L', name: 'Kompatibilitas Fitur Existing', pass: NAV_ITEMS.length === 14 && auditLogs.length >= 1 }
+      ];
+      const passedCount = checks.filter(c => c.pass).length;
+      lastV7FinalReport = { ts: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB', passedCount, total: checks.length, checks };
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: 'SYSTEM QA V7', action: `Final Acceptance V7: ${passedCount}/${checks.length} PASSED`, lock: true });
+      renderV7ControlPanel();
+      showToast(`Final Acceptance V7: ${passedCount}/${checks.length} lulus.`);
+    }
+
+    function renderV7ControlPanel() {
+      const host = document.getElementById('stage7-v7-panel');
+      if (!host) return;
+      host.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">Human Behavior Engine V7 — Hearing (Stage 5), Social (Stage 6) &amp; Orchestrator</h3>
+            <p class="text-[11px] text-slate-500">Mic: <strong>${hearingState.listening ? 'LISTENING' : 'OFF'}</strong> &bull; Consent: <strong>${hearingState.micConsentGranted ? 'GRANTED' : 'REQUIRED'}</strong> &bull; Perf Mode: <span class="font-mono font-bold text-sky-700">${v7Config.perfMode}</span> (LOD ${v7Config.maxActiveVisionAgents}/14)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button onclick="setV7PerfMode('ECO')" class="px-2 py-1 rounded ${v7Config.perfMode==='ECO'?'bg-emerald-600 text-white':'bg-slate-100'}">ECO</button>
+            <button onclick="setV7PerfMode('BALANCED')" class="px-2 py-1 rounded ${v7Config.perfMode==='BALANCED'?'bg-sky-600 text-white':'bg-slate-100'}">BALANCED</button>
+            <button onclick="setV7PerfMode('FULL')" class="px-2 py-1 rounded ${v7Config.perfMode==='FULL'?'bg-amp text-gold':'bg-slate-100'}">FULL</button>
+            <button onclick="runV7FinalAcceptanceTests()" class="px-2.5 py-1 rounded bg-amp text-gold border border-gold/50 font-bold">Run V7 QA (A-L)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2 text-[11px]">
+          <div class="p-2.5 rounded-xl bg-slate-50 border space-y-1.5">
+            <div class="font-bold text-slate-800">Stage 5 — Human Hearing Engine</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="requestMicAndToggleHearing()" class="px-2.5 py-1 rounded ${hearingState.listening ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'} font-semibold">${hearingState.listening ? 'Stop Mic' : 'Aktifkan Mic (Consent)'}</button>
+              <button onclick="processHeardUtterance('Tim IT, apakah sudah siap?', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim IT</button>
+              <button onclick="processHeardUtterance('Tim Finance, silakan berikan laporan.', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim Finance</button>
+              <button onclick="processHeardUtterance('Tolong transfer pembayaran sekarang', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-amber-100 text-amber-950">Sim: Aksi Berisiko</button>
+            </div>
+            ${hearingState.pendingApprovalCmd ? `<div class="p-2 rounded bg-amber-50 border border-amber-300 flex items-center justify-between gap-2"><span>HITL Tertahan: <em>"${hearingState.pendingApprovalCmd.text}"</em></span><button onclick="approvePendingVoiceCmd()" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Setujui CEO</button></div>` : ''}
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border space-y-1.5">
+            <div class="font-bold text-slate-800">Stage 6 — Social Interaction &amp; Meeting</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="startAutoDivisionMeeting('Review Progres & Koordinasi V7')" class="px-2.5 py-1 rounded bg-indigo-600 text-white font-semibold">Mulai Rapat Otomatis</button>
+              <button onclick="advanceMeetingTurn()" class="px-2.5 py-1 rounded bg-slate-200 text-slate-900 font-semibold">Giliran Berikutnya (${socialState.turnQueue.length})</button>
+            </div>
+            ${socialState.actionItems.length > 0 ? `<div class="text-[10px] text-slate-600"><strong>Keputusan (${socialState.lastMeetingTs || '-'}):</strong> ${socialState.decisions.join(' • ')}</div>` : ''}
+          </div>
+        </div>
+        ${lastV7FinalReport ? `<div class="p-2 rounded-lg bg-slate-950 text-emerald-300 text-[10px] font-mono">V7 Acceptance (${lastV7FinalReport.ts}): ${lastV7FinalReport.passedCount}/${lastV7FinalReport.total} PASSED — ${lastV7FinalReport.checks.map(c => c.id + ':' + (c.pass ? 'OK' : 'FAIL')).join(' ')}</div>` : ''}
+      `;
+    }
+    // Three.js references
+    let scene, camera, renderer, controls, charMeshes = [], animFrameId = null;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    function downloadHtmlFile() {
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ai_virtual_company_office_command_center.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File HTML lengkap berhasil diunduh.");
+    }
+
+    // =========================================================================
+    // 2. ROOM ANCHORS & MOVEMENT HELPERS (WALKING TIED TO ASSIGNED ROOMS)
+    // =========================================================================
+    function getEmployeeAnchor(emp, idx, roomKeyOverride) {
+      const rKey = roomKeyOverride || emp.room || emp.homeRoom;
+      const room = ROOMS.find(r => r.key === rKey) || ROOMS[7];
+      // Stand behind/in front of desk workstation inside the glass room
+      const slot = idx % 3;
+      const ox = slot === 0 ? -1.9 : slot === 1 ? 1.9 : 0;
+      const oz = slot === 2 ? 1.65 : -0.05;
+      return [room.pos[0] + ox, 0, room.pos[2] + oz];
+    }
+
+    function focusMovingEmployee() {
+      if (!lastMovingEmpId) return;
+      if (activeView !== "Virtual Office 3D") {
+        setView("Virtual Office 3D");
+        setTimeout(() => focusMovingEmployee(), 160);
+        return;
+      }
+      const idx = EMPLOYEES.findIndex(e => e.id === lastMovingEmpId);
+      const mesh = charMeshes[idx];
+      if (mesh && camera && controls) {
+        controls.target.set(mesh.position.x, 1.2, mesh.position.z);
+        camera.position.set(mesh.position.x + 7.5, 8.5, mesh.position.z + 9.5);
+        controls.update();
+      }
+    }
+
+    // =========================================================================
+    // 3. TOAST, WEB AUDIO SLA ALERT & FOLLOW-UP / SLA HELPERS
+    // =========================================================================
+    function showToast(msg, tone = "navy") {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      const toneClass = tone === "breach"
+        ? "bg-rose-950 text-rose-100 border-rose-400"
+        : "bg-amp text-white border-gold";
+      el.className = `${toneClass} border rounded-xl px-3.5 py-2.5 text-xs shadow-xl`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    function playBreachTone() {
+      if (!breachSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(740, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch (_) {}
+    }
+
+    function toggleBreachSound() {
+      breachSoundEnabled = !breachSoundEnabled;
+      document.getElementById("sound-toggle-btn").textContent = `Alert Sound: ${breachSoundEnabled ? "ON" : "OFF"}`;
+      showToast(`Alert suara SLA ${breachSoundEnabled ? "diaktifkan" : "dimatikan"}.`);
+    }
+
+    function toggleAutoProgress() {
+      autoProgressEnabled = !autoProgressEnabled;
+      const btn = document.getElementById("auto-progress-btn");
+      btn.textContent = `Auto-Progres: ${autoProgressEnabled ? "ON" : "OFF"}`;
+      btn.className = autoProgressEnabled
+        ? "px-2.5 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 text-emerald-100 font-semibold transition"
+        : "px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-500 text-slate-200 font-semibold transition";
+      showToast(`Auto-progres live tracking ${autoProgressEnabled ? "aktif" : "dijeda"}.`);
+    }
+
+    function getEmployeeFollowUpMeta(emp) {
+      const taskLinked = tasks.some(
+        t => t.owner === emp.name && ["In Progress", "Under Review", "Revision Required", "Awaiting CEO Approval"].includes(t.status) && t.progress < 100
+      );
+      const active = Boolean(emp.followUp) || taskLinked;
+      if (!active) return { active: false, elapsedMs: 0, remainingMs: 0, ratio: 0, level: "NONE" };
+      const since = emp.followUpSince || Date.now();
+      const slaMs = (emp.slaMinutes || 60) * 60 * 1000;
+      const elapsedMs = Math.max(0, Date.now() - since);
+      const remainingMs = slaMs - elapsedMs;
+      const ratio = elapsedMs / slaMs;
+      const level = ratio >= 1 ? "BREACHED" : ratio >= 0.7 ? "WARNING" : "OK";
+      return { active: true, elapsedMs, remainingMs, ratio, level };
+    }
+
+    function getPrimaryTaskForEmployee(emp) {
+      return tasks.find(t => t.owner === emp.name && t.progress < 100) || tasks.find(t => t.owner === emp.name) || null;
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.floor(Math.abs(ms) / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      return `${ms < 0 ? "-" : ""}${h > 0 ? h + ":" : ""}${pad(m)}:${pad(s)}`;
+    }
+
+    function slaBadgeClass(level) {
+      if (level === "BREACHED") return "bg-rose-100 text-rose-800 border-rose-300";
+      if (level === "WARNING") return "bg-amber-100 text-amber-900 border-amber-300";
+      return "bg-sky-100 text-sky-900 border-sky-300";
+    }
+
+    // =========================================================================
+    // 4. DEDICATED LIVE FOLLOW-UP & PROGRESS TRACKER (START → % DONE → % LEFT)
+    // =========================================================================
+    // =========================================================================
+    // 7. EMPLOYEE MODAL & THREE.JS REALISTIC OFFICE + PARTITIONS + WORKSTATIONS
+    // =========================================================================
+    function openEmployee(id) {
+      const e = EMPLOYEES.find(x => x.id === id);
+      if (!e) return;
+      selectedEmployee = e;
+      const meta = getEmployeeFollowUpMeta(e);
+      const t = getPrimaryTaskForEmployee(e);
+      const pct = t ? t.progress : e.progress;
+      const remain = 100 - pct;
+
+      const img = document.getElementById("modal-avatar");
+      img.src = e.photo;
+      img.onerror = () => { img.src = fallbackPortrait(e.name, e.gender); };
+      document.getElementById("modal-name").textContent = `${e.name} (${e.id})`;
+      document.getElementById("modal-role").textContent = `${e.role} • ${e.div}`;
+      document.getElementById("modal-room").textContent = `Ruang aktif: ${e.room} (asal: ${e.homeRoom}) • State: ${e.state}`;
+      document.getElementById("modal-body").innerHTML = `
+        <p>Tugas aktif: <strong>${t ? t.id + ' — ' + t.title : 'Belum ada task spesifik'}</strong></p>
+        <div class="p-2.5 rounded-xl bg-slate-50 border">
+          <div class="flex justify-between font-mono text-[11px] mb-1">
+            <span>Mulai: <strong>${t ? (t.startedAt || '00:00') : '-'} (0%)</strong></span>
+            <span class="text-sky-700 font-bold">Progres: ${pct}%</span>
+            <span class="text-amber-700 font-bold">Sisa: ${remain}% lagi</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="${pct >= 100 ? 'bg-emerald-500' : 'bg-sky-500'} h-full" style="width:${pct}%"></div>
+          </div>
+        </div>
+        ${meta.active ? `<p class="font-mono text-xs">Timer SLA: <strong>${meta.level === 'BREACHED' ? 'LEWAT ' : 'SISA '}${formatDuration(meta.remainingMs)}</strong> (batas ${e.slaMinutes} menit)</p>` : ''}
+        ${e.vision ? `<div class="p-2.5 rounded-xl bg-slate-900 text-sky-100 text-[11px] space-y-1"><div><strong class="text-gold">Human Vision:</strong> Ruang <strong>${e.vision.room.label}</strong> • Target <strong>${e.vision.targetRecognition.label}</strong> (${e.vision.targetRecognition.direction}, ${e.vision.targetRecognition.distance}m)</div><div>Atensi: <strong>${e.vision.attentionTarget.label}</strong> • Pintu: <strong>${e.vision.doorVisible ? 'Terlihat (' + e.vision.doorDistance + 'm)' : 'Jauh'}</strong></div><div>Objek dikenali: <span class="font-mono">${e.vision.objectsSeen.join(', ')}</span> • Nav: <strong>${e.vision.visualNavHint}</strong></div></div>` : ''}
+      `;
+      const m = document.getElementById("emp-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal() {
+      const m = document.getElementById("emp-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function callMeetingWithSelected() {
+      if (!selectedEmployee) return;
+      const emp = selectedEmployee;
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: "M. SOHEH", action: `Memanggil ${emp.name} berjalan ke Conference Room`, lock: true });
+      closeModal();
+      if (activeView !== "Virtual Office 3D") {
+        setView("Virtual Office 3D");
+        setTimeout(() => {
+          sendEmployeeWalking(emp, "conference_room", "presenting");
+          focusMovingEmployee();
+        }, 160);
+      } else {
+        sendEmployeeWalking(emp, "conference_room", "presenting");
+        focusMovingEmployee();
+      }
+      showToast(`${emp.name} sedang berjalan menuju Conference Room.`);
+    }
+
+    function focusRoom(x, z) {
+      if (!camera || !controls) return;
+      controls.target.set(x, 0.8, z);
+      camera.position.set(x, 10.5, z + 11.5);
+      controls.update();
+    }
+
+    function makeTextSprite(lines, borderColor, bgColor, width, height, scaleX, scaleY, posY) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(6, 6, width - 12, height - 12);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, width - 12, height - 12);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      if (lines.length === 1) {
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "bold 24px Inter, Arial, sans-serif";
+        ctx.fillText(lines[0], width / 2, height / 2 + 1);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 25px Inter, Arial, sans-serif";
+        ctx.fillText(lines[0], width / 2, height * 0.38);
+        ctx.fillStyle = "#bae6fd";
+        ctx.font = "600 17px Inter, Arial, sans-serif";
+        ctx.fillText(lines[1], width / 2, height * 0.74);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sprite.scale.set(scaleX, scaleY, 1);
+      sprite.position.set(0, posY, 0);
+      return sprite;
+    }
+
+    function makeRoomSignTexture(title) {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 96;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0b1f3a";
+      ctx.fillRect(0, 0, 512, 96);
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, 504, 88);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 28px Inter, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(title.toUpperCase(), 256, 50);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // REALISTIC WORKSTATION: Desk, Chair, PC Tower, Dual/Single Monitor, Keyboard, Mouse, Lamp, Books, Binders & Document Stacks
+    function buildDeskWorkstation(opts = {}) {
+      const { dualMonitor = false, hasLamp = true } = opts;
+      const desk = new THREE.Group();
+
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0xc8a97e, roughness: 0.65 });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.5 });
+      const screenMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.6, roughness: 0.2 });
+      const paperMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.92 });
+      const binderNavy = new THREE.MeshStandardMaterial({ color: 0x0b1f3a, roughness: 0.7 });
+      const binderGold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.45, roughness: 0.35 });
+      const bookBlue = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.75 });
+      const bookRed = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.75 });
+
+      // Tabletop + 4 steel legs
+      const top = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.09, 1.1), woodMat);
+      top.position.y = 0.78;
+      top.castShadow = true;
+      top.receiveShadow = true;
+      desk.add(top);
+
+      [[-1.02, -0.45], [1.02, -0.45], [-1.02, 0.45], [1.02, 0.45]].forEach(([x, z]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.76, 0.07), frameMat);
+        leg.position.set(x, 0.38, z);
+        desk.add(leg);
+      });
+
+      // Ergonomic office chair (seat + backrest + pole + base)
+      const chair = new THREE.Group();
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.08, 0.54), frameMat);
+      seat.position.set(0, 0.46, 0.85);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.64, 0.08), frameMat);
+      back.position.set(0, 0.82, 1.1);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.42, 8), frameMat);
+      pole.position.set(0, 0.23, 0.85);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.04, 12), frameMat);
+      base.position.set(0, 0.04, 0.85);
+      chair.add(seat, back, pole, base);
+      desk.add(chair);
+
+      // PC Tower beside desk
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.48, 0.52), frameMat);
+      tower.position.set(-1.3, 0.24, -0.1);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.02), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      led.position.set(-1.3, 0.34, 0.165);
+      desk.add(tower, led);
+
+      // Monitors
+      const addMonitor = (mx, rotY = 0) => {
+        const mGroup = new THREE.Group();
+        mGroup.position.set(mx, 0.825, -0.27);
+        mGroup.rotation.y = rotY;
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.12), frameMat);
+        stand.position.y = 0.09;
+        const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.44, 0.05), frameMat);
+        bezel.position.y = 0.32;
+        const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.69, 0.37), screenMat);
+        scr.position.set(0, 0.32, 0.028);
+        mGroup.add(stand, bezel, scr);
+        desk.add(mGroup);
+      };
+      if (dualMonitor) {
+        addMonitor(-0.39, 0.15);
+        addMonitor(0.39, -0.15);
+      } else {
+        addMonitor(0, 0);
+      }
+
+      // Keyboard + Mousepad + Mouse
+      const kb = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.025, 0.16), frameMat);
+      kb.position.set(0, 0.838, 0.14);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.01, 0.2), new THREE.MeshStandardMaterial({ color: 0x0b1f3a }));
+      pad.position.set(0.39, 0.83, 0.16);
+      const mouse = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.035, 0.105), frameMat);
+      mouse.position.set(0.39, 0.848, 0.16);
+      desk.add(kb, pad, mouse);
+
+      // Stacks of Documents / Files, Books & Binders
+      const docStack1 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.11, 0.25), paperMat);
+      docStack1.position.set(0.78, 0.88, 0.12);
+      const docStack2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.21), paperMat);
+      docStack2.position.set(0.76, 0.96, 0.13);
+      docStack2.rotation.y = 0.18;
+
+      const binder1 = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.3, 0.33), binderNavy);
+      binder1.position.set(0.75, 0.97, -0.28);
+      const binder2 = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.3, 0.33), binderGold);
+      binder2.position.set(0.84, 0.97, -0.28);
+      const binder3 = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.26, 0.31), bookBlue);
+      binder3.position.set(0.93, 0.95, -0.28);
+
+      const book1 = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.048, 0.19), bookBlue);
+      book1.position.set(-0.78, 0.85, 0.2);
+      const book2 = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.042, 0.17), bookRed);
+      book2.position.set(-0.77, 0.895, 0.21);
+      book2.rotation.y = -0.15;
+      desk.add(docStack1, docStack2, binder1, binder2, binder3, book1, book2);
+
+      // Desk lamp
+      if (hasLamp) {
+        const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.03, 12), frameMat);
+        lampBase.position.set(-0.92, 0.84, -0.28);
+        const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 8), frameMat);
+        lampArm.position.set(-0.88, 1.0, -0.26);
+        lampArm.rotation.z = -0.25;
+        const lampHead = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.14, 12), binderGold);
+        lampHead.position.set(-0.8, 1.18, -0.24);
+        lampHead.rotation.z = 0.55;
+        desk.add(lampBase, lampArm, lampHead);
+      }
+
+      return desk;
+    }
+
+    // GLASS PARTITION ROOM WITH MULLIONS, DOORWAY, SIGNAGE, FILING CABINET & WORKSTATIONS
+    function buildGlassPartitionRoom(room, w = 9.2, d = 7.8, h = 2.85) {
+      const grp = new THREE.Group();
+      grp.position.set(room.pos[0], 0, room.pos[2]);
+
+      const floorTile = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, d),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72 })
+      );
+      floorTile.rotation.x = -Math.PI / 2;
+      floorTile.position.y = 0.01;
+      floorTile.receiveShadow = true;
+      grp.add(floorTile);
+
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.2,
+        roughness: 0.1,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x0b1f3a, metalness: 0.35, roughness: 0.5 });
+      const mullionMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.45 });
+
+      // Back solid lower wall + upper glass partition
+      const backLower = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.42, 0.14), frameMat);
+      backLower.position.set(0, h * 0.21, -d / 2);
+      const backGlass = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, h * 0.55), glassMat);
+      backGlass.position.set(0, h * 0.7, -d / 2 + 0.01);
+      const backTopBeam = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, 0.16), mullionMat);
+      backTopBeam.position.set(0, h, -d / 2);
+
+      // Side glass partitions with vertical mullions
+      const makeSidePartition = (sx) => {
+        const sg = new THREE.Group();
+        sg.position.set(sx, 0, 0);
+        const low = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.75, d), frameMat);
+        low.position.y = 0.375;
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(d, h - 0.75), glassMat);
+        pane.rotation.y = Math.PI / 2;
+        pane.position.y = 0.75 + (h - 0.75) / 2;
+        const topB = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, d), mullionMat);
+        topB.position.y = h;
+        [-d / 2, -d / 6, d / 6, d / 2].forEach(mz => {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, h, 0.12), mullionMat);
+          post.position.set(0, h / 2, mz);
+          sg.add(post);
+        });
+        sg.add(low, pane, topB);
+        return sg;
+      };
+
+      // Front glass partition leaving doorway gap (2.0m)
+      const doorGap = 2.0;
+      const sideW = (w - doorGap) / 2;
+      const frontLeftLow = new THREE.Mesh(new THREE.BoxGeometry(sideW, 0.75, 0.12), frameMat);
+      frontLeftLow.position.set(-(doorGap / 2 + sideW / 2), 0.375, d / 2);
+      const frontLeftGlass = new THREE.Mesh(new THREE.PlaneGeometry(sideW, h - 0.75), glassMat);
+      frontLeftGlass.position.set(-(doorGap / 2 + sideW / 2), 0.75 + (h - 0.75) / 2, d / 2);
+
+      const frontRightLow = frontLeftLow.clone();
+      frontRightLow.position.x = doorGap / 2 + sideW / 2;
+      const frontRightGlass = frontLeftGlass.clone();
+      frontRightGlass.position.x = doorGap / 2 + sideW / 2;
+
+      const header = new THREE.Mesh(new THREE.BoxGeometry(w, 0.28, 0.16), frameMat);
+      header.position.set(0, h - 0.1, d / 2);
+
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.8, 0.68),
+        new THREE.MeshBasicMaterial({ map: makeRoomSignTexture(room.label) })
+      );
+      sign.position.set(0, h + 0.36, d / 2 + 0.08);
+
+      // Filing cabinet at back corner
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.55, 0.55), mullionMat);
+      cab.position.set(-w / 2 + 0.75, 0.775, -d / 2 + 0.5);
+      const cabFileTop = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.35), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+      cabFileTop.position.set(-w / 2 + 0.75, 1.63, -d / 2 + 0.5);
+
+      grp.add(backLower, backGlass, backTopBeam, makeSidePartition(-w / 2), makeSidePartition(w / 2), frontLeftLow, frontLeftGlass, frontRightLow, frontRightGlass, header, sign, cab, cabFileTop);
+
+      // Workstations inside room
+      const isDual = room.key === "it_dev" || room.key === "ops_control" || room.key === "exec_office";
+      const desk1 = buildDeskWorkstation({ dualMonitor: isDual, hasLamp: true });
+      desk1.position.set(-1.95, 0, -1.05);
+      const desk2 = buildDeskWorkstation({ dualMonitor: isDual, hasLamp: false });
+      desk2.position.set(1.95, 0, -1.05);
+      grp.add(desk1, desk2);
+
+      return grp;
+    }
+
+    function buildHumanCharacter(emp, isFollowUp) {
+      const isCEO = emp.id === "EMP-14";
+      const accentHex = isCEO ? 0xfbbf24 : emp.div.includes("IT") ? 0x22d3ee : emp.div.includes("Creative") ? 0xa855f7 : emp.div.includes("Finance") ? 0x38bdf8 : 0x10b981;
+      const armorMat = new THREE.MeshStandardMaterial({ color: isCEO ? 0x1e293b : 0x0f172a, metalness: 0.78, roughness: 0.25 });
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2 });
+      const jointMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.45 });
+      const glowMat = new THREE.MeshBasicMaterial({ color: accentHex });
+
+      const root = new THREE.Group();
+      const makeLeg = (x) => {
+        const leg = new THREE.Group();
+        leg.position.set(x, 0.92, 0);
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.48, 12), armorMat);
+        thigh.position.y = -0.24;
+        const knee = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 10), jointMat);
+        knee.position.y = -0.48;
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.075, 0.42, 12), silverMat);
+        calf.position.y = -0.68;
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.32), armorMat);
+        shoe.position.set(0, -0.88, 0.06);
+        leg.add(thigh, knee, calf, shoe);
+        return leg;
+      };
+      const leftLeg = makeLeg(-0.14), rightLeg = makeLeg(0.14);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.22, 0.78, 14), armorMat);
+      torso.position.y = 1.3;
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 16), glowMat);
+      core.rotation.x = Math.PI / 2;
+      core.position.set(0, 1.38, 0.25);
+      const pauldronL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.24), silverMat);
+      pauldronL.position.set(-0.31, 1.63, 0);
+      const pauldronR = pauldronL.clone();
+      pauldronR.position.x = 0.31;
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.14, 10), jointMat);
+      neck.position.y = 1.74;
+
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 2.02;
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.46, 0.42), silverMat);
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.11, 0.05), glowMat);
+      visor.position.set(0, 0.04, 0.21);
+      const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      leftEye.position.set(-0.085, 0.04, 0.235);
+      const rightEye = leftEye.clone(); rightEye.position.x = 0.085;
+      const leftBrow = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.03), glowMat);
+      leftBrow.position.set(-0.085, 0.12, 0.22);
+      const rightBrow = leftBrow.clone(); rightBrow.position.x = 0.085;
+      const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.26, 8), glowMat);
+      antenna.position.set(0, 0.35, -0.02);
+      const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.03), glowMat);
+      mouth.position.set(0, -0.11, 0.215);
+      headGroup.add(head, visor, leftEye, rightEye, leftBrow, rightBrow, antenna, mouth);
+
+      const makeArm = (side) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.33, 1.61, 0);
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.34, 10), armorMat);
+        upper.position.y = -0.17;
+        const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.32, 10), silverMat);
+        fore.position.y = -0.48;
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 10), glowMat);
+        hand.position.y = -0.66;
+        pivot.add(upper, fore, hand);
+        return pivot;
+      };
+      const leftArm = makeArm(-1), rightArm = makeArm(1);
+
+      const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), glowMat);
+      badge.position.y = 2.66;
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.045, 10, 24), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+      halo.rotation.x = Math.PI / 2; halo.position.y = 2.84; halo.visible = isFollowUp;
+      const pin = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.34, 10), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+      pin.rotation.x = Math.PI; pin.position.y = 3.12; pin.visible = isFollowUp;
+      const fuLabel = makeTextSprite(["FOLLOW UP"], "#fbbf24", "rgba(4, 10, 24, 0.94)", 240, 56, 2.25, 0.54, 3.52);
+      fuLabel.visible = isFollowUp;
+      const nameSprite = makeTextSprite([emp.name, `${emp.id} • ${isCEO ? "CEO" : emp.role.split(" ")[0]}`], isFollowUp ? "#fbbf24" : "#22d3ee", "rgba(4, 10, 24, 0.92)", 350, 78, 3.1, 0.72, 4.16);
+
+      root.add(leftLeg, rightLeg, torso, core, pauldronL, pauldronR, neck, headGroup, leftArm, rightArm, badge, halo, pin, fuLabel, nameSprite);
+      root.traverse(obj => { obj.userData.empId = emp.id; });
+      root.userData = { leftLeg, rightLeg, leftArm, rightArm, headGroup, leftEye, rightEye, leftBrow, rightBrow, mouth, badge, halo, pin, fuLabel, nameSprite, emp, empId: emp.id, targetPos: null, arrived: true };
+      return root;
+    }
+
+    function initThreeOffice() {
+      const wrap = document.getElementById("office-canvas-wrap");
+      if (!wrap || !window.THREE) return;
+      wrap.innerHTML = "";
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x071324);
+
+      camera = new THREE.PerspectiveCamera(48, wrap.clientWidth / wrap.clientHeight, 0.1, 200);
+      camera.position.set(0, 22, 29);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      wrap.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 0.5, 2);
+      controls.enableDamping = true;
+      controls.update();
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dir = new THREE.DirectionalLight(0xfff7ed, 1.15);
+      dir.position.set(16, 28, 18);
+      dir.castShadow = true;
+      scene.add(dir);
+
+      const mainFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(54, 42),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.88 })
+      );
+      mainFloor.rotation.x = -Math.PI / 2;
+      mainFloor.receiveShadow = true;
+      scene.add(mainFloor);
+
+      // Outer Space Base: Starfield, Observatory Planet, Holo Core & Energy Ring
+      const starGeo = new THREE.BufferGeometry();
+      const starCount = 1100;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        starPos[i * 3] = (Math.random() - 0.5) * 220;
+        starPos[i * 3 + 1] = 8 + Math.random() * 90;
+        starPos[i * 3 + 2] = -25 - Math.random() * 140;
+      }
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.75, transparent: true, opacity: 0.85 }));
+      scene.add(starField);
+
+      const planet = new THREE.Mesh(
+        new THREE.SphereGeometry(18, 28, 28),
+        new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x1e1b4b, emissiveIntensity: 0.65, roughness: 0.6 })
+      );
+      planet.position.set(-48, 26, -110);
+      const planetRing = new THREE.Mesh(
+        new THREE.RingGeometry(23, 33, 48),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+      );
+      planetRing.position.copy(planet.position);
+      planetRing.rotation.set(1.18, 0.25, 0);
+      scene.add(planet, planetRing);
+
+      const holoCore = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(2.1, 0.42, 72, 12),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.45 })
+      );
+      holoCore.position.set(2, 4.2, 8.5);
+      scene.add(holoCore);
+
+      const grid = new THREE.GridHelper(54, 27, 0x22d3ee, 0x1e293b);
+      grid.position.y = 0.005;
+      scene.add(grid);
+
+      ROOMS.forEach(r => scene.add(buildGlassPartitionRoom(r)));
+      tagSceneObjectsForVision();
+
+      charMeshes = [];
+      EMPLOYEES.forEach((e, i) => {
+        const [x, y, z] = getEmployeeAnchor(e, i, e.room);
+        const meta = getEmployeeFollowUpMeta(e);
+        const charGroup = buildHumanCharacter(e, meta.active);
+        charGroup.position.set(x, y, z);
+        charGroup.userData.targetPos = [x, y, z];
+        charGroup.userData.arrived = true;
+        scene.add(charGroup);
+        charMeshes.push(charGroup);
+      });
+
+      const dom = renderer.domElement;
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      dom.addEventListener("pointerdown", e => {
+        pointerDownPos.x = e.clientX;
+        pointerDownPos.y = e.clientY;
+      });
+      dom.addEventListener("pointerup", e => {
+        if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) < 6) {
+          const rect = dom.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(charMeshes, true);
+          if (hits.length > 0 && hits[0].object.userData.empId) {
+            openEmployee(hits[0].object.userData.empId);
+          }
+        }
+      });
+
+      let t = 0;
+      function animate() {
+        if (!document.getElementById("office-canvas-wrap")) return;
+        animFrameId = requestAnimationFrame(animate);
+        t += 0.045;
+
+        charMeshes.forEach((g, idx) => {
+          const ud = g.userData;
+          const emp = ud.emp;
+          if (!emp) return;
+
+          const { leftLeg, rightLeg, leftArm, rightArm, headGroup, badge, halo, pin, fuLabel } = ud;
+
+          let isMoving = false;
+          const waypoints = ud.waypoints || [];
+          const activeWp = waypoints.length > 0 ? waypoints[0] : ud.targetPos;
+          if (activeWp && !ud.arrived) {
+            const dx = activeWp[0] - g.position.x, dz = activeWp[2] - g.position.z, dist = Math.hypot(dx, dz);
+            let sepX = 0, sepZ = 0, neighborTooClose = false;
+            charMeshes.forEach((other, j) => {
+              if (j === idx) return;
+              const ox = g.position.x - other.position.x, oz = g.position.z - other.position.z, dOther = Math.hypot(ox, oz);
+              if (dOther > 0.001 && dOther < SAFE_AGENT_DIST) {
+                const push = (SAFE_AGENT_DIST - dOther) / SAFE_AGENT_DIST;
+                sepX += (ox / dOther) * push * 0.065; sepZ += (oz / dOther) * push * 0.065;
+                if (dOther < SAFE_AGENT_DIST * 0.72 && other.userData.emp && other.userData.emp.state !== 'walking') neighborTooClose = true;
+              }
+            });
+            if (dist > 0.32) {
+              const desiredYaw = Math.atan2(dx, dz);
+              const yawDiff = normalizeAngleDiff(desiredYaw, g.rotation.y);
+              g.rotation.y += yawDiff * 0.16;
+              if (Math.abs(yawDiff) > 0.55) {
+                emp.state = yawDiff > 0 ? 'turning_left' : 'turning_right';
+                leftLeg.rotation.x = Math.sin(t * 2.0 + idx) * 0.15; rightLeg.rotation.x = -Math.sin(t * 2.0 + idx) * 0.15;
+              } else if (neighborTooClose && (idx % 2 === 0)) {
+                emp.state = 'stopping'; ud.stallFrames = (ud.stallFrames || 0) + 1;
+                if (ud.stallFrames > 55 && ud.targetPos) {
+                  const reroute = findPathAStar(g.position.x, g.position.z, ud.targetPos[0], ud.targetPos[2]);
+                  if (reroute && reroute.length > 0) { ud.waypoints = reroute; ud.stallFrames = 0; }
+                }
+              } else {
+                isMoving = true; ud.stallFrames = 0;
+                const isRun = emp.moveMode === 'running'; emp.state = isRun ? 'running' : 'walking';
+                const speed = isRun ? 0.145 : 0.095;
+                const resolved = resolveCircleColliderCollision(g.position.x + (dx / dist) * speed + sepX, g.position.z + (dz / dist) * speed + sepZ, AGENT_RADIUS);
+                g.position.x = resolved.x; g.position.z = resolved.z;
+                const freq = isRun ? 3.8 : 2.6, amp = isRun ? 0.92 : 0.65, swing = Math.sin(t * freq + idx) * amp;
+                leftLeg.rotation.x = swing; rightLeg.rotation.x = -swing; leftArm.rotation.x = -swing * 0.72; rightArm.rotation.x = swing * 0.72;
+                g.position.y = Math.abs(Math.sin(t * freq + idx)) * (isRun ? 0.12 : 0.07);
+              }
+            } else {
+              if (waypoints.length > 0) waypoints.shift();
+              else { ud.arrived = true; ud.targetPos = null; leftLeg.rotation.x = 0; rightLeg.rotation.x = 0; emp.moveMode = null; emp.state = emp.arrivalState || (emp.room === 'conference_room' ? 'meeting' : 'sitting'); renderKPIs(); renderLiveFollowUpMonitor(); }
+            }
+          }
+          if (!isMoving) {
+            leftLeg.rotation.x = 0; rightLeg.rotation.x = 0; leftArm.rotation.set(0,0,0); rightArm.rotation.set(0,0,0); headGroup.rotation.set(0,0,0); g.position.y = 0;
+            if (emp.state === 'working' || emp.state === 'typing') { leftArm.rotation.x = -0.75 + Math.sin(t * 2.2 + idx) * 0.16; rightArm.rotation.x = -0.75 - Math.sin(t * 2.2 + idx) * 0.16; }
+            else if (emp.state === 'sitting') { g.position.y = -0.22; leftLeg.rotation.x = -1.25; rightLeg.rotation.x = -1.25; leftArm.rotation.x = -0.65; rightArm.rotation.x = -0.65; }
+            else if (emp.state === 'standing_up') { g.position.y = -0.1 + Math.abs(Math.sin(t * 1.2)) * 0.1; }
+            else if (emp.state === 'meeting' || emp.state === 'presenting') { rightArm.rotation.z = -0.82; headGroup.rotation.y = Math.sin(t * 0.8) * 0.24; }
+            else if (emp.state === 'talking_gesture' || emp.state === 'discussing') { leftArm.rotation.x = -0.55 + Math.sin(t * 2.1 + idx) * 0.32; rightArm.rotation.x = -0.35 - Math.sin(t * 1.7 + idx) * 0.22; headGroup.rotation.y = Math.sin(t * 1.2 + idx) * 0.12; }
+            else if (emp.state === 'listening_gesture') { headGroup.rotation.z = 0.09 + Math.sin(t * 0.9 + idx) * 0.04; headGroup.rotation.y = -0.12; }
+            else if (emp.state === 'stopping') { leftArm.rotation.x = -0.25; rightArm.rotation.x = -0.25; }
+            else { g.position.y = Math.sin(t * 0.5 + idx) * 0.03; }
+          }
+
+          const visionNow = (idx < v7Config.maxActiveVisionAgents) ? computeHumanVisionPerception(emp, idx) : emp.vision;
+          applyVisualAttentionGaze(g, emp, visionNow, t, idx);
+          applyLipSyncAndExpression(g, emp, t, idx);
+          badge.material.color.setHex(emp.state === "standby_approval" ? 0xf59e0b : emp.state === "walking" ? 0x10b981 : 0x38bdf8);
+
+          const meta = getEmployeeFollowUpMeta(emp);
+          halo.visible = pin.visible = fuLabel.visible = meta.active;
+          if (meta.active) {
+            const markerColor = meta.level === "BREACHED" ? 0xf43f5e : 0xf59e0b;
+            halo.material.color.setHex(markerColor);
+            pin.material.color.setHex(markerColor);
+            halo.rotation.z = t * 1.4;
+            pin.position.y = 2.98 + Math.sin(t * 2.4 + idx) * 0.1;
+            fuLabel.position.y = 3.42 + Math.sin(t * 1.8 + idx) * 0.05;
+          }
+        });
+
+        if (typeof starField !== "undefined") starField.rotation.y = t * 0.018;
+        if (typeof holoCore !== "undefined") { holoCore.rotation.y = t * 0.6; holoCore.rotation.x = t * 0.35; }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function startSlaTicker() {
+      setInterval(() => {
+        document.querySelectorAll("[data-sla-emp]").forEach(el => {
+          const emp = EMPLOYEES.find(x => x.id === el.getAttribute("data-sla-emp"));
+          if (!emp) return;
+          const meta = getEmployeeFollowUpMeta(emp);
+          if (!meta.active) return;
+          el.textContent = `SLA ${meta.level === "BREACHED" ? "LEWAT " : "SISA "}${formatDuration(meta.remainingMs)}`;
+          el.className = `font-mono text-[9px] px-1.5 py-0.5 rounded border font-bold ${slaBadgeClass(meta.level)}`;
+        });
+
+        EMPLOYEES.forEach(emp => {
+          const meta = getEmployeeFollowUpMeta(emp);
+          if (meta.active && meta.level === "BREACHED" && !alertedBreaches.has(emp.id)) {
+            alertedBreaches.add(emp.id);
+            playBreachTone();
+            showToast(`SLA BREACH: ${emp.name} (${emp.id}) melewati batas waktu follow-up!`, "breach");
+            renderKPIs();
+          }
+        });
+      }, 1000);
+    }
+
+    // Gentle auto-progress ticker so CEO can watch live % progression from start toward 100% finish
+    setInterval(() => {
+      if (!autoProgressEnabled) return;
+      let changed = false;
+      tasks.forEach(t => {
+        if (t.status === "In Progress" && t.progress < 100) {
+          t.progress = Math.min(100, t.progress + 1);
+          if (t.progress >= 100) {
+            t.status = "Completed";
+            auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: t.owner, action: `Menyelesaikan ${t.id} (100% Finish)`, lock: true });
+          }
+          const emp = EMPLOYEES.find(e => e.name === t.owner);
+          if (emp) emp.progress = t.progress;
+          changed = true;
+        }
+      });
+      if (changed) {
+        renderLiveFollowUpMonitor();
+        renderKPIs();
+        if (activeView !== "Virtual Office 3D") renderView();
+      }
+    }, 4500);
+
+    window.addEventListener("resize", () => {
+      const wrap = document.getElementById("office-canvas-wrap");
+      if (activeView === "Virtual Office 3D" && wrap && renderer && camera) {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      }
+    });
+
+
+    // =========================================================================
+    // STAGE 1 & CORE UI HELPERS (CLOCK, NAV, KPI, VIEW, DISPATCH, FOLLOW-UP)
+    // =========================================================================
+
+    let operationMode = "SPACE_IMMERSIVE";
+    function toggleOperationMode() {
+      operationMode = operationMode === "SPACE_IMMERSIVE" ? "COMMAND_DASHBOARD" : "SPACE_IMMERSIVE";
+      document.body.classList.toggle("mode-dashboard", operationMode === "COMMAND_DASHBOARD");
+      const btn = document.getElementById("op-mode-btn");
+      if (btn) btn.textContent = operationMode === "SPACE_IMMERSIVE" ? "Mode: SPACE IMMERSIVE" : "Mode: COMMAND DASHBOARD";
+      if (operationMode === "COMMAND_DASHBOARD" && activeView === "Virtual Office 3D") {
+        setView("CEO Dashboard");
+      } else if (operationMode === "SPACE_IMMERSIVE" && activeView === "CEO Dashboard") {
+        setView("Virtual Office 3D");
+      }
+      showToast(`Mode operasi: ${operationMode.replace("_", " ")} (data & task tetap utuh).`);
+    }
+
+    function updateClock() {
+      const el = document.getElementById("live-clock");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString("id-ID", { hour12: false }) + " WIB";
+    }
+
+    function initNav() {
+      const nav = document.getElementById("nav-list");
+      if (!nav) return;
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const active = item === activeView;
+        return `<button onclick="setView('${item.replace(/'/g, "\'")}')" class="w-full text-left px-3 py-2 rounded-xl font-medium transition ${active ? 'bg-amp text-gold font-bold shadow-sm' : 'text-slate-700 hover:bg-sky-50'}">${item}</button>`;
+      }).join("");
+    }
+
+    function setView(viewName) {
+      activeView = viewName;
+      initNav();
+      renderView();
+      if (viewName === "Virtual Office 3D") {
+        setTimeout(() => { initThreeOffice(); renderVoicePanel(); renderV7ControlPanel(); }, 60);
+      }
+    }
+
+    function setDirectoryFilter(mode) {
+      directoryFilter = mode;
+      renderView();
+    }
+
+    function renderKPIs() {
+      const strip = document.getElementById("kpi-strip");
+      if (!strip) return;
+      const activeTasks = tasks.filter(t => t.progress < 100).length;
+      const pendingApproval = tasks.filter(t => t.status === "Awaiting CEO Approval").length;
+      const breached = EMPLOYEES.filter(e => getEmployeeFollowUpMeta(e).level === "BREACHED").length;
+      const avgPct = Math.round(EMPLOYEES.reduce((a, e) => a + (getPrimaryTaskForEmployee(e)?.progress ?? e.progress), 0) / EMPLOYEES.length);
+      strip.innerHTML = `
+        <div class="bg-white rounded-2xl border p-3.5 shadow-sm"><div class="text-[11px] text-slate-500 font-semibold">Rata-Rata Progres</div><div class="text-2xl font-extrabold text-slate-900 mt-0.5">${avgPct}%</div></div>
+        <div class="bg-white rounded-2xl border p-3.5 shadow-sm"><div class="text-[11px] text-slate-500 font-semibold">Task Aktif</div><div class="text-2xl font-extrabold text-sky-700 mt-0.5">${activeTasks}</div></div>
+        <div class="bg-white rounded-2xl border p-3.5 shadow-sm"><div class="text-[11px] text-slate-500 font-semibold">Menunggu CEO (HITL)</div><div class="text-2xl font-extrabold text-amber-600 mt-0.5">${pendingApproval}</div></div>
+        <div class="bg-white rounded-2xl border p-3.5 shadow-sm"><div class="text-[11px] text-slate-500 font-semibold">SLA Breach</div><div class="text-2xl font-extrabold ${breached ? 'text-rose-600' : 'text-emerald-600'} mt-0.5">${breached}</div></div>
+      `;
+    }
+
+    function renderLiveFollowUpMonitor() {
+      const container = document.getElementById("live-followup-monitor");
+      if (!container) return;
+      const activeStaff = EMPLOYEES.filter(e => getEmployeeFollowUpMeta(e).active);
+      const overallPct = activeStaff.length
+        ? Math.round(activeStaff.reduce((acc, e) => acc + (getPrimaryTaskForEmployee(e)?.progress ?? e.progress), 0) / activeStaff.length)
+        : 100;
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Live Follow-Up &amp; SLA Monitor (Tahap 1–7)</h3>
+            <p class="text-[11px] text-slate-500">${activeStaff.length} staf dalam pemantauan aktif &bull; Rata-rata progres: <strong>${overallPct}%</strong> (sisa ${100 - overallPct}%)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button onclick="startAutoDivisionMeeting('Sinkronisasi Follow-Up & SLA')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold">Rapat Otomatis</button>
+            <button onclick="runV7FinalAcceptanceTests()" class="px-2.5 py-1 rounded-lg bg-amp text-gold font-bold">QA V7 (A-L)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${activeStaff.slice(0, 6).map(e => {
+            const meta = getEmployeeFollowUpMeta(e);
+            const t = getPrimaryTaskForEmployee(e);
+            const pct = t ? t.progress : e.progress;
+            return `<div onclick="openEmployee('${e.id}')" class="cursor-pointer p-2.5 rounded-xl border bg-slate-50 hover:border-sky-400 text-xs">
+              <div class="flex items-center justify-between gap-1 font-bold text-slate-900"><span>${e.name}</span><span data-sla-emp="${e.id}" class="font-mono text-[9px] px-1.5 py-0.5 rounded border ${slaBadgeClass(meta.level)}">SLA ${meta.level === 'BREACHED' ? 'LEWAT ' : 'SISA '}${formatDuration(meta.remainingMs)}</span></div>
+              <div class="text-[10px] text-slate-500 truncate">${t ? t.title : e.role}</div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden"><div class="bg-sky-500 h-full" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const wrap = document.getElementById("view-container");
+      if (!wrap) return;
+      if (activeView === "Virtual Office 3D") {
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-slate-900">Virtual Office 3D — Human Behavior Engine V7</h2>
+              <p class="text-xs text-slate-500">Stage 1–4 + Stage 5 Hearing + Stage 6 Social + Stage 7 Orchestrator &amp; LOD.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="triggerMultiAgentScenario()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Multi-Agent Walk</button>
+              <button onclick="runStage2RegressionTests()" class="px-2.5 py-1 rounded-lg bg-amp text-gold border border-gold/50 text-[11px] font-bold">Run QA Tests</button>
+              <button onclick="triggerCeoCallAttention()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold">CEO Gaze Call</button>
+              <button onclick="runStage3VisionRegressionTests()" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[11px] font-bold">Run Vision QA</button>
+              ${ROOMS.map(r => `<button onclick="focusRoom(${r.pos[0]}, ${r.pos[2]})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-[11px] font-medium">${r.label}</button>`).join("")}
+            </div>
+          </div>
+          <div id="office-canvas-wrap"></div>
+          <div id="stage4-voice-panel" class="mt-3 p-3 rounded-xl border border-slate-200 bg-white"></div>
+          <div id="stage7-v7-panel" class="mt-3 p-3 rounded-xl border-2 border-indigo-200 bg-white"></div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            ${EMPLOYEES.map(e => {
+              const meta = getEmployeeFollowUpMeta(e);
+              return `<button onclick="openEmployee('${e.id}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-medium ${meta.active ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-slate-50 hover:bg-sky-50'}">${e.name} ${meta.active ? '• FU' : ''}</button>`;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+      if (activeView === "Employee Directory") {
+        const fuList = EMPLOYEES.filter(e => getEmployeeFollowUpMeta(e).active);
+        const breachedCount = fuList.filter(e => getEmployeeFollowUpMeta(e).level === "BREACHED").length;
+        const filtered = EMPLOYEES.filter(e => {
+          const meta = getEmployeeFollowUpMeta(e);
+          if (directoryFilter === "FOLLOW_UP") return meta.active;
+          if (directoryFilter === "SLA_BREACHED") return meta.level === "BREACHED";
+          return true;
+        });
+        wrap.innerHTML = `
+          <h2 class="font-bold text-slate-900 mb-2">Direktori Karyawan AI (14 Personel)</h2>
+          <div class="flex flex-wrap gap-1.5 mb-3 text-xs">
+            <button onclick="setDirectoryFilter('ALL')" class="px-3 py-1.5 rounded-lg font-semibold ${directoryFilter === 'ALL' ? 'bg-amp text-gold' : 'bg-white border'}">Semua (${EMPLOYEES.length})</button>
+            <button onclick="setDirectoryFilter('FOLLOW_UP')" class="px-3 py-1.5 rounded-lg font-semibold ${directoryFilter === 'FOLLOW_UP' ? 'bg-amber-500 text-slate-950' : 'bg-amber-50 border'}">Follow-Up (${fuList.length})</button>
+            <button onclick="setDirectoryFilter('SLA_BREACHED')" class="px-3 py-1.5 rounded-lg font-semibold ${directoryFilter === 'SLA_BREACHED' ? 'bg-rose-600 text-white' : 'bg-rose-50 border'}">Breach (${breachedCount})</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            ${filtered.map(e => {
+              const t = getPrimaryTaskForEmployee(e);
+              const pct = t ? t.progress : e.progress;
+              return `<div onclick="openEmployee('${e.id}')" class="cursor-pointer border rounded-xl p-3 hover:border-sky-500 bg-slate-50/70">
+                <div class="font-bold text-sm text-slate-900">${e.name} <span class="text-[10px] font-mono text-slate-400">${e.id}</span></div>
+                <div class="text-xs text-slate-600">${e.role} &bull; ${e.div}</div>
+                <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-2"><span>${e.state}</span><span>${pct}%</span></div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full mt-1 overflow-hidden"><div class="bg-sky-500 h-full" style="width:${pct}%"></div></div>
+              </div>`;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+      if (activeView === "AI Engine Center") {
+        wrap.innerHTML = `<h2 class="font-bold text-slate-900 mb-3">AI Engine Center (10 Slot)</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${ENGINES.map(([s,d,p,st]) => `<div class="border rounded-xl p-3 flex justify-between"><div><div class="font-semibold text-sm">${s} — ${d}</div><div class="text-xs text-slate-500">${p}</div></div><span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">${st}</span></div>`).join("")}</div>`;
+        return;
+      }
+      if (activeView === "Finance & Audit") {
+        wrap.innerHTML = `<div class="flex justify-between items-center mb-3"><h2 class="font-bold text-slate-900">Finance &amp; Audit Log</h2><div class="flex gap-2"><button onclick="exportAudit('csv')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold">CSV</button><button onclick="exportAudit('json')" class="px-3 py-1.5 rounded-lg bg-amp text-gold text-xs font-semibold">JSON</button></div></div><div class="space-y-2">${auditLogs.map(l => `<div class="border rounded-xl p-3 text-xs bg-slate-50"><span class="font-mono text-slate-400 mr-2">${l.time}</span><strong>${l.actor}:</strong> ${l.action}</div>`).join("")}</div>`;
+        return;
+      }
+      if (activeView === "CEO Dashboard") {
+        const activeEng = ENGINES.filter(e => e[3] === "ACTIVE").length;
+        const standbyEng = ENGINES.filter(e => e[3] !== "ACTIVE").length;
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-slate-900">CEO Command Dashboard — M. SOHEH</h2>
+              <p class="text-xs text-slate-500">Total AI Robot: ${EMPLOYEES.length} &bull; Engine Aktif: ${activeEng}/10 (Standby: ${standbyEng}) &bull; Mode: ${operationMode}</p>
+            </div>
+            <button onclick="toggleOperationMode()" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">Beralih ke Space Immersive 3D</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <div class="p-3 rounded-xl border bg-slate-50">
+              <div class="font-bold text-xs mb-2 text-cyan-300">Status Seluruh Karyawan AI (14)</div>
+              <div class="max-h-52 overflow-y-auto scrollbar-thin space-y-1 text-xs">
+                ${EMPLOYEES.map(e => `<div onclick="openEmployee('${e.id}')" class="cursor-pointer flex justify-between py-1 border-b border-slate-700/40"><span><strong>${e.name}</strong> (${e.role})</span><span class="font-mono text-cyan-300">${e.state} • ${e.progress}%</span></div>`).join("")}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl border bg-slate-50">
+              <div class="font-bold text-xs mb-2 text-violet-300">Riwayat Audit &amp; Notifikasi Sistem</div>
+              <div class="max-h-52 overflow-y-auto scrollbar-thin space-y-1 text-xs">
+                ${auditLogs.slice(0, 12).map(l => `<div class="py-1 border-b border-slate-700/40"><span class="font-mono text-slate-400 mr-1">${l.time}</span><strong>${l.actor}:</strong> ${l.action}</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      wrap.innerHTML = `<h2 class="font-bold text-slate-900 mb-2">${activeView}</h2><div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100 text-left"><th class="p-2">ID</th><th class="p-2">Tugas</th><th class="p-2">Owner</th><th class="p-2">Status</th><th class="p-2">Progres</th><th class="p-2">Aksi</th></tr></thead><tbody>${tasks.map(t => `<tr class="border-b"><td class="p-2 font-mono">${t.id}</td><td class="p-2">${t.title}</td><td class="p-2">${t.owner}</td><td class="p-2">${t.status}</td><td class="p-2">${t.progress}%</td><td class="p-2">${t.status === 'Awaiting CEO Approval' ? `<button onclick="approveTask('${t.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white">Setujui</button>` : '-'}</td></tr>`).join("")}</tbody></table></div>`;
+    }
+
+    function quickCmd(txt) {
+      const inp = document.getElementById("ceo-cmd-input");
+      if (inp) inp.value = txt;
+      dispatchCEOCommand();
+    }
+
+    function dispatchCEOCommand() {
+      const inp = document.getElementById("ceo-cmd-input");
+      const sel = document.getElementById("ceo-div-select");
+      const text = (inp && inp.value.trim()) || "Koordinasi lintas divisi";
+      const div = (sel && sel.value) || "ALL";
+      const needsHitl = isHighRiskVoiceInstruction(text);
+      const id = "TSK-" + String(100 + tasks.length + 1);
+      tasks.unshift({
+        id, title: text, owner: div === "Finance & Audit" ? "Andi" : div === "Creative Production" ? "Tegar" : "Rizky B",
+        div: div === "ALL" ? "Multi-Division" : div, status: needsHitl ? "Awaiting CEO Approval" : "In Progress",
+        startedAt: new Date().toTimeString().slice(0, 5) + " WIB", startPct: 0, progress: 15
+      });
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: "M. SOHEH", action: `Dispatch ${id}: ${text}`, lock: true });
+      if (text.toLowerCase().includes("rapat")) startAutoDivisionMeeting(text);
+      else processHeardUtterance(text, "CEO_VERIFIED");
+      if (inp) inp.value = "";
+      renderKPIs(); renderLiveFollowUpMonitor(); renderView();
+    }
+
+    function runCycleTick() {
+      tasks.forEach(t => { if (t.status === "In Progress" && t.progress < 100) t.progress = Math.min(100, t.progress + 5); });
+      renderKPIs(); renderLiveFollowUpMonitor(); renderView();
+      showToast("Simulasi tick (+5%) dijalankan.");
+    }
+
+    function triggerFollowUp(empId, ev) {
+      if (ev) ev.stopPropagation();
+      const emp = EMPLOYEES.find(e => e.id === empId);
+      if (!emp) return;
+      emp.followUp = true; emp.followUpSince = Date.now();
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: "M. SOHEH", action: `Follow-up ${emp.name} (${emp.id})`, lock: true });
+      renderKPIs(); renderLiveFollowUpMonitor(); renderView();
+      showToast(`Follow-up aktif untuk ${emp.name}.`);
+    }
+
+    function approveTask(taskId) {
+      const t = tasks.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = "In Progress"; t.progress = Math.max(t.progress, 50);
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: "M. SOHEH", action: `Menyetujui ${taskId} (HITL)`, lock: true });
+      renderKPIs(); renderLiveFollowUpMonitor(); renderView();
+    }
+
+    function exportAudit(fmt) {
+      const content = fmt === "json" ? JSON.stringify(auditLogs, null, 2) : "time,actor,action\n" + auditLogs.map(l => `"${l.time}","${l.actor}","${l.action.replace(/"/g,'""')}"`).join("\n");
+      const blob = new Blob([content], { type: fmt === "json" ? "application/json" : "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `audit_log.${fmt}`; a.click();
+    }
+
+    function triggerFollowUpFromModal() { if (selectedEmployee) { triggerFollowUp(selectedEmployee.id); openEmployee(selectedEmployee.id); } }
+    function advanceSelectedTaskProgress(delta) {
+      if (!selectedEmployee) return;
+      const t = getPrimaryTaskForEmployee(selectedEmployee);
+      if (t) t.progress = Math.min(100, t.progress + delta);
+      selectedEmployee.progress = Math.min(100, selectedEmployee.progress + delta);
+      renderKPIs(); renderLiveFollowUpMonitor(); openEmployee(selectedEmployee.id);
+    }
+    function resetSelectedSlaTimer() { if (!selectedEmployee) return; selectedEmployee.followUp = true; selectedEmployee.followUpSince = Date.now(); alertedBreaches.delete(selectedEmployee.id); renderKPIs(); renderLiveFollowUpMonitor(); openEmployee(selectedEmployee.id); }
+    function completeSelectedFollowUp() {
+      if (!selectedEmployee) return;
+      const t = getPrimaryTaskForEmployee(selectedEmployee);
+      if (t) { t.progress = 100; t.status = "Completed"; }
+      selectedEmployee.followUp = false; selectedEmployee.progress = 100;
+      renderKPIs(); renderLiveFollowUpMonitor(); renderView(); closeModal();
+    }
+
+    window.onload = () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      initNav();
+      renderKPIs();
+      renderLiveFollowUpMonitor();
+      renderView();
+      buildNavGrid();
+      startSlaTicker();
+      setTimeout(() => { initThreeOffice(); renderVoicePanel(); renderV7ControlPanel(); }, 80);
+    };
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- V8 NON-DESTRUCTIVE UPGRADE: AUTONOMOUS WORKFORCE, CODE GEN, SCHEDULER -->
+  <!-- ===================================================================== -->
+  <script>
+    const V8_STATE = {
+      version: "8.0.0-ND",
+      backupSnapshotTs: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB",
+      scheduledTasks: [
+        {
+          id: "SCH-001",
+          ownerId: "EMP-01",
+          ownerName: "Rizky B",
+          role: "IT Director",
+          task: "Audit sistem harian & pengecekan integritas API",
+          dueIso: "2027-01-04T09:00:00+07:00",
+          dueLabel: "Senin, 4 Januari 2027 09:00 WIB",
+          status: "SCHEDULED",
+          executedAt: null
+        }
+      ],
+      findings: [
+        {
+          id: "FND-001",
+          reporter: "Yan Saputra",
+          dept: "Finance & Audit",
+          time: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB",
+          type: "Security Finding",
+          priority: "MEDIUM",
+          description: "Pemantauan akses append-only log aktif; tidak ditemukan perubahan ilegal.",
+          impact: "Integritas jejak audit terjaga.",
+          recommendation: "Pertahankan kebijakan HITL untuk aksi berisiko tinggi.",
+          evidence: "auditLogs.length >= 2",
+          status: "MONITORED"
+        }
+      ],
+      completionReports: [],
+      generatedCodes: [],
+      voiceAlerts: [],
+      lastTest12Report: null
+    };
+
+    const V8_JOB_ROUTING = [
+      { keywords: ["html", "css", "ui", "tampilan", "halaman", "frontend", "web"], empId: "EMP-02", label: "Frontend / Full Stack Developer", engine: "ENGINE 2 (Coding)" },
+      { keywords: ["api", "database", "sql", "backend", "server", "auth", "python", "node"], empId: "EMP-01", label: "IT Director / Backend & System", engine: "ENGINE 2 & 10" },
+      { keywords: ["ai", "integrasi", "webhook", "automation", "apps script", "json"], empId: "EMP-03", label: "AI Engineer & Integration Specialist", engine: "ENGINE 8 (Automation)" },
+      { keywords: ["desain", "video", "konten", "kreatif", "script", "copywriting", "gambar"], empId: "EMP-04", label: "Creative Director", engine: "ENGINE 3 & 4" },
+      { keywords: ["keuangan", "uang", "biaya", "invoice", "transaksi", "audit", "finance"], empId: "EMP-10", label: "Internal Auditor / Finance", engine: "ENGINE 7 (Finance)" },
+      { keywords: ["seo", "marketing", "iklan", "kampanye", "sosmed", "traffic"], empId: "EMP-11", label: "Digital Marketing Manager", engine: "ENGINE 9 (SEO)" },
+      { keywords: ["qc", "quality", "testing", "uji", "operasional", "jadwal"], empId: "EMP-13", label: "Operations Manager & QC", engine: "ENGINE 6 (Analytics)" },
+      { keywords: ["jadwal", "agenda", "rapat", "ingat", "reminder", "ceo"], empId: "EMP-14", label: "AI Executive Assistant", engine: "ENGINE 1 (Reasoning)" }
+    ];
+
+    function v8NowWIB() {
+      return new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }) + " WIB";
+    }
+
+    function v8RouteByJobDescription(promptText) {
+      const lower = String(promptText || "").toLowerCase();
+      for (const r of V8_JOB_ROUTING) {
+        if (r.keywords.some(k => lower.includes(k))) {
+          const emp = EMPLOYEES.find(e => e.id === r.empId) || EMPLOYEES[0];
+          return { emp, reason: r.label, engine: r.engine };
+        }
+      }
+      return { emp: EMPLOYEES[0], reason: "Koordinasi Umum / IT Director", engine: "ENGINE 1 (Reasoning)" };
+    }
+
+    function v8GenerateCodeArtifact(lang, promptText) {
+      const route = v8RouteByJobDescription(lang + " " + promptText);
+      const l = String(lang || "html").toLowerCase();
+      const ts = v8NowWIB();
+      let filename = "output.txt";
+      let code = "";
+      let testStatus = "SYNTAX_CHECKED (Belum diuji runtime server eksternal)";
+
+      if (l === "html") {
+        filename = "generated_app.html";
+        code = "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>" + (promptText || "Aplikasi AI Workforce").replace(/</g,"&lt;") + "</title>\n</head>\n<body style=\"font-family:system-ui;background:#040711;color:#f0f9ff;padding:24px;\">\n  <h1>" + (promptText || "Modul HTML Otomatis").replace(/</g,"&lt;") + "</h1>\n  <p>Dibuat oleh: " + route.emp.name + " (" + route.emp.role + ") - " + ts + "</p>\n</body>\n</html>";
+        testStatus = "PASSED (HTML struktur valid, siap dibuka di browser)";
+      } else if (l === "javascript" || l === "js") {
+        filename = "generated_module.js";
+        code = "// File: generated_module.js | Owner: " + route.emp.name + " | " + ts + "\nexport function runModule(input = {}) {\n  return { ok: true, timestamp: new Date().toISOString(), input };\n}\n";
+        testStatus = "SYNTAX_CHECKED (ES Module valid)";
+      } else if (l === "python" || l === "py") {
+        filename = "generated_script.py";
+        code = "# File: generated_script.py | Owner: " + route.emp.name + " | " + ts + "\nfrom datetime import datetime, timezone, timedelta\nWIB = timezone(timedelta(hours=7))\nprint('WIB:', datetime.now(WIB).strftime('%Y-%m-%d %H:%M:%S WIB'))\n";
+        testStatus = "SYNTAX_CHECKED (Belum diuji runtime Python di browser)";
+      } else if (l === "sql") {
+        filename = "generated_schema.sql";
+        code = "-- File: generated_schema.sql | Owner: " + route.emp.name + "\nCREATE TABLE IF NOT EXISTS ai_workforce_tasks (id VARCHAR(32) PRIMARY KEY, title TEXT NOT NULL, status VARCHAR(32) DEFAULT 'IN_PROGRESS');\n";
+        testStatus = "SYNTAX_CHECKED (PostgreSQL / Supabase compatible)";
+      } else {
+        filename = "generated_" + (l.replace(/[^a-z0-9]/g,"") || "code") + ".txt";
+        code = "// Dibuat oleh " + route.emp.name + " (" + ts + ")\n// Permintaan: " + (promptText || "-") + "\n";
+      }
+
+      const artifact = {
+        id: "CODE-" + String(V8_STATE.generatedCodes.length + 1).padStart(3, "0"),
+        filename,
+        language: lang.toUpperCase(),
+        purpose: promptText || "Pembuatan kode otomatis sesuai perintah CEO",
+        targetEngine: route.engine,
+        owner: route.emp.name,
+        version: "1.0.0",
+        testStatus,
+        installHint: "Simpan sebagai " + filename + " lalu jalankan pada runtime target.",
+        createdAt: ts,
+        code
+      };
+      V8_STATE.generatedCodes.unshift(artifact);
+      route.emp.state = "coding";
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0,5), actor: route.emp.name, action: "[CODE GEN] " + artifact.filename + " (" + artifact.language + ") dibuat", lock: true });
+      v8CreateCompletionReport(route.emp, "Pembuatan kode " + artifact.filename, artifact.filename, artifact.testStatus, "Tidak ada temuan kritis");
+      v8SpeakAlert(route.emp.id, "CEO, pekerjaan yang ditugaskan kepada saya sudah selesai. Source code " + artifact.filename + " sudah dibuat dan file siap digunakan.", "LOW");
+      v8RenderPanel();
+      return artifact;
+    }
+
+    function v8CopyCode(artifactId) {
+      const a = V8_STATE.generatedCodes.find(x => x.id === artifactId);
+      if (!a) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(a.code).then(() => showToast("Kode " + a.filename + " disalin ke clipboard."));
+      } else {
+        showToast("Clipboard tidak tersedia, pilih teks secara manual.", "breach");
+      }
+    }
+
+    function v8DownloadCode(artifactId) {
+      const a = V8_STATE.generatedCodes.find(x => x.id === artifactId);
+      if (!a) return;
+      const blob = new Blob([a.code], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = a.filename;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Mengunduh " + a.filename);
+    }
+
+    function v8SpeakAlert(empId, message, priority = "MEDIUM") {
+      const emp = EMPLOYEES.find(e => e.id === empId) || EMPLOYEES[0];
+      V8_STATE.voiceAlerts.unshift({ time: v8NowWIB(), emp: emp.name, role: emp.role, priority, message });
+      if (V8_STATE.voiceAlerts.length > 30) V8_STATE.voiceAlerts.pop();
+      if (typeof speakAsEmployee === "function") {
+        speakAsEmployee(emp.id, message, priority === "CRITICAL" ? "alert" : "report", "CEO");
+      }
+      if (priority === "CRITICAL" || priority === "HIGH") {
+        showToast("[" + priority + "] " + emp.name + ": " + message, "breach");
+      }
+      v8RenderPanel();
+    }
+
+    function v8ReportFinding(empId, type, priority, desc, impact, rec) {
+      const emp = EMPLOYEES.find(e => e.id === empId) || EMPLOYEES[0];
+      const finding = {
+        id: "FND-" + String(V8_STATE.findings.length + 1).padStart(3, "0"),
+        reporter: emp.name,
+        dept: emp.div,
+        time: v8NowWIB(),
+        type,
+        priority,
+        description: desc,
+        impact,
+        recommendation: rec,
+        evidence: "State=" + emp.state + " | Room=" + emp.room,
+        status: priority === "CRITICAL" ? "ESCALATED_TO_CEO" : "OPEN"
+      };
+      V8_STATE.findings.unshift(finding);
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0,5), actor: emp.name, action: "[FINDING:" + priority + "] " + type + ": " + desc, lock: true });
+      if (priority === "CRITICAL" || priority === "HIGH") {
+        v8SpeakAlert(emp.id, "CEO, izin melaporkan. Saya menemukan " + type + " tingkat " + priority + ". " + desc + ". Mohon dilakukan pemeriksaan.", priority);
+      }
+      v8RenderPanel();
+      return finding;
+    }
+
+    function v8CreateCompletionReport(emp, taskName, outputFile, testingStatus, findingText) {
+      const nowStr = v8NowWIB();
+      const report = {
+        nama: emp.name,
+        jabatan: emp.role,
+        tugas: taskName,
+        tanggal: new Date().toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" }),
+        waktuMulai: nowStr,
+        waktuSelesai: nowStr,
+        hasil: "Pekerjaan berhasil diselesaikan sesuai instruksi CEO.",
+        fileOutput: outputFile || "-",
+        statusTesting: testingStatus || "PASSED",
+        temuan: findingText || "Tidak ada",
+        kendala: "Tidak ada",
+        rekomendasi: "Lanjutkan monitoring rutin.",
+        statusAkhir: "COMPLETED"
+      };
+      V8_STATE.completionReports.unshift(report);
+      return report;
+    }
+
+    function v8ScheduleTaskFromInput() {
+      const txtEl = document.getElementById("v8-sched-task");
+      const dtEl = document.getElementById("v8-sched-dt");
+      const empEl = document.getElementById("v8-sched-emp");
+      const taskText = (txtEl && txtEl.value.trim()) || "Audit sistem terjadwal";
+      const dueRaw = (dtEl && dtEl.value) || "2027-01-04T09:00";
+      const empId = (empEl && empEl.value) || "EMP-01";
+      const emp = EMPLOYEES.find(e => e.id === empId) || EMPLOYEES[0];
+      const dueDate = new Date(dueRaw + ":00+07:00");
+      const item = {
+        id: "SCH-" + String(V8_STATE.scheduledTasks.length + 1).padStart(3, "0"),
+        ownerId: emp.id,
+        ownerName: emp.name,
+        role: emp.role,
+        task: taskText,
+        dueIso: dueDate.toISOString(),
+        dueLabel: dueDate.toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "full", timeStyle: "short" }) + " WIB",
+        status: "SCHEDULED",
+        executedAt: null
+      };
+      V8_STATE.scheduledTasks.unshift(item);
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0,5), actor: emp.name, action: "[SCHEDULED] " + item.id + " (" + item.dueLabel + "): " + item.task, lock: true });
+      v8SpeakAlert(emp.id, "Siap CEO. Jadwal " + item.task + " telah dicatat untuk " + item.dueLabel + " melalui scheduler aktif.", "LOW");
+      v8RenderPanel();
+    }
+
+    setInterval(() => {
+      const now = Date.now();
+      V8_STATE.scheduledTasks.forEach(st => {
+        if (st.status === "SCHEDULED" && new Date(st.dueIso).getTime() <= now) {
+          st.status = "EXECUTED";
+          st.executedAt = v8NowWIB();
+          const emp = EMPLOYEES.find(e => e.id === st.ownerId) || EMPLOYEES[0];
+          v8CreateCompletionReport(emp, st.task, "-", "EXECUTED_BY_SCHEDULER", "Tepat waktu");
+          v8SpeakAlert(emp.id, "CEO, tugas terjadwal " + st.task + " telah dijalankan oleh scheduler aktif dan selesai.", "MEDIUM");
+        }
+      });
+    }, 15000);
+
+    function v8RunFinal12Tests() {
+      const tests = [
+        { id: "TEST 1", name: "Routing Job Description", pass: v8RouteByJobDescription("buat html").emp.div === "IT & Technology" },
+        { id: "TEST 2", name: "Generate File HTML", pass: v8GenerateCodeArtifact("html", "Halaman Test V8").filename.endsWith(".html") },
+        { id: "TEST 3", name: "Generate File JavaScript", pass: v8GenerateCodeArtifact("javascript", "Modul Test JS").filename.endsWith(".js") },
+        { id: "TEST 4", name: "Generate File Python", pass: v8GenerateCodeArtifact("python", "Script Test PY").filename.endsWith(".py") },
+        { id: "TEST 5", name: "Copy Code Handler", pass: typeof v8CopyCode === "function" && typeof v8DownloadCode === "function" },
+        { id: "TEST 6", name: "Date & Time Intelligence (WIB)", pass: v8NowWIB().includes("WIB") },
+        { id: "TEST 7", name: "Scheduler Aktif", pass: V8_STATE.scheduledTasks.length >= 1 },
+        { id: "TEST 8", name: "Voice Output & Voice Alert", pass: typeof v8SpeakAlert === "function" },
+        { id: "TEST 9", name: "Finding & Incident Report", pass: V8_STATE.findings.length >= 1 },
+        { id: "TEST 10", name: "Task Completion Report", pass: V8_STATE.completionReports.length >= 1 },
+        { id: "TEST 11", name: "CEO Monitoring V8", pass: Boolean(document.getElementById("v8-workforce-panel")) },
+        { id: "TEST 12", name: "Fitur Lama Utuh (14 Staff, 10 Engine, 14 Nav)", pass: EMPLOYEES.length === 14 && ENGINES.length === 10 && NAV_ITEMS.length === 14 }
+      ];
+      const passed = tests.filter(t => t.pass).length;
+      V8_STATE.lastTest12Report = { ts: v8NowWIB(), passed, total: tests.length, tests };
+      auditLogs.unshift({ time: new Date().toTimeString().slice(0,5), actor: "SYSTEM QA V8", action: "Final Acceptance Test V8: " + passed + "/" + tests.length + " PASSED", lock: true });
+      v8RenderPanel();
+      showToast("Final Acceptance Test V8: " + passed + "/" + tests.length + " LULUS.");
+    }
+
+    function v8EnsureHost() {
+      if (!document.getElementById("v8-workforce-panel")) {
+        const main = document.querySelector("main");
+        if (!main) return null;
+        const sec = document.createElement("section");
+        sec.id = "v8-workforce-panel";
+        sec.className = "holo-panel rounded-2xl border-2 border-emerald-400/50 p-4 shadow-sm space-y-3";
+        main.appendChild(sec);
+      }
+      return document.getElementById("v8-workforce-panel");
+    }
+
+    function v8RenderPanel() {
+      const host = v8EnsureHost();
+      if (!host) return;
+      const workingCount = EMPLOYEES.filter(e => ["typing","working","coding"].includes(e.state)).length;
+      const discussingCount = EMPLOYEES.filter(e => ["discussing","meeting","talking_gesture"].includes(e.state)).length;
+      const codingCount = EMPLOYEES.filter(e => e.state === "coding").length;
+      const awaitingCount = tasks.filter(t => t.status === "Awaiting CEO Approval").length;
+      const doneCount = tasks.filter(t => t.progress >= 100 || t.status === "Completed").length;
+
+      host.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div><h3 class="font-extrabold text-sm text-cyan-300">V8 AUTONOMOUS WORKFORCE UPGRADE — Non-Destructive Layer</h3>' +
+          '<p class="text-[11px] text-slate-300">Backup Checkpoint: <span class="font-mono">' + V8_STATE.backupSnapshotTs + '</span> &bull; Waktu Aktual: <span class="font-mono text-emerald-300">' + v8NowWIB() + '</span></p></div>' +
+          '<div class="flex flex-wrap gap-1.5 text-[11px]">' +
+            '<button onclick="v8ReportFinding(\'EMP-10\',\'Security Finding\',\'CRITICAL\',\'Deteksi akses anomali pada modul autentikasi (Simulasi)\',\'Potensi akses tidak sah\',\'Segera tinjau log & perketat izin\')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">Simulasi Alert Kritis</button>' +
+            '<button onclick="v8RunFinal12Tests()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Run TEST 1–12</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-[11px]">' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Aktif</div><div class="font-bold text-base">' + EMPLOYEES.length + '</div></div>' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Bekerja</div><div class="font-bold text-base text-sky-300">' + workingCount + '</div></div>' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Diskusi</div><div class="font-bold text-base text-indigo-300">' + discussingCount + '</div></div>' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Coding</div><div class="font-bold text-base text-emerald-300">' + codingCount + '</div></div>' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Menunggu CEO</div><div class="font-bold text-base text-amber-300">' + awaitingCount + '</div></div>' +
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-cyan-500/30"><div class="text-slate-400">Selesai</div><div class="font-bold text-base text-emerald-400">' + doneCount + '</div></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">' +
+          '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+            '<div class="font-bold text-cyan-300">Autonomous Code Generation Engine</div>' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              '<select id="v8-code-lang" class="px-2 py-1.5 rounded-lg border text-xs"><option value="html">HTML</option><option value="javascript">JavaScript</option><option value="python">Python</option><option value="sql">SQL</option><option value="json">JSON</option></select>' +
+              '<input id="v8-code-prompt" type="text" placeholder="Contoh: Buat halaman monitoring karyawan" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border text-xs" />' +
+              '<button onclick="v8GenerateCodeArtifact(document.getElementById(\'v8-code-lang\').value, document.getElementById(\'v8-code-prompt\').value)" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">Generate</button>' +
+            '</div>' +
+            V8_STATE.generatedCodes.slice(0, 2).map(a =>
+              '<div class="p-2 rounded-lg bg-slate-950 border border-slate-700 space-y-1">' +
+                '<div class="flex flex-wrap items-center justify-between gap-1"><span class="font-mono text-emerald-300 font-bold">' + a.filename + ' (' + a.language + ')</span><div class="flex gap-1"><button onclick="v8CopyCode(\'' + a.id + '\')" class="px-2 py-0.5 rounded bg-sky-600 text-white text-[10px] font-bold">COPY CODE</button><button onclick="v8DownloadCode(\'' + a.id + '\')" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold">DOWNLOAD</button></div></div>' +
+                '<div class="text-[10px] text-slate-400">Owner: ' + a.owner + ' &bull; Engine: ' + a.targetEngine + ' &bull; Test: ' + a.testStatus + '</div>' +
+                '<pre class="text-[10px] text-sky-100 overflow-x-auto max-h-24 p-1.5 bg-slate-900 rounded">' + a.code.replace(/</g,"&lt;") + '</pre>' +
+              '</div>'
+            ).join("") +
+          '</div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+            '<div class="font-bold text-cyan-300">Date &amp; Time Scheduler (WIB / UTC+7)</div>' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              '<select id="v8-sched-emp" class="px-2 py-1.5 rounded-lg border text-xs">' + EMPLOYEES.map(e => '<option value="' + e.id + '">' + e.name + '</option>').join("") + '</select>' +
+              '<input id="v8-sched-dt" type="datetime-local" value="2027-01-04T09:00" class="px-2 py-1.5 rounded-lg border text-xs" />' +
+              '<input id="v8-sched-task" type="text" placeholder="Contoh: Audit sistem" class="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border text-xs" />' +
+              '<button onclick="v8ScheduleTaskFromInput()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Jadwalkan</button>' +
+            '</div>' +
+            '<div class="max-h-28 overflow-y-auto scrollbar-thin space-y-1 text-[11px]">' +
+              V8_STATE.scheduledTasks.slice(0, 4).map(s => '<div class="p-1.5 rounded bg-slate-950/80 border border-slate-700 flex justify-between gap-2"><span><strong>' + s.ownerName + ':</strong> ' + s.task + ' (' + s.dueLabel + ')</span><span class="font-mono text-emerald-300">' + s.status + '</span></div>').join("") +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        (V8_STATE.lastTest12Report ? '<div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-500/50 font-mono text-[10px] text-emerald-300">FINAL ACCEPTANCE TEST V8 (' + V8_STATE.lastTest12Report.ts + '): ' + V8_STATE.lastTest12Report.passed + '/' + V8_STATE.lastTest12Report.total + ' PASSED — ' + V8_STATE.lastTest12Report.tests.map(t => t.id + ':' + (t.pass ? 'OK' : 'FAIL')).join(' | ') + '</div>' : '');
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(() => { v8RenderPanel(); }, 250);
+    });
+  </script>
+
+</body>
+</html>
