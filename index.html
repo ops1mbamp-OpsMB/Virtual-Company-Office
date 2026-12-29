@@ -2678,6 +2678,164 @@
       setTimeout(() => { v8RenderPanel(); }, 250);
     });
   </script>
+<!-- ===================================================================== -->
+<!-- V8.1 + V8.2 COMBINED ADDITIVE PATCH (NON-DESTRUCTIVE)                 -->
+<!-- Tempel tepat di atas </body> pada file v8 yang sudah ada              -->
+<!-- ===================================================================== -->
+<script>
+  // --- V8.1: 13-Field Completion Report, Cross-Review & HITL Risk Approval ---
+  const V81_EXT = {
+    collaborations: [],
+    approvalQueue: []
+  };
 
+  function v81FormatCompletionReport(r) {
+    return [
+      "NAMA KARYAWAN: " + r.nama,
+      "JABATAN: " + r.jabatan,
+      "TUGAS: " + r.tugas,
+      "TANGGAL: " + r.tanggal,
+      "WAKTU MULAI: " + r.waktuMulai,
+      "WAKTU SELESAI: " + r.waktuSelesai,
+      "HASIL PEKERJAAN: " + r.hasil,
+      "FILE OUTPUT: " + r.fileOutput,
+      "STATUS TESTING: " + r.statusTesting,
+      "TEMUAN: " + r.temuan,
+      "KENDALA: " + r.kendala,
+      "REKOMENDASI: " + r.rekomendasi,
+      "STATUS AKHIR: " + r.statusAkhir
+    ].join("\n");
+  }
+
+  function v81RequestApproval(actorId, actionTitle, riskExplanation) {
+    const emp = EMPLOYEES.find(e => e.id === actorId) || EMPLOYEES[0];
+    const req = {
+      id: "APR-" + String(V81_EXT.approvalQueue.length + 1).padStart(3, "0"),
+      actor: emp.name,
+      role: emp.role,
+      actionTitle,
+      riskExplanation,
+      status: "PENDING_CEO",
+      requestedAt: v8NowWIB()
+    };
+    V81_EXT.approvalQueue.unshift(req);
+    if (typeof v8SpeakAlert === "function") {
+      v8SpeakAlert(emp.id, "CEO, izin melaporkan. Tindakan " + actionTitle + " membutuhkan persetujuan. Risiko: " + riskExplanation, "HIGH");
+    }
+    if (typeof v82FlushSync === "function") {
+      v82FlushSync("approval_queue", {
+        id: req.id,
+        actor_name: req.actor,
+        role_name: req.role,
+        action_title: req.actionTitle,
+        risk_explain: req.riskExplanation,
+        status: req.status
+      });
+    }
+    v81RenderExtensions();
+    return req;
+  }
+
+  function v81DecideApproval(id, approved) {
+    const item = V81_EXT.approvalQueue.find(x => x.id === id);
+    if (!item) return;
+    item.status = approved ? "APPROVED_BY_CEO" : "REJECTED_BY_CEO";
+    const logObj = {
+      time: new Date().toTimeString().slice(0, 5),
+      actor: "M. SOHEH",
+      action: "[HITL " + item.status + "] " + item.id + " - " + item.actionTitle,
+      lock: true
+    };
+    auditLogs.unshift(logObj);
+    if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
+    v81RenderExtensions();
+  }
+
+  function v81LogCollaboration(fromId, toId, taskId, note) {
+    const fromEmp = EMPLOYEES.find(e => e.id === fromId) || EMPLOYEES[0];
+    const toEmp = EMPLOYEES.find(e => e.id === toId) || EMPLOYEES[1];
+    const entry = {
+      time: v8NowWIB(),
+      from: fromEmp.name + " (" + fromEmp.div + ")",
+      to: toEmp.name + " (" + toEmp.div + ")",
+      taskId: taskId || "GENERAL",
+      note
+    };
+    V81_EXT.collaborations.unshift(entry);
+    const logObj = {
+      time: new Date().toTimeString().slice(0, 5),
+      actor: fromEmp.name,
+      action: "[COLLAB->" + toEmp.name + " | " + entry.taskId + "] " + note,
+      lock: true
+    };
+    auditLogs.unshift(logObj);
+    if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
+    v81RenderExtensions();
+  }
+
+  function v81RenderExtensions() {
+    const host = document.getElementById("v8-workforce-panel");
+    if (!host) return;
+    let box = document.getElementById("v81-ext-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "v81-ext-box";
+      box.className = "grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs pt-2 border-t border-cyan-500/20";
+      host.appendChild(box);
+    }
+    const latestReport = V8_STATE.completionReports[0];
+    box.innerHTML =
+      '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+        '<div class="font-bold text-cyan-300">Laporan Penyelesaian (13-Field) &amp; Review Silang</div>' +
+        '<pre class="text-[10px] text-slate-200 bg-slate-950 p-2 rounded overflow-x-auto whitespace-pre-wrap">' +
+          (latestReport ? v81FormatCompletionReport(latestReport).replace(/</g, "&lt;") : "Belum ada laporan penyelesaian baru.") +
+        '</pre>' +
+        '<div class="flex gap-1.5">' +
+          '<button onclick="v81LogCollaboration(\'EMP-02\',\'EMP-13\',\'TSK-101\',\'Review silang UI & cek regresi selesai\')" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-[11px] font-semibold">Review Silang QC</button>' +
+          '<button onclick="v81RequestApproval(\'EMP-01\',\'Deploy konfigurasi API produksi\',\'Dapat memengaruhi sesi aktif bila rollback gagal\')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-[11px] font-bold">Ajukan Approval (Risiko)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+        '<div class="font-bold text-cyan-300">Antrean Persetujuan CEO &amp; Log Kolaborasi</div>' +
+        '<div class="space-y-1 max-h-40 overflow-y-auto scrollbar-thin">' +
+          V81_EXT.approvalQueue.map(a =>
+            '<div class="p-2 rounded bg-slate-950 border border-slate-700 flex items-center justify-between gap-2">' +
+              '<div><div class="font-bold text-amber-300">' + a.id + ' — ' + a.actionTitle + '</div><div class="text-[10px] text-slate-400">Risiko: ' + a.riskExplanation + ' (' + a.status + ')</div></div>' +
+              (a.status === "PENDING_CEO"
+                ? '<div class="flex gap-1"><button onclick="v81DecideApproval(\'' + a.id + '\',true)" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px]">Setujui</button><button onclick="v81DecideApproval(\'' + a.id + '\',false)" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px]">Tolak</button></div>'
+                : '<span class="font-mono text-[10px] text-slate-400">' + a.status + '</span>') +
+            '</div>'
+          ).join("") +
+          V81_EXT.collaborations.slice(0, 4).map(c =>
+            '<div class="p-1.5 rounded bg-slate-950/70 border border-slate-800 text-[10px]"><strong>' + c.from + ' &rarr; ' + c.to + '</strong> [' + c.taskId + ']: ' + c.note + '</div>'
+          ).join("") +
+        '</div>' +
+      '</div>';
+  }
+
+  // --- V8.2: Non-Blocking Dual-Write Sync ke Edge Function / Backend ---
+  const V82_SYNC = {
+    endpoint: "", // isi URL Edge Function Anda saat siap, mis. "https://<project-ref>.supabase.co/functions/v1/workforce-sync"
+    queue: []
+  };
+
+  async function v82FlushSync(kind, payload) {
+    const record = { kind, payload, ts: new Date().toISOString() };
+    V82_SYNC.queue.unshift(record);
+    if (!V82_SYNC.endpoint) return { queuedLocal: true };
+    try {
+      const res = await fetch(V82_SYNC.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+      return { ok: res.ok, status: res.status };
+    } catch (err) {
+      return { ok: false, error: String(err && err.message || err) };
+    }
+  }
+
+  window.addEventListener("load", () => setTimeout(v81RenderExtensions, 400));
+</script>
 </body>
 </html>
