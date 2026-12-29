@@ -590,7 +590,6 @@
           }
         }
       }
-      // Spatial collider fallback / cross-check
       const lookX = mesh.position.x + Math.sin(yaw) * 1.4;
       const lookZ = mesh.position.z + Math.cos(yaw) * 1.4;
       const colHit = STATIC_COLLIDERS.find(col => lookX >= col.minX - 0.25 && lookX <= col.maxX + 0.25 && lookZ >= col.minZ - 0.25 && lookZ <= col.maxZ + 0.25);
@@ -623,7 +622,6 @@
       const targetRoomObj = ROOMS.find(r => r.key === (emp.room || emp.homeRoom)) || ROOMS[0];
       const targetDir = getRelativeDirection(mesh.position.x, mesh.position.z, mesh.rotation.y, targetRoomObj.pos[0], targetRoomObj.pos[2]);
 
-      // Visual Attention priority: CEO call > Doorway before crossing > Active Speaker > Target Room > Desk/Monitor
       let attentionTarget = { mode: 'desk_computer', label: 'Meja & Monitor Kerja', point: [mesh.position.x + Math.sin(mesh.rotation.y) * 1.2, 1.3, mesh.position.z + Math.cos(mesh.rotation.y) * 1.2] };
       const speaker = recognizedPeople.find(p => p.speaking);
       if (ceoAttentionActive && emp.id !== 'EMP-14') {
@@ -1243,9 +1241,9 @@
             <div class="font-bold text-slate-800">Stage 5 — Human Hearing Engine</div>
             <div class="flex flex-wrap gap-1.5">
               <button onclick="requestMicAndToggleHearing()" class="px-2.5 py-1 rounded ${hearingState.listening ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'} font-semibold">${hearingState.listening ? 'Stop Mic' : 'Aktifkan Mic (Consent)'}</button>
-              <button onclick="processHeardUtterance('Tim IT, apakah sudah siap?', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim IT</button>
-              <button onclick="processHeardUtterance('Tim Finance, silakan berikan laporan.', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim Finance</button>
-              <button onclick="processHeardUtterance('Tolong transfer pembayaran sekarang', 'CEO_VERIFIED')" class="px-2 py-1 rounded bg-amber-100 text-amber-950">Sim: Aksi Berisiko</button>
+              <button onclick="processHeardUtterance('Tim IT, apakah sudah siap?', 'CEO_VERIFIED')" class="px-2.5 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim IT</button>
+              <button onclick="processHeardUtterance('Tim Finance, silakan berikan laporan.', 'CEO_VERIFIED')" class="px-2.5 py-1 rounded bg-sky-100 text-sky-900">Sim: Tim Finance</button>
+              <button onclick="processHeardUtterance('Tolong transfer pembayaran sekarang', 'CEO_VERIFIED')" class="px-2.5 py-1 rounded bg-amber-100 text-amber-950">Sim: Aksi Berisiko</button>
             </div>
             ${hearingState.pendingApprovalCmd ? `<div class="p-2 rounded bg-amber-50 border border-amber-300 flex items-center justify-between gap-2"><span>HITL Tertahan: <em>"${hearingState.pendingApprovalCmd.text}"</em></span><button onclick="approvePendingVoiceCmd()" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Setujui CEO</button></div>` : ''}
           </div>
@@ -1282,7 +1280,6 @@
     function getEmployeeAnchor(emp, idx, roomKeyOverride) {
       const rKey = roomKeyOverride || emp.room || emp.homeRoom;
       const room = ROOMS.find(r => r.key === rKey) || ROOMS[7];
-      // Stand behind/in front of desk workstation inside the glass room
       const slot = idx % 3;
       const ox = slot === 0 ? -1.9 : slot === 1 ? 1.9 : 0;
       const oz = slot === 2 ? 1.65 : -0.05;
@@ -1388,9 +1385,6 @@
       return "bg-sky-100 text-sky-900 border-sky-300";
     }
 
-    // =========================================================================
-    // 4. DEDICATED LIVE FOLLOW-UP & PROGRESS TRACKER (START → % DONE → % LEFT)
-    // =========================================================================
     // =========================================================================
     // 7. EMPLOYEE MODAL & THREE.JS REALISTIC OFFICE + PARTITIONS + WORKSTATIONS
     // =========================================================================
@@ -1511,7 +1505,6 @@
       return new THREE.CanvasTexture(c);
     }
 
-    // REALISTIC WORKSTATION: Desk, Chair, PC Tower, Dual/Single Monitor, Keyboard, Mouse, Lamp, Books, Binders & Document Stacks
     function buildDeskWorkstation(opts = {}) {
       const { dualMonitor = false, hasLamp = true } = opts;
       const desk = new THREE.Group();
@@ -1525,7 +1518,6 @@
       const bookBlue = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.75 });
       const bookRed = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.75 });
 
-      // Tabletop + 4 steel legs
       const top = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.09, 1.1), woodMat);
       top.position.y = 0.78;
       top.castShadow = true;
@@ -1538,7 +1530,6 @@
         desk.add(leg);
       });
 
-      // Ergonomic office chair (seat + backrest + pole + base)
       const chair = new THREE.Group();
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.08, 0.54), frameMat);
       seat.position.set(0, 0.46, 0.85);
@@ -1551,14 +1542,12 @@
       chair.add(seat, back, pole, base);
       desk.add(chair);
 
-      // PC Tower beside desk
       const tower = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.48, 0.52), frameMat);
       tower.position.set(-1.3, 0.24, -0.1);
       const led = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.02), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
       led.position.set(-1.3, 0.34, 0.165);
       desk.add(tower, led);
 
-      // Monitors
       const addMonitor = (mx, rotY = 0) => {
         const mGroup = new THREE.Group();
         mGroup.position.set(mx, 0.825, -0.27);
@@ -1579,7 +1568,6 @@
         addMonitor(0, 0);
       }
 
-      // Keyboard + Mousepad + Mouse
       const kb = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.025, 0.16), frameMat);
       kb.position.set(0, 0.838, 0.14);
       const pad = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.01, 0.2), new THREE.MeshStandardMaterial({ color: 0x0b1f3a }));
@@ -1588,7 +1576,6 @@
       mouse.position.set(0.39, 0.848, 0.16);
       desk.add(kb, pad, mouse);
 
-      // Stacks of Documents / Files, Books & Binders
       const docStack1 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.11, 0.25), paperMat);
       docStack1.position.set(0.78, 0.88, 0.12);
       const docStack2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.21), paperMat);
@@ -1609,7 +1596,6 @@
       book2.rotation.y = -0.15;
       desk.add(docStack1, docStack2, binder1, binder2, binder3, book1, book2);
 
-      // Desk lamp
       if (hasLamp) {
         const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.03, 12), frameMat);
         lampBase.position.set(-0.92, 0.84, -0.28);
@@ -1625,7 +1611,6 @@
       return desk;
     }
 
-    // GLASS PARTITION ROOM WITH MULLIONS, DOORWAY, SIGNAGE, FILING CABINET & WORKSTATIONS
     function buildGlassPartitionRoom(room, w = 9.2, d = 7.8, h = 2.85) {
       const grp = new THREE.Group();
       grp.position.set(room.pos[0], 0, room.pos[2]);
@@ -1650,7 +1635,6 @@
       const frameMat = new THREE.MeshStandardMaterial({ color: 0x0b1f3a, metalness: 0.35, roughness: 0.5 });
       const mullionMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.45 });
 
-      // Back solid lower wall + upper glass partition
       const backLower = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.42, 0.14), frameMat);
       backLower.position.set(0, h * 0.21, -d / 2);
       const backGlass = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, h * 0.55), glassMat);
@@ -1658,7 +1642,6 @@
       const backTopBeam = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, 0.16), mullionMat);
       backTopBeam.position.set(0, h, -d / 2);
 
-      // Side glass partitions with vertical mullions
       const makeSidePartition = (sx) => {
         const sg = new THREE.Group();
         sg.position.set(sx, 0, 0);
@@ -1678,7 +1661,6 @@
         return sg;
       };
 
-      // Front glass partition leaving doorway gap (2.0m)
       const doorGap = 2.0;
       const sideW = (w - doorGap) / 2;
       const frontLeftLow = new THREE.Mesh(new THREE.BoxGeometry(sideW, 0.75, 0.12), frameMat);
@@ -1700,7 +1682,6 @@
       );
       sign.position.set(0, h + 0.36, d / 2 + 0.08);
 
-      // Filing cabinet at back corner
       const cab = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.55, 0.55), mullionMat);
       cab.position.set(-w / 2 + 0.75, 0.775, -d / 2 + 0.5);
       const cabFileTop = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.35), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
@@ -1708,7 +1689,6 @@
 
       grp.add(backLower, backGlass, backTopBeam, makeSidePartition(-w / 2), makeSidePartition(w / 2), frontLeftLow, frontLeftGlass, frontRightLow, frontRightGlass, header, sign, cab, cabFileTop);
 
-      // Workstations inside room
       const isDual = room.key === "it_dev" || room.key === "ops_control" || room.key === "exec_office";
       const desk1 = buildDeskWorkstation({ dualMonitor: isDual, hasLamp: true });
       desk1.position.set(-1.95, 0, -1.05);
@@ -1841,7 +1821,6 @@
       mainFloor.receiveShadow = true;
       scene.add(mainFloor);
 
-      // Outer Space Base: Starfield, Observatory Planet, Holo Core & Energy Ring
       const starGeo = new THREE.BufferGeometry();
       const starCount = 1100;
       const starPos = new Float32Array(starCount * 3);
@@ -1999,8 +1978,8 @@
           }
         });
 
-        if (typeof starField !== "undefined") starField.rotation.y = t * 0.018;
-        if (typeof holoCore !== "undefined") { holoCore.rotation.y = t * 0.6; holoCore.rotation.x = t * 0.35; }
+        starField.rotation.y = t * 0.018;
+        holoCore.rotation.y = t * 0.6; holoCore.rotation.x = t * 0.35;
         controls.update();
         renderer.render(scene, camera);
       }
@@ -2030,7 +2009,6 @@
       }, 1000);
     }
 
-    // Gentle auto-progress ticker so CEO can watch live % progression from start toward 100% finish
     setInterval(() => {
       if (!autoProgressEnabled) return;
       let changed = false;
@@ -2062,11 +2040,9 @@
       }
     });
 
-
     // =========================================================================
     // STAGE 1 & CORE UI HELPERS (CLOCK, NAV, KPI, VIEW, DISPATCH, FOLLOW-UP)
     // =========================================================================
-
     let operationMode = "SPACE_IMMERSIVE";
     function toggleOperationMode() {
       operationMode = operationMode === "SPACE_IMMERSIVE" ? "COMMAND_DASHBOARD" : "SPACE_IMMERSIVE";
@@ -2093,7 +2069,7 @@
       if (!nav) return;
       nav.innerHTML = NAV_ITEMS.map(item => {
         const active = item === activeView;
-        return `<button onclick="setView('${item.replace(/'/g, "\'")}')" class="w-full text-left px-3 py-2 rounded-xl font-medium transition ${active ? 'bg-amp text-gold font-bold shadow-sm' : 'text-slate-700 hover:bg-sky-50'}">${item}</button>`;
+        return `<button onclick="setView('${item.replace(/'/g, "\\'")}')" class="w-full text-left px-3 py-2 rounded-xl font-medium transition ${active ? 'bg-amp text-gold font-bold shadow-sm' : 'text-slate-700 hover:bg-sky-50'}">${item}</button>`;
       }).join("");
     }
 
@@ -2678,166 +2654,169 @@
       setTimeout(() => { v8RenderPanel(); }, 250);
     });
   </script>
-<!-- ===================================================================== -->
-<!-- V8.1 + V8.2 COMBINED ADDITIVE PATCH (NON-DESTRUCTIVE)                 -->
-<!-- Tempel tepat di atas </body> pada file v8 yang sudah ada              -->
-<!-- ===================================================================== -->
-<script>
-  // --- V8.1: 13-Field Completion Report, Cross-Review & HITL Risk Approval ---
-  const V81_EXT = {
-    collaborations: [],
-    approvalQueue: []
-  };
 
-  function v81FormatCompletionReport(r) {
-    return [
-      "NAMA KARYAWAN: " + r.nama,
-      "JABATAN: " + r.jabatan,
-      "TUGAS: " + r.tugas,
-      "TANGGAL: " + r.tanggal,
-      "WAKTU MULAI: " + r.waktuMulai,
-      "WAKTU SELESAI: " + r.waktuSelesai,
-      "HASIL PEKERJAAN: " + r.hasil,
-      "FILE OUTPUT: " + r.fileOutput,
-      "STATUS TESTING: " + r.statusTesting,
-      "TEMUAN: " + r.temuan,
-      "KENDALA: " + r.kendala,
-      "REKOMENDASI: " + r.rekomendasi,
-      "STATUS AKHIR: " + r.statusAkhir
-    ].join("\n");
-  }
-
-  function v81RequestApproval(actorId, actionTitle, riskExplanation) {
-    const emp = EMPLOYEES.find(e => e.id === actorId) || EMPLOYEES[0];
-    const req = {
-      id: "APR-" + String(V81_EXT.approvalQueue.length + 1).padStart(3, "0"),
-      actor: emp.name,
-      role: emp.role,
-      actionTitle,
-      riskExplanation,
-      status: "PENDING_CEO",
-      requestedAt: v8NowWIB()
+  <!-- ===================================================================== -->
+  <!-- V8.1 + V8.2 COMBINED ADDITIVE PATCH (NON-DESTRUCTIVE)                 -->
+  <!-- ===================================================================== -->
+  <script>
+    const V81_EXT = {
+      collaborations: [],
+      approvalQueue: []
     };
-    V81_EXT.approvalQueue.unshift(req);
-    if (typeof v8SpeakAlert === "function") {
-      v8SpeakAlert(emp.id, "CEO, izin melaporkan. Tindakan " + actionTitle + " membutuhkan persetujuan. Risiko: " + riskExplanation, "HIGH");
+
+    function v81FormatCompletionReport(r) {
+      return [
+        "NAMA KARYAWAN: " + r.nama,
+        "JABATAN: " + r.jabatan,
+        "TUGAS: " + r.tugas,
+        "TANGGAL: " + r.tanggal,
+        "WAKTU MULAI: " + r.waktuMulai,
+        "WAKTU SELESAI: " + r.waktuSelesai,
+        "HASIL PEKERJAAN: " + r.hasil,
+        "FILE OUTPUT: " + r.fileOutput,
+        "STATUS TESTING: " + r.statusTesting,
+        "TEMUAN: " + r.temuan,
+        "KENDALA: " + r.kendala,
+        "REKOMENDASI: " + r.rekomendasi,
+        "STATUS AKHIR: " + r.statusAkhir
+      ].join("\n");
     }
-    if (typeof v82FlushSync === "function") {
-      v82FlushSync("approval_queue", {
-        id: req.id,
-        actor_name: req.actor,
-        role_name: req.role,
-        action_title: req.actionTitle,
-        risk_explain: req.riskExplanation,
-        status: req.status
-      });
+
+    function v81RequestApproval(actorId, actionTitle, riskExplanation) {
+      const emp = EMPLOYEES.find(e => e.id === actorId) || EMPLOYEES[0];
+      const req = {
+        id: "APR-" + String(V81_EXT.approvalQueue.length + 1).padStart(3, "0"),
+        actor: emp.name,
+        role: emp.role,
+        actionTitle,
+        riskExplanation,
+        status: "PENDING_CEO",
+        requestedAt: v8NowWIB()
+      };
+      V81_EXT.approvalQueue.unshift(req);
+      if (typeof v8SpeakAlert === "function") {
+        v8SpeakAlert(emp.id, "CEO, izin melaporkan. Tindakan " + actionTitle + " membutuhkan persetujuan. Risiko: " + riskExplanation, "HIGH");
+      }
+      if (typeof v82FlushSync === "function") {
+        v82FlushSync("approval_queue", {
+          id: req.id,
+          actor_name: req.actor,
+          role_name: req.role,
+          action_title: req.actionTitle,
+          risk_explain: req.riskExplanation,
+          status: req.status
+        });
+      }
+      v81RenderExtensions();
+      return req;
     }
-    v81RenderExtensions();
-    return req;
-  }
 
-  function v81DecideApproval(id, approved) {
-    const item = V81_EXT.approvalQueue.find(x => x.id === id);
-    if (!item) return;
-    item.status = approved ? "APPROVED_BY_CEO" : "REJECTED_BY_CEO";
-    const logObj = {
-      time: new Date().toTimeString().slice(0, 5),
-      actor: "M. SOHEH",
-      action: "[HITL " + item.status + "] " + item.id + " - " + item.actionTitle,
-      lock: true
-    };
-    auditLogs.unshift(logObj);
-    if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
-    v81RenderExtensions();
-  }
-
-  function v81LogCollaboration(fromId, toId, taskId, note) {
-    const fromEmp = EMPLOYEES.find(e => e.id === fromId) || EMPLOYEES[0];
-    const toEmp = EMPLOYEES.find(e => e.id === toId) || EMPLOYEES[1];
-    const entry = {
-      time: v8NowWIB(),
-      from: fromEmp.name + " (" + fromEmp.div + ")",
-      to: toEmp.name + " (" + toEmp.div + ")",
-      taskId: taskId || "GENERAL",
-      note
-    };
-    V81_EXT.collaborations.unshift(entry);
-    const logObj = {
-      time: new Date().toTimeString().slice(0, 5),
-      actor: fromEmp.name,
-      action: "[COLLAB->" + toEmp.name + " | " + entry.taskId + "] " + note,
-      lock: true
-    };
-    auditLogs.unshift(logObj);
-    if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
-    v81RenderExtensions();
-  }
-
-  function v81RenderExtensions() {
-    const host = document.getElementById("v8-workforce-panel");
-    if (!host) return;
-    let box = document.getElementById("v81-ext-box");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "v81-ext-box";
-      box.className = "grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs pt-2 border-t border-cyan-500/20";
-      host.appendChild(box);
+    function v81DecideApproval(id, approved) {
+      const item = V81_EXT.approvalQueue.find(x => x.id === id);
+      if (!item) return;
+      item.status = approved ? "APPROVED_BY_CEO" : "REJECTED_BY_CEO";
+      const logObj = {
+        time: new Date().toTimeString().slice(0, 5),
+        actor: "M. SOHEH",
+        action: "[HITL " + item.status + "] " + item.id + " - " + item.actionTitle,
+        lock: true
+      };
+      auditLogs.unshift(logObj);
+      if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
+      v81RenderExtensions();
     }
-    const latestReport = V8_STATE.completionReports[0];
-    box.innerHTML =
-      '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
-        '<div class="font-bold text-cyan-300">Laporan Penyelesaian (13-Field) &amp; Review Silang</div>' +
-        '<pre class="text-[10px] text-slate-200 bg-slate-950 p-2 rounded overflow-x-auto whitespace-pre-wrap">' +
-          (latestReport ? v81FormatCompletionReport(latestReport).replace(/</g, "&lt;") : "Belum ada laporan penyelesaian baru.") +
-        '</pre>' +
-        '<div class="flex gap-1.5">' +
-          '<button onclick="v81LogCollaboration(\'EMP-02\',\'EMP-13\',\'TSK-101\',\'Review silang UI & cek regresi selesai\')" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-[11px] font-semibold">Review Silang QC</button>' +
-          '<button onclick="v81RequestApproval(\'EMP-01\',\'Deploy konfigurasi API produksi\',\'Dapat memengaruhi sesi aktif bila rollback gagal\')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-[11px] font-bold">Ajukan Approval (Risiko)</button>' +
+
+    function v81LogCollaboration(fromId, toId, taskId, note) {
+      const fromEmp = EMPLOYEES.find(e => e.id === fromId) || EMPLOYEES[0];
+      const toEmp = EMPLOYEES.find(e => e.id === toId) || EMPLOYEES[1];
+      const entry = {
+        time: v8NowWIB(),
+        from: fromEmp.name + " (" + fromEmp.div + ")",
+        to: toEmp.name + " (" + toEmp.div + ")",
+        taskId: taskId || "GENERAL",
+        note
+      };
+      V81_EXT.collaborations.unshift(entry);
+      const logObj = {
+        time: new Date().toTimeString().slice(0, 5),
+        actor: fromEmp.name,
+        action: "[COLLAB->" + toEmp.name + " | " + entry.taskId + "] " + note,
+        lock: true
+      };
+      auditLogs.unshift(logObj);
+      if (typeof v82FlushSync === "function") v82FlushSync("audit_logs", logObj);
+      v81RenderExtensions();
+    }
+
+    function v81RenderExtensions() {
+      const host = document.getElementById("v8-workforce-panel");
+      if (!host) return;
+      let box = document.getElementById("v81-ext-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "v81-ext-box";
+        box.className = "grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs pt-2 border-t border-cyan-500/20";
+        host.appendChild(box);
+      }
+      const latestReport = V8_STATE.completionReports[0];
+      box.innerHTML =
+        '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+          '<div class="font-bold text-cyan-300">Laporan Penyelesaian (13-Field) &amp; Review Silang</div>' +
+          '<pre class="text-[10px] text-slate-200 bg-slate-950 p-2 rounded overflow-x-auto whitespace-pre-wrap">' +
+            (latestReport ? v81FormatCompletionReport(latestReport).replace(/</g, "&lt;") : "Belum ada laporan penyelesaian baru.") +
+          '</pre>' +
+          '<div class="flex gap-1.5">' +
+            '<button onclick="v81LogCollaboration(\'EMP-02\',\'EMP-13\',\'TSK-101\',\'Review silang UI & cek regresi selesai\')" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-[11px] font-semibold">Review Silang QC</button>' +
+            '<button onclick="v81RequestApproval(\'EMP-01\',\'Deploy konfigurasi API produksi\',\'Dapat memengaruhi sesi aktif bila rollback gagal\')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-[11px] font-bold">Ajukan Approval (Risiko)</button>' +
+          '</div>' +
         '</div>' +
-      '</div>' +
-      '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
-        '<div class="font-bold text-cyan-300">Antrean Persetujuan CEO &amp; Log Kolaborasi</div>' +
-        '<div class="space-y-1 max-h-40 overflow-y-auto scrollbar-thin">' +
-          V81_EXT.approvalQueue.map(a =>
-            '<div class="p-2 rounded bg-slate-950 border border-slate-700 flex items-center justify-between gap-2">' +
-              '<div><div class="font-bold text-amber-300">' + a.id + ' — ' + a.actionTitle + '</div><div class="text-[10px] text-slate-400">Risiko: ' + a.riskExplanation + ' (' + a.status + ')</div></div>' +
-              (a.status === "PENDING_CEO"
-                ? '<div class="flex gap-1"><button onclick="v81DecideApproval(\'' + a.id + '\',true)" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px]">Setujui</button><button onclick="v81DecideApproval(\'' + a.id + '\',false)" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px]">Tolak</button></div>'
-                : '<span class="font-mono text-[10px] text-slate-400">' + a.status + '</span>') +
-            '</div>'
-          ).join("") +
-          V81_EXT.collaborations.slice(0, 4).map(c =>
-            '<div class="p-1.5 rounded bg-slate-950/70 border border-slate-800 text-[10px]"><strong>' + c.from + ' &rarr; ' + c.to + '</strong> [' + c.taskId + ']: ' + c.note + '</div>'
-          ).join("") +
-        '</div>' +
-      '</div>';
-  }
-
-  // --- V8.2: Non-Blocking Dual-Write Sync ke Edge Function / Backend ---
-  const V82_SYNC = {
-    endpoint: "https://dbwrrwwtbkdgwuwdrfvs.supabase.co/functions/v1/rapid-endpoint",
-    queue: []
-  };
-
-  async function v82FlushSync(kind, payload) {
-    const record = { kind, payload, ts: new Date().toISOString() };
-    V82_SYNC.queue.unshift(record);
-    if (!V82_SYNC.endpoint) return { queuedLocal: true };
-    try {
-      const res = await fetch(V82_SYNC.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record)
-      });
-      return { ok: res.ok, status: res.status };
-    } catch (err) {
-      return { ok: false, error: String(err && err.message || err) };
+        '<div class="p-3 rounded-xl bg-slate-900/70 border border-cyan-500/30 space-y-2">' +
+          '<div class="font-bold text-cyan-300">Antrean Persetujuan CEO &amp; Log Kolaborasi</div>' +
+          '<div class="space-y-1 max-h-40 overflow-y-auto scrollbar-thin">' +
+            V81_EXT.approvalQueue.map(a =>
+              '<div class="p-2 rounded bg-slate-950 border border-slate-700 flex items-center justify-between gap-2">' +
+                '<div><div class="font-bold text-amber-300">' + a.id + ' — ' + a.actionTitle + '</div><div class="text-[10px] text-slate-400">Risiko: ' + a.riskExplanation + ' (' + a.status + ')</div></div>' +
+                (a.status === "PENDING_CEO"
+                  ? '<div class="flex gap-1"><button onclick="v81DecideApproval(\'' + a.id + '\',true)" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px]">Setujui</button><button onclick="v81DecideApproval(\'' + a.id + '\',false)" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px]">Tolak</button></div>'
+                  : '<span class="font-mono text-[10px] text-slate-400">' + a.status + '</span>') +
+              '</div>'
+            ).join("") +
+            V81_EXT.collaborations.slice(0, 4).map(c =>
+              '<div class="p-1.5 rounded bg-slate-950/70 border border-slate-800 text-[10px]"><strong>' + c.from + ' &rarr; ' + c.to + '</strong> [' + c.taskId + ']: ' + c.note + '</div>'
+            ).join("") +
+          '</div>' +
+        '</div>';
     }
-  }
 
-  window.addEventListener("load", () => setTimeout(v81RenderExtensions, 400));
+    // --- V8.2: Non-Blocking Dual-Write Sync ke Edge Function / Backend ---
+    const V82_SYNC = {
+      endpoint: "https://dbwrrwwtbkdgwuwdrfvs.supabase.co/functions/v1/rapid-endpoint",
+      anonKey: "", // opsional: isi anon key jika Edge Function mengaktifkan verify_jwt
+      queue: []
+    };
 
-</script>
-</script>
+    async function v82FlushSync(kind, payload) {
+      const record = { kind, payload, ts: new Date().toISOString() };
+      V82_SYNC.queue.unshift(record);
+      if (!V82_SYNC.endpoint) return { queuedLocal: true };
+      const headers = { "Content-Type": "application/json" };
+      if (V82_SYNC.anonKey) {
+        headers["apikey"] = V82_SYNC.anonKey;
+        headers["Authorization"] = "Bearer " + V82_SYNC.anonKey;
+      }
+      try {
+        const res = await fetch(V82_SYNC.endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(record)
+        });
+        return { ok: res.ok, status: res.status };
+      } catch (err) {
+        return { ok: false, error: String(err && err.message || err) };
+      }
+    }
+
+    window.addEventListener("load", () => setTimeout(v81RenderExtensions, 400));
+  </script>
 </body>
 </html>
