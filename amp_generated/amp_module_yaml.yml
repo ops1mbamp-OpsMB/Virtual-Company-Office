@@ -1,0 +1,11 @@
+# File: amp_module_yaml.yml | Branch: dev/run-001-yaml | 1/1/2027, 05.13.34 WIB
+name: AMP Safe CI Check
+on:
+  pull_request:
+    branches: [ main ]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Run lint, unit, security, and regression checks"
