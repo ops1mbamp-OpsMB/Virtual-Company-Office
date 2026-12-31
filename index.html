@@ -4776,23 +4776,37 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
           return { written: false, remote: false, status: "BLOCKED_MISSING_PERMISSION", detail: "Token GitHub PAT atau owner/repo tidak lengkap." };
         }
         try {
+          const targetBranch = conn.baseBranch || "main";
           const path = "amp_generated/" + filename;
           const url = `https://api.github.com/repos/${conn.ownerRepo}/contents/${path}`;
+          const reqHeaders = {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          };
+          let existingSha = null;
+          try {
+            const checkRes = await fetch(url + `?ref=${encodeURIComponent(targetBranch)}`, { method: "GET", headers: reqHeaders });
+            if (checkRes.ok) {
+              const checkData = await checkRes.json();
+              if (checkData && checkData.sha) existingSha = checkData.sha;
+            }
+          } catch (_) {}
+          const putBody = {
+            message: `[AMP V10] Auto integration ${filename} on ${branch}`,
+            content: btoa(unescape(encodeURIComponent(code))),
+            branch: targetBranch
+          };
+          if (existingSha) putBody.sha = existingSha;
           const res = await fetch(url, {
             method: "PUT",
-            headers: {
-              "Authorization": "Bearer " + token,
-              "Accept": "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              message: `[AMP V10] Auto integration ${filename} on ${branch}`,
-              content: btoa(unescape(encodeURIComponent(code))),
-              branch: conn.baseBranch || "main"
-            })
+            headers: reqHeaders,
+            body: JSON.stringify(putBody)
           });
           if (!res.ok) {
-            return { written: false, remote: false, status: "FAILED_REMOTE_API", detail: `GitHub API menolak (HTTP ${res.status}). Periksa permission repo/branch.` };
+            let errMsg = "";
+            try { const ed = await res.json(); errMsg = ed.message ? `: ${ed.message}` : ""; } catch (_) {}
+            return { written: false, remote: false, status: "FAILED_REMOTE_API", detail: `GitHub API menolak (HTTP ${res.status}${errMsg}). Periksa permission repo/branch.` };
           }
           const data = await res.json();
           return { written: true, remote: true, status: "WRITTEN_REMOTE_GITHUB", detail: `Commit berhasil: ${data.commit?.sha?.slice(0, 7) || "OK"}` };
@@ -4992,6 +5006,35 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
       v10Render();
     }
 
+    function v10SaveNonSecretUrls() {
+      try {
+        localStorage.setItem("amp_v10_connector_urls", JSON.stringify({
+          githubOwnerRepo: V10_STATE.connectors.github.ownerRepo || "",
+          githubBaseBranch: V10_STATE.connectors.github.baseBranch || "main",
+          supabaseUrl: V10_STATE.connectors.supabase.url || "",
+          gasWebhookUrl: V10_STATE.connectors.gas.webhookUrl || ""
+        }));
+      } catch (_) {}
+    }
+
+    function v10LoadNonSecretUrls() {
+      try {
+        const raw = localStorage.getItem("amp_v10_connector_urls");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.githubOwnerRepo) V10_STATE.connectors.github.ownerRepo = d.githubOwnerRepo;
+        if (d.githubBaseBranch) V10_STATE.connectors.github.baseBranch = d.githubBaseBranch;
+        if (d.supabaseUrl) V10_STATE.connectors.supabase.url = d.supabaseUrl;
+        if (d.gasWebhookUrl) {
+          V10_STATE.connectors.gas.webhookUrl = d.gasWebhookUrl;
+          if (d.gasWebhookUrl.startsWith("https://")) {
+            V10_STATE.connectors.gas.connected = true;
+            V10_STATE.connectors.gas.mode = "CONFIGURED_WEBHOOK";
+          }
+        }
+      } catch (_) {}
+    }
+
     function v10SaveConnectorSettings() {
       const ghRepo = (document.getElementById("v10-gh-repo")?.value || "").trim();
       const ghBranch = (document.getElementById("v10-gh-branch")?.value || "main").trim();
@@ -5017,7 +5060,8 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
       V10_STATE.connectors.gas.mode = V10_STATE.connectors.gas.connected ? "CONFIGURED_WEBHOOK" : "NOT_CONNECTED";
       V10_STATE.connectors.gas.lastCheck = v10NowWIB();
 
-      v10AppendAudit("API Integration Agent", "Konfigurasi connector diperbarui (secret disimpan hanya di sessionStorage & dimask).", "INFO");
+      v10SaveNonSecretUrls();
+      v10AppendAudit("API Integration Agent", "Konfigurasi connector diperbarui (URL non-rahasia di localStorage, secret tetap hanya di sessionStorage).", "INFO");
       if (typeof showToast === "function") showToast("Pengaturan connector tersimpan (secret terproteksi di session).");
       v10Render();
     }
@@ -5273,6 +5317,7 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
 
     window.addEventListener("load", () => {
       setTimeout(() => {
+        v10LoadNonSecretUrls();
         v10CreateBackup("Initial V10 startup checkpoint");
         v10Render();
       }, 900);
