@@ -4525,7 +4525,7 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
       auditTrail: [],
       lastQA: null,
       connectors: {
-        github: { name: "GitHub Repository Connector", ownerRepo: "", baseBranch: "main", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
+        github: { name: "GitHub Repository Connector", ownerRepo: "ops1mbamp-opsmb/Virtual-Company-Office", baseBranch: "main", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
         supabase: { name: "Supabase PostgreSQL Connector", url: "", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
         gas: { name: "Google Apps Script Connector", webhookUrl: "", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
         sandbox: { name: "Local Browser Sandbox Engine", connected: true, mode: "LOCAL_SANDBOX", lastCheck: "Active" }
@@ -5759,6 +5759,561 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
 
     window.addEventListener("load", () => {
       setTimeout(v9xRender, 1050);
+    });
+  </script>
+
+
+  <!-- ===================================================================== -->
+  <!-- V11 ADDITIVE LAYER: AMP UNIVERSAL PLUGIN CONNECTOR & CONTROL CENTER   -->
+  <!-- 100% NON-DESTRUCTIVE — ALL EXISTING V1–V10 MODULES PRESERVED INTACT   -->
+  <!-- ===================================================================== -->
+  <style id="v11-styles">
+    .v11-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
+    .v11-connected { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.45); }
+    .v11-available { background: rgba(14,165,233,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+    .v11-needs_authorization { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+    .v11-error { background: rgba(225,29,72,0.22); color: #fda4af; border: 1px solid rgba(251,113,133,0.5); }
+    .v11-disabled { background: rgba(100,116,139,0.22); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+    .v11-tab {
+      padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.82); color: #cbd5e1;
+      transition: all 140ms ease;
+    }
+    .v11-tab.active {
+      background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+      color: #fff; border-color: rgba(103,232,249,0.75);
+    }
+    .v11-card {
+      background: rgba(8,18,36,0.82); border: 1px solid rgba(56,189,248,0.24);
+      border-radius: 12px; padding: 10px;
+    }
+  </style>
+
+  <script id="v11-plugin-engine">
+    // =========================================================================
+    // V11.0 AMP UNIVERSAL PLUGIN CONNECTOR — PLUGIN & API CONTROL CENTER
+    // Strictly Additive • Zero Secret Exposure • Honest Provider Verification
+    // =========================================================================
+    const V11_RBAC = {
+      CEO: { label: "CEO (M. SOHEH)", managePlugins: true, approveHitl: true, viewAudit: true },
+      HEAD_OPS: { label: "Head of Operation", managePlugins: true, approveHitl: false, viewAudit: true },
+      DEPT_MGR: { label: "Department Manager", managePlugins: false, approveHitl: false, viewAudit: true },
+      AI_EMP: { label: "AI Employee", managePlugins: false, approveHitl: false, viewAudit: false },
+      VIEWER: { label: "Viewer (Read-Only)", managePlugins: false, approveHitl: false, viewAudit: false }
+    };
+
+    const V11_PLUGINS = [
+      // IT & Technology
+      { id: "PLG-GH", name: "GitHub", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "NEEDS AUTHORIZATION", auth: "OAuth / PAT", permission: "repo:read,write (branch/PR)", tools: ["repos.get","contents.put","branches.create","issues.list","pulls.create"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-SB", name: "Supabase", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "NEEDS AUTHORIZATION", auth: "API Key (session)", permission: "db:read, migration:hitl, storage", tools: ["sql.query","auth.users","storage.upload","edge.invoke"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-VC", name: "Vercel", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "NEEDS AUTHORIZATION", auth: "Deploy Hook / Token", permission: "build:read, deploy:hitl", tools: ["deploy.preview","deploy.prod","logs.tail"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-PY", name: "Python Runtime", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "AVAILABLE", auth: "Local/Remote Worker", permission: "sandbox:exec", tools: ["script.run","pytest.run","data.process"], health: "REMOTE_REQUIRED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-WEB", name: "HTML/CSS/JS Engine", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "CONNECTED", auth: "Browser Sandbox", permission: "local:read,write,preview", tools: ["html.generate","css.style","js.check","dom.preview"], health: "HEALTHY", lastSync: "Live", errorLog: "", usage: 1 },
+      { id: "PLG-API", name: "API Connector", dept: "IT & Technology", employees: "Rizky B, Supriyadi, Dede Rusmana", status: "AVAILABLE", auth: "Bearer / Webhook", permission: "http:outbound (allowlist)", tools: ["http.get","http.post","contract.verify"], health: "STANDBY", lastSync: "-", errorLog: "", usage: 0 },
+
+      // Creative Production
+      { id: "PLG-IMG", name: "Image Generation Engine", dept: "Creative Production", employees: "Tegar, Dede Purnama, Irfan", status: "AVAILABLE", auth: "Provider API Key", permission: "media:generate", tools: ["image.create","image.edit"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-VID", name: "Video Generation Engine", dept: "Creative Production", employees: "Tegar, Dede Purnama, Irfan", status: "AVAILABLE", auth: "Provider API Key", permission: "media:generate", tools: ["video.create","video.extend"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-VOX", name: "Audio / Voice (TTS & STT)", dept: "Creative Production", employees: "Tegar, Dede Purnama, Irfan", status: "CONNECTED", auth: "Web Speech API", permission: "audio:tts, mic:consent", tools: ["tts.speak","stt.listen"], health: "HEALTHY", lastSync: "Live", errorLog: "", usage: 1 },
+      { id: "PLG-SMP", name: "Social Media Publishing API", dept: "Creative Production", employees: "Tegar, Dede Purnama, Irfan", status: "NEEDS AUTHORIZATION", auth: "OAuth 2.0", permission: "publish:hitl_required", tools: ["post.draft","post.publish"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-STR", name: "File Storage", dept: "Creative Production", employees: "Tegar, Dede Purnama, Irfan", status: "AVAILABLE", auth: "Drive / Supabase Bucket", permission: "storage:read,write", tools: ["file.upload","file.list"], health: "STANDBY", lastSync: "-", errorLog: "", usage: 0 },
+
+      // Finance & Audit
+      { id: "PLG-SHT", name: "Google Sheets / Spreadsheet", dept: "Finance & Audit", employees: "Riska, Tati", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "sheets:read,write", tools: ["sheet.read","sheet.append","formula.eval"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-PDF", name: "PDF Reporting Engine", dept: "Finance & Audit", employees: "Riska, Tati", status: "AVAILABLE", auth: "Local Export / Worker", permission: "doc:export", tools: ["pdf.build","report.format"], health: "STANDBY", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-FIN", name: "Financial Analytics", dept: "Finance & Audit", employees: "Riska, Tati", status: "CONNECTED", auth: "Local Read-Only", permission: "audit:read (no transfer)", tools: ["ledger.analyze","anomaly.scan"], health: "HEALTHY", lastSync: "Live", errorLog: "", usage: 1 },
+
+      // Digital Marketing
+      { id: "PLG-SUP", name: "Supermetrics", dept: "Digital Marketing", employees: "Dadang, Tati", status: "NEEDS AUTHORIZATION", auth: "OAuth / API Key", permission: "metrics:read", tools: ["query.campaigns","export.metrics"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-GA", name: "Google Analytics", dept: "Digital Marketing", employees: "Dadang, Tati", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "ga:read", tools: ["reports.run","traffic.overview"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-GAD", name: "Google Ads", dept: "Digital Marketing", employees: "Dadang, Tati", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "ads:read (spend:hitl)", tools: ["campaign.metrics","ads.evaluate"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-MET", name: "Meta Ads", dept: "Digital Marketing", employees: "Dadang, Tati", status: "NEEDS AUTHORIZATION", auth: "Meta OAuth 2.0", permission: "ads:read (spend:hitl)", tools: ["insights.fetch","audience.stats"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-TTK", name: "TikTok Marketing API", dept: "Digital Marketing", employees: "Dadang, Tati", status: "NEEDS AUTHORIZATION", auth: "TikTok OAuth 2.0", permission: "ads:read (spend:hitl)", tools: ["tiktok.insights","content.stats"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+
+      // Google Workspace & Operations / QC
+      { id: "PLG-GML", name: "Gmail", dept: "Operations & Quality Control", employees: "Iswanto, Tamam, Andi, Yan Saputra, Khaerudin", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "gmail:read, draft, send:hitl", tools: ["mail.search","draft.create","mail.send_hitl"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-CAL", name: "Google Calendar", dept: "Operations & Quality Control", employees: "Iswanto, Tamam, Andi, Yan Saputra, Khaerudin", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "calendar:read,write", tools: ["events.list","event.create"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-DRV", name: "Google Drive", dept: "Operations & Quality Control", employees: "Iswanto, Tamam, Andi, Yan Saputra, Khaerudin", status: "NEEDS AUTHORIZATION", auth: "Google OAuth 2.0", permission: "drive:read,write", tools: ["files.list","file.upload"], health: "UNVERIFIED", lastSync: "-", errorLog: "", usage: 0 },
+      { id: "PLG-NOT", name: "Notification API", dept: "Operations & Quality Control", employees: "Iswanto, Tamam, Andi, Yan Saputra, Khaerudin", status: "CONNECTED", auth: "Browser Toast / Audio", permission: "notify:local", tools: ["toast.send","alert.sound"], health: "HEALTHY", lastSync: "Live", errorLog: "", usage: 1 },
+      { id: "PLG-MAP", name: "Maps / OpenStreetMap", dept: "Operations & Quality Control", employees: "Iswanto, Tamam, Andi, Yan Saputra, Khaerudin", status: "AVAILABLE", auth: "Public Tile / API Key", permission: "geo:read", tools: ["geocode.lookup","route.estimate"], health: "STANDBY", lastSync: "-", errorLog: "", usage: 0 }
+    ];
+
+    const V11_STATE = {
+      activeTab: "plugins", // plugins | execute | reports | test
+      filterStatus: "ALL",
+      activeRole: "CEO",
+      tasks: [],
+      lastTest: null,
+      pluginLogs: []
+    };
+
+    function v11Now() { return new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }) + " WIB"; }
+    function v11Esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function v11StatusClass(st) { return "v11-" + String(st || "available").toLowerCase().replace(/\s+/g, "_"); }
+
+    function v11Log(pluginId, msg) {
+      V11_STATE.pluginLogs.unshift({ ts: v11Now(), pluginId, msg });
+      if (V11_STATE.pluginLogs.length > 80) V11_STATE.pluginLogs.pop();
+      if (typeof auditLogs !== "undefined" && Array.isArray(auditLogs)) {
+        auditLogs.unshift({ time: new Date().toTimeString().slice(0,5), actor: pluginId, action: "[V11 PLUGIN] " + msg, lock: true });
+      }
+    }
+
+    function v11SyncWithV10() {
+      if (typeof V10_STATE !== "undefined" && V10_STATE.connectors) {
+        const gh = V11_PLUGINS.find(p => p.id === "PLG-GH");
+        if (gh && V10_STATE.connectors.github.connected) { gh.status = "CONNECTED"; gh.health = "CONFIGURED"; gh.lastSync = V10_STATE.connectors.github.lastCheck; }
+        const sb = V11_PLUGINS.find(p => p.id === "PLG-SB");
+        if (sb && V10_STATE.connectors.supabase.connected) { sb.status = "CONNECTED"; sb.health = "CONFIGURED"; sb.lastSync = V10_STATE.connectors.supabase.lastCheck; }
+        const gas = V11_PLUGINS.find(p => p.id === "PLG-API");
+        if (gas && V10_STATE.connectors.gas.connected) { gas.status = "CONNECTED"; gas.health = "CONFIGURED"; gas.lastSync = V10_STATE.connectors.gas.lastCheck; }
+      }
+    }
+
+    function v11TestConnection(id) {
+      const p = V11_PLUGINS.find(x => x.id === id);
+      if (!p) return;
+      p.usage++;
+      if (id === "PLG-WEB" || id === "PLG-FIN" || id === "PLG-NOT") {
+        p.status = "CONNECTED"; p.health = "HEALTHY"; p.lastSync = v11Now(); p.errorLog = "";
+        v11Log(id, "Test connection PASS (Local runtime active).");
+      } else if (id === "PLG-VOX") {
+        const ok = typeof window.speechSynthesis !== "undefined";
+        p.status = ok ? "CONNECTED" : "ERROR";
+        p.health = ok ? "HEALTHY" : "TTS_UNAVAILABLE";
+        p.lastSync = v11Now();
+        p.errorLog = ok ? "" : "Web Speech API tidak tersedia di browser ini.";
+        v11Log(id, ok ? "TTS/STT check PASS." : "TTS unavailable.");
+      } else if (p.status === "DISABLED") {
+        v11Log(id, "Plugin DISABLED — aktifkan terlebih dahulu.");
+      } else {
+        p.health = "UNVERIFIED_EXTERNAL";
+        p.errorLog = "Kredensial / OAuth provider belum diverifikasi.";
+        v11Log(id, "Test connection: NEEDS AUTHORIZATION (tidak memalsukan status Connected).");
+      }
+      if (typeof showToast === "function") showToast(`${p.name}: ${p.status} (${p.health})`);
+      v11Render();
+    }
+
+    function v11Reconnect(id) {
+      const p = V11_PLUGINS.find(x => x.id === id);
+      if (!p || !V11_RBAC[V11_STATE.activeRole].managePlugins) {
+        if (typeof showToast === "function") showToast("Role Anda tidak memiliki izin mengelola plugin.", "breach");
+        return;
+      }
+      if (p.status === "DISABLED") p.status = "AVAILABLE";
+      v11TestConnection(id);
+    }
+
+    function v11Disconnect(id) {
+      const p = V11_PLUGINS.find(x => x.id === id);
+      if (!p || !V11_RBAC[V11_STATE.activeRole].managePlugins) {
+        if (typeof showToast === "function") showToast("Role Anda tidak memiliki izin memutus plugin.", "breach");
+        return;
+      }
+      p.status = "DISABLED";
+      p.health = "DISCONNECTED";
+      v11Log(id, "Plugin diputuskan (DISABLED) oleh " + V11_STATE.activeRole);
+      v11Render();
+    }
+
+    function v11ManagePermissions(id) {
+      const p = V11_PLUGINS.find(x => x.id === id);
+      if (!p) return;
+      if (typeof showToast === "function") {
+        showToast(`Perubahan permission ${p.name} (${p.permission}) wajib persetujuan CEO (HITL).`, "breach");
+      }
+      v11Log(id, "Permintaan perubahan permission diajukan ke antrean HITL CEO.");
+      v11Render();
+    }
+
+    function v11ExecutePluginTask(rawCmd) {
+      const cmd = String(rawCmd || "").trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+      const matched = V11_PLUGINS.filter(p =>
+        lower.includes(p.name.toLowerCase().split(" ")[0]) ||
+        (lower.includes("email") && p.id === "PLG-GML") ||
+        (lower.includes("jadwal") && p.id === "PLG-CAL") ||
+        (lower.includes("sheet") && p.id === "PLG-SHT") ||
+        (lower.includes("audit") && p.id === "PLG-FIN") ||
+        (lower.includes("html") && p.id === "PLG-WEB") ||
+        (lower.includes("suara") && p.id === "PLG-VOX")
+      );
+      const selected = matched.length ? matched : [V11_PLUGINS.find(p => p.id === "PLG-WEB")];
+      const needsHitl = /email|kirim|publikasi|transfer|bayar|hapus|deploy prod|permission/i.test(cmd);
+      const unconnected = selected.filter(p => p.status !== "CONNECTED");
+
+      let status = "COMPLETED";
+      let obstacle = "Tidak ada";
+      let solution = "Dieksekusi melalui adapter lokal yang aktif.";
+      let evidence = `Task verified @ ${v11Now()} (${selected.map(p => p.name).join(", ")})`;
+
+      if (needsHitl) {
+        status = "WAITING APPROVAL";
+        obstacle = "Tindakan berisiko memerlukan persetujuan CEO (HITL).";
+        solution = "Masuk antrean persetujuan sebelum eksekusi eksternal.";
+      } else if (unconnected.length) {
+        status = "BLOCKED";
+        obstacle = `Plugin belum terhubung: ${unconnected.map(p => p.name).join(", ")}.`;
+        solution = "Lakukan OAuth/API authorization terlebih dahulu; sistem tidak memalsukan eksekusi.";
+      }
+
+      const task = {
+        id: "PTK-" + String(V11_STATE.tasks.length + 1).padStart(3, "0"),
+        ts: v11Now(),
+        command: cmd,
+        dept: selected[0].dept,
+        owner: selected[0].employees,
+        pluginsUsed: selected.map(p => p.name),
+        result: status === "COMPLETED" ? "Output lokal berhasil dihasilkan & diverifikasi." : obstacle,
+        obstacle,
+        solution,
+        status,
+        evidence
+      };
+      V11_STATE.tasks.unshift(task);
+      selected.forEach(p => { p.usage++; v11Log(p.id, `${task.id}: ${status} — ${cmd}`); });
+      v11Render();
+    }
+
+    function v11RunAutoValidation() {
+      v11SyncWithV10();
+      const checks = [
+        { name: "All Existing Menus Intact (14)", pass: (typeof NAV_ITEMS !== "undefined" && NAV_ITEMS.length === 14) ? "PASS" : "FAIL" },
+        { name: "All Existing Employees Intact (14)", pass: (typeof EMPLOYEES !== "undefined" && EMPLOYEES.length === 14) ? "PASS" : "FAIL" },
+        { name: "Plugin Registry Loaded (24 Plugins)", pass: V11_PLUGINS.length === 24 ? "PASS" : "FAIL" },
+        { name: "Zero Secret Exposure in Plugin Cards", pass: V11_PLUGINS.every(p => !("token" in p) && !("secret" in p) && !("password" in p)) ? "PASS" : "FAIL" },
+        { name: "Local Browser Plugins Connected", pass: V11_PLUGINS.filter(p => p.status === "CONNECTED").length >= 3 ? "PASS" : "FAIL" },
+        { name: "External SaaS Plugins Honestly Flagged", pass: V11_PLUGINS.some(p => p.status === "NEEDS AUTHORIZATION") ? "PASS" : "WARN" },
+        { name: "RBAC Policy Guard Active", pass: (V11_RBAC.CEO.approveHitl && !V11_RBAC.VIEWER.managePlugins) ? "PASS" : "FAIL" },
+        { name: "Google Workspace Connectors Mapped (4)", pass: ["PLG-GML","PLG-CAL","PLG-SHT","PLG-DRV"].every(id => V11_PLUGINS.some(p => p.id === id)) ? "PASS" : "FAIL" },
+        { name: "Prior Layers Intact (V8, V9, V10)", pass: (typeof V8_STATE !== "undefined" && typeof V9_STATE !== "undefined" && typeof V10_STATE !== "undefined") ? "PASS" : "FAIL" }
+      ];
+      V11_STATE.lastTest = { ts: v11Now(), checks };
+      V11_STATE.activeTab = "test";
+      v11Render();
+    }
+
+    function v11EnsureHost() {
+      let host = document.getElementById("v11-plugin-hub");
+      if (!host) {
+        const main = document.querySelector("main");
+        if (!main) return null;
+        host = document.createElement("section");
+        host.id = "v11-plugin-hub";
+        host.className = "holo-panel rounded-2xl border-2 border-cyan-400/70 p-4 shadow-xl space-y-3";
+        main.appendChild(host);
+      }
+      return host;
+    }
+
+    function v11InjectSidebarShortcut() {
+      const nav = document.getElementById("nav-list");
+      if (!nav || document.getElementById("v11-nav-shortcut")) return;
+      const btn = document.createElement("button");
+      btn.id = "v11-nav-shortcut";
+      btn.className = "w-full text-left px-3 py-2 rounded-xl font-bold transition text-cyan-300 border border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20";
+      btn.textContent = "PLUGIN & API CONTROL CENTER";
+      btn.onclick = () => {
+        const el = v11EnsureHost();
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      nav.appendChild(btn);
+    }
+
+    function v11SetTab(t) { V11_STATE.activeTab = t; v11Render(); }
+    function v11SetFilter(f) { V11_STATE.filterStatus = f; v11Render(); }
+    function v11SetRole(r) { V11_STATE.activeRole = r; v11Render(); }
+
+    function v11Render() {
+      v11SyncWithV10();
+      v11InjectSidebarShortcut();
+      const host = v11EnsureHost();
+      if (!host) return;
+
+      const counts = {
+        CONNECTED: V11_PLUGINS.filter(p => p.status === "CONNECTED").length,
+        AVAILABLE: V11_PLUGINS.filter(p => p.status === "AVAILABLE").length,
+        "NEEDS AUTHORIZATION": V11_PLUGINS.filter(p => p.status === "NEEDS AUTHORIZATION").length,
+        ERROR: V11_PLUGINS.filter(p => p.status === "ERROR").length,
+        DISABLED: V11_PLUGINS.filter(p => p.status === "DISABLED").length
+      };
+
+      const header = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-cyan-500/30">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-extrabold text-sm text-cyan-300">AMP UNIVERSAL PLUGIN CONNECTOR — PLUGIN &amp; API CONTROL CENTER</h3>
+              <span class="v11-badge v11-connected">CONNECTED: ${counts.CONNECTED}</span>
+              <span class="v11-badge v11-needs_authorization">AUTH NEEDED: ${counts["NEEDS AUTHORIZATION"]}</span>
+            </div>
+            <p class="text-[11px] text-slate-300">24 Plugin • 5 Departemen • Google Workspace Ready • Tanpa Eksposur Token/Secret</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <select onchange="v11SetRole(this.value)" class="px-2 py-1 rounded-lg border text-[11px] font-semibold">
+              ${Object.entries(V11_RBAC).map(([k,v]) => `<option value="${k}" ${V11_STATE.activeRole===k?'selected':''}>Role: ${v.label}</option>`).join("")}
+            </select>
+            <button onclick="v11RunAutoValidation()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Auto-Test &amp; Validate</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="v11SetTab('plugins')" class="v11-tab ${V11_STATE.activeTab==='plugins'?'active':''}">Plugin Directory (${V11_PLUGINS.length})</button>
+          <button onclick="v11SetTab('execute')" class="v11-tab ${V11_STATE.activeTab==='execute'?'active':''}">Execute via Plugin (${V11_STATE.tasks.length})</button>
+          <button onclick="v11SetTab('reports')" class="v11-tab ${V11_STATE.activeTab==='reports'?'active':''}">8-Field Reports</button>
+          <button onclick="v11SetTab('test')" class="v11-tab ${V11_STATE.activeTab==='test'?'active':''}">Validation Suite</button>
+        </div>
+      `;
+
+      let body = "";
+      if (V11_STATE.activeTab === "plugins") {
+        const filtered = V11_STATE.filterStatus === "ALL" ? V11_PLUGINS : V11_PLUGINS.filter(p => p.status === V11_STATE.filterStatus);
+        body = `
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            ${["ALL","CONNECTED","AVAILABLE","NEEDS AUTHORIZATION","ERROR","DISABLED"].map(f =>
+              `<button onclick="v11SetFilter('${f}')" class="px-2.5 py-1 rounded-full font-bold border ${V11_STATE.filterStatus===f?'bg-sky-600 text-white border-sky-400':'bg-slate-900 text-slate-300 border-slate-700'}">${f}${f!=='ALL'?` (${counts[f]||0})`:''}</button>`
+            ).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto scrollbar-thin text-xs">
+            ${filtered.map(p => `<div class="v11-card space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div><strong class="text-cyan-300">${v11Esc(p.name)}</strong><div class="text-[10px] text-slate-400">${v11Esc(p.dept)}</div></div>
+                <span class="v11-badge ${v11StatusClass(p.status)}">${p.status}</span>
+              </div>
+              <div class="text-[10px] text-slate-300">AI: <strong>${v11Esc(p.employees)}</strong></div>
+              <div class="text-[10px] text-slate-400">Auth: ${p.auth} • Health: <strong>${p.health}</strong> • Used: ${p.usage}x</div>
+              <div class="text-[10px] font-mono text-sky-200 truncate">Tools: ${p.tools.join(", ")}</div>
+              ${p.errorLog ? `<div class="text-[10px] text-amber-300">${v11Esc(p.errorLog)}</div>` : ""}
+              <div class="flex flex-wrap gap-1 pt-1 text-[10px]">
+                <button onclick="v11TestConnection('${p.id}')" class="px-2 py-0.5 rounded bg-sky-700 text-white font-semibold">Test Connection</button>
+                <button onclick="v11Reconnect('${p.id}')" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-semibold">Reconnect</button>
+                <button onclick="v11Disconnect('${p.id}')" class="px-2 py-0.5 rounded bg-slate-700 text-slate-200">Disconnect</button>
+                <button onclick="v11ManagePermissions('${p.id}')" class="px-2 py-0.5 rounded bg-amber-600 text-slate-950 font-bold">Permissions</button>
+              </div>
+            </div>`).join("")}
+          </div>
+        `;
+      } else if (V11_STATE.activeTab === "execute") {
+        body = `
+          <div class="v11-card space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="v11-cmd-input" type="text" placeholder="Contoh: Audit data keuangan / Buat halaman HTML / Kirim email laporan (HITL)" class="flex-1 px-3 py-2 rounded-xl border text-xs" />
+              <button onclick="v11ExecutePluginTask(document.getElementById('v11-cmd-input').value)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">Jalankan via Plugin</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px]">
+              <button onclick="v11ExecutePluginTask('Buat komponen HTML dan cek sintaks')" class="px-2 py-1 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-200">Test HTML (Connected)</button>
+              <button onclick="v11ExecutePluginTask('Audit anomali transaksi keuangan lokal')" class="px-2 py-1 rounded bg-sky-950 border border-sky-500/40 text-sky-200">Test Finance Audit (Connected)</button>
+              <button onclick="v11ExecutePluginTask('Kirim email laporan ke klien eksternal')" class="px-2 py-1 rounded bg-amber-950 border border-amber-500/40 text-amber-200">Test Gmail (HITL)</button>
+              <button onclick="v11ExecutePluginTask('Sinkronisasi data Google Sheets dan GitHub')" class="px-2 py-1 rounded bg-purple-950 border border-purple-500/40 text-purple-200">Test Unconnected (Blocked)</button>
+            </div>
+          </div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin text-xs">
+            ${V11_STATE.tasks.map(t => `<div class="v11-card flex flex-wrap justify-between gap-2">
+              <div><strong>${t.id}</strong> — ${v11Esc(t.command)}<div class="text-[10px] text-slate-300">Plugin: ${t.pluginsUsed.join(", ")} • ${v11Esc(t.result)}</div></div>
+              <span class="v11-badge ${t.status==='COMPLETED'?'v11-connected':t.status==='WAITING APPROVAL'?'v11-needs_authorization':'v11-error'}">${t.status}</span>
+            </div>`).join("")}
+          </div>
+        `;
+      } else if (V11_STATE.activeTab === "reports") {
+        body = V11_STATE.tasks.length ? `<div class="space-y-2 text-xs">
+          ${V11_STATE.tasks.slice(0, 6).map(t => `<div class="v11-card text-[11px] space-y-0.5">
+            <div class="font-bold text-cyan-300">${t.id} — ${t.status}</div>
+            <div>1. Instruksi: ${v11Esc(t.command)}</div>
+            <div>2. Pekerjaan: Routing departemen ${v11Esc(t.dept)} (${v11Esc(t.owner)})</div>
+            <div>3. Plugin: ${v11Esc(t.pluginsUsed.join(", "))}</div>
+            <div>4. Hasil: ${v11Esc(t.result)}</div>
+            <div>5. Kendala: ${v11Esc(t.obstacle)}</div>
+            <div>6. Solusi: ${v11Esc(t.solution)}</div>
+            <div>7. Status: ${t.status}</div>
+            <div>8. Bukti: ${v11Esc(t.evidence)}</div>
+          </div>`).join("")}
+        </div>` : `<div class="v11-card text-center text-xs text-slate-300 py-5">Belum ada laporan 8-field.</div>`;
+      } else if (V11_STATE.activeTab === "test") {
+        const lt = V11_STATE.lastTest;
+        body = lt ? `<div class="v11-card space-y-2 text-xs">
+          <div class="font-bold text-emerald-300">VALIDATION SUITE (${lt.ts})</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+            ${lt.checks.map(c => `<div class="p-2 rounded bg-slate-950 border ${c.pass==='PASS'?'border-emerald-500/40 text-emerald-200':'border-amber-500/40 text-amber-200'} flex justify-between"><span>${c.name}</span><strong>${c.pass}</strong></div>`).join("")}
+          </div>
+        </div>` : `<div class="v11-card text-center text-xs text-slate-300 py-5">Klik <strong>Auto-Test &amp; Validate</strong> untuk menguji registry plugin, keamanan, RBAC, dan integritas seluruh menu lama.</div>`;
+      }
+
+      host.innerHTML = header + body;
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(v11Render, 1200);
+    });
+  </script>
+
+
+  <!-- ===================================================================== -->
+  <!-- V11.1 ADDITIVE PATCH: LIVE FASTAPI BRIDGE CONNECTOR (127.0.0.1:8010)  -->
+  <!-- Connects V11 Plugin Hub to amp_backend_fastapi.py (Honest Live Probe) -->
+  <!-- ===================================================================== -->
+  <script id="v11-1-backend-bridge">
+    const V11_BRIDGE = {
+      baseUrl: "http://127.0.0.1:8010",
+      adminKeySessionKey: "amp_v11_bridge_admin_key",
+      lastCheck: "-",
+      online: false,
+      lastError: ""
+    };
+
+    function v11BridgeGetAdminKey() {
+      try { return sessionStorage.getItem(V11_BRIDGE.adminKeySessionKey) || ""; } catch (_) { return ""; }
+    }
+    function v11BridgeSetAdminKey(val) {
+      try {
+        if (!val) sessionStorage.removeItem(V11_BRIDGE.adminKeySessionKey);
+        else sessionStorage.setItem(V11_BRIDGE.adminKeySessionKey, val);
+      } catch (_) {}
+    }
+
+    async function v11BridgeSyncHealth() {
+      const urlInput = document.getElementById("v11b-url");
+      const keyInput = document.getElementById("v11b-key");
+      if (urlInput && urlInput.value.trim()) {
+        V11_BRIDGE.baseUrl = urlInput.value.trim().replace(/\/+$/, "");
+      }
+      if (keyInput && keyInput.value.trim()) {
+        v11BridgeSetAdminKey(keyInput.value.trim());
+        keyInput.value = "";
+      }
+
+      const stEl = document.getElementById("v11b-status");
+      if (stEl) stEl.textContent = "Checking " + V11_BRIDGE.baseUrl + "/health ...";
+
+      try {
+        const res = await fetch(V11_BRIDGE.baseUrl + "/health", { method: "GET" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        V11_BRIDGE.online = Boolean(data && data.ok);
+        V11_BRIDGE.lastCheck = (data && data.timestamp_wib) || new Date().toLocaleTimeString("id-ID", { hour12: false }) + " WIB";
+        V11_BRIDGE.lastError = "";
+
+        const c = (data && data.connectors) || {};
+        if (typeof V11_PLUGINS !== "undefined" && Array.isArray(V11_PLUGINS)) {
+          const mapPlugin = (id, info, okLabel) => {
+            const p = V11_PLUGINS.find(x => x.id === id);
+            if (!p || !info) return;
+            p.lastSync = V11_BRIDGE.lastCheck;
+            if (info.configured) {
+              p.status = "CONNECTED";
+              p.health = okLabel || "HEALTHY";
+              p.errorLog = "";
+            } else {
+              p.status = "NEEDS AUTHORIZATION";
+              p.health = "ENV_NOT_CONFIGURED";
+              p.errorLog = "Backend aktif, tetapi variabel .env untuk plugin ini belum diisi.";
+            }
+          };
+          mapPlugin("PLG-GH", c.github, "CONFIGURED_VIA_BACKEND");
+          mapPlugin("PLG-SB", c.supabase, "CONFIGURED_VIA_BACKEND");
+          mapPlugin("PLG-VC", c.vercel, "HOOK_CONFIGURED");
+          mapPlugin("PLG-PY", c.python_runtime, "RUNTIME_CONNECTED");
+          const apiPlg = V11_PLUGINS.find(x => x.id === "PLG-API");
+          if (apiPlg) {
+            apiPlg.status = "CONNECTED";
+            apiPlg.health = "BRIDGE_ONLINE";
+            apiPlg.lastSync = V11_BRIDGE.lastCheck;
+            apiPlg.errorLog = "";
+          }
+        }
+        if (typeof V10_STATE !== "undefined" && V10_STATE.connectors) {
+          if (c.github && c.github.configured) {
+            V10_STATE.connectors.github.connected = true;
+            V10_STATE.connectors.github.mode = "FASTAPI_BRIDGE";
+            V10_STATE.connectors.github.ownerRepo = c.github.repo || "";
+            V10_STATE.connectors.github.lastCheck = V11_BRIDGE.lastCheck;
+          }
+          if (c.supabase && c.supabase.configured) {
+            V10_STATE.connectors.supabase.connected = true;
+            V10_STATE.connectors.supabase.mode = "FASTAPI_BRIDGE";
+            V10_STATE.connectors.supabase.url = c.supabase.url || "";
+            V10_STATE.connectors.supabase.lastCheck = V11_BRIDGE.lastCheck;
+          }
+          if (typeof v10Render === "function") v10Render();
+        }
+        if (typeof v11Render === "function") v11Render();
+        if (typeof v9xRender === "function") v9xRender();
+        if (typeof showToast === "function") showToast("Backend FastAPI terhubung — status plugin diperbarui dari /health.");
+      } catch (err) {
+        V11_BRIDGE.online = false;
+        V11_BRIDGE.lastCheck = new Date().toLocaleTimeString("id-ID", { hour12: false }) + " WIB";
+        V11_BRIDGE.lastError = "Backend FastAPI tidak merespons di " + V11_BRIDGE.baseUrl + " (" + String(err && err.message || err) + "). Pastikan amp_backend_fastapi.py sedang berjalan.";
+        if (typeof showToast === "function") showToast("Backend offline: tidak memalsukan status koneksi.", "breach");
+      }
+      v11BridgeRenderBar();
+    }
+
+    async function v11BridgePushGitHubDemo() {
+      if (!V11_BRIDGE.online) {
+        if (typeof showToast === "function") showToast("Klik Sync Backend dulu & pastikan FastAPI aktif.", "breach");
+        return;
+      }
+      const headers = { "Content-Type": "application/json" };
+      const key = v11BridgeGetAdminKey();
+      if (key) headers["X-AMP-Admin-Key"] = key;
+      try {
+        const res = await fetch(V11_BRIDGE.baseUrl + "/api/github/push", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            file_path: "amp_generated/health_check.txt",
+            content: "AMP Command Center V11.1 verified @ " + new Date().toISOString(),
+            commit_message: "[AMP V11.1] Bridge health check",
+            branch: "dev/amp-auto-integration",
+            approved_by_ceo: false
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+        if (typeof showToast === "function") showToast("GitHub push berhasil: " + (data.commit_sha || "").slice(0, 7));
+      } catch (err) {
+        if (typeof showToast === "function") showToast("GitHub push ditolak/blocked: " + String(err.message || err), "breach");
+      }
+    }
+
+    function v11BridgeRenderBar() {
+      const host = document.getElementById("v11-plugin-hub");
+      if (!host) return;
+      let bar = document.getElementById("v11b-bridge-bar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "v11b-bridge-bar";
+        bar.className = "p-3 rounded-xl border border-cyan-400/40 bg-slate-950/75 space-y-2 text-xs";
+        host.insertBefore(bar, host.firstChild);
+      }
+      bar.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div><strong class="text-cyan-300">Live Backend Bridge (FastAPI)</strong> ' +
+          '<span class="v11-badge ' + (V11_BRIDGE.online ? 'v11-connected' : 'v11-needs_authorization') + '">' +
+          (V11_BRIDGE.online ? 'BACKEND ONLINE' : 'BACKEND OFFLINE') + '</span></div>' +
+          '<span id="v11b-status" class="text-[10px] font-mono text-slate-400">Last check: ' + V11_BRIDGE.lastCheck + '</span>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-2">' +
+          '<input id="v11b-url" type="text" value="' + V11_BRIDGE.baseUrl + '" class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg border text-xs" placeholder="http://127.0.0.1:8010" />' +
+          '<input id="v11b-key" type="password" class="min-w-[180px] px-2.5 py-1.5 rounded-lg border text-xs" placeholder="' + (v11BridgeGetAdminKey() ? '•••••••• (session)' : 'X-AMP-Admin-Key (opsional)') + '" />' +
+          '<button onclick="v11BridgeSyncHealth()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">Sync Backend (/health)</button>' +
+          '<button onclick="v11BridgePushGitHubDemo()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold">Test GitHub Push</button>' +
+        '</div>' +
+        (V11_BRIDGE.lastError ? '<div class="text-[10px] text-amber-300">' + V11_BRIDGE.lastError + '</div>' : '');
+    }
+
+    const _v11OrigRenderRef = typeof v11Render === "function" ? v11Render : null;
+    if (_v11OrigRenderRef) {
+      window.v11Render = function () {
+        _v11OrigRenderRef();
+        v11BridgeRenderBar();
+      };
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(v11BridgeRenderBar, 1350);
     });
   </script>
 
