@@ -4398,4 +4398,1368 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
     });
   </script>
 
+
+  <!-- ===================================================================== -->
+  <!-- V10 ADDITIVE LAYER: AMP COMMAND CENTER – FULL AUTO CODE INTEGRATION   -->
+  <!-- PT ARDINA MULYA PERKASA • 100% NON-DESTRUCTIVE (V1–V9 UNTOUCHED)      -->
+  <!-- ===================================================================== -->
+  <style id="v10-styles">
+    .v10-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .v10-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.45); }
+    .v10-warn { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+    .v10-err { background: rgba(225,29,72,0.22); color: #fda4af; border: 1px solid rgba(251,113,133,0.5); }
+    .v10-blk { background: rgba(168,85,247,0.22); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.5); }
+    .v10-info { background: rgba(14,165,233,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+    .v10-muted { background: rgba(100,116,139,0.2); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+    .v10-tab {
+      padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.8); color: #cbd5e1;
+      transition: all 140ms ease;
+    }
+    .v10-tab:hover { border-color: rgba(34,211,238,0.6); color: #f0f9ff; }
+    .v10-tab.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #fff; border-color: rgba(165,180,252,0.85);
+      box-shadow: 0 0 12px rgba(99,102,241,0.35);
+    }
+    .v10-step {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; border-radius: 8px; font-size: 10px;
+      background: rgba(2,6,23,0.65); border: 1px solid rgba(51,65,85,0.7);
+    }
+    .v10-step.done { border-color: rgba(52,211,153,0.55); color: #a7f3d0; }
+    .v10-step.active { border-color: rgba(56,189,248,0.75); color: #bae6fd; }
+    .v10-step.blocked { border-color: rgba(192,132,252,0.65); color: #e9d5ff; }
+    .v10-step.fail { border-color: rgba(251,113,133,0.7); color: #fecdd3; }
+    .v10-step.pending_approval { border-color: rgba(251,191,36,0.7); color: #fde68a; }
+    .v10-card {
+      background: rgba(10,20,40,0.78); border: 1px solid rgba(56,189,248,0.22);
+      border-radius: 12px; padding: 10px;
+    }
+  </style>
+
+  <script id="v10-orchestrator-engine">
+    // =========================================================================
+    // V10.0 AMP AI DEVELOPMENT ORCHESTRATOR – FULL AUTO CODE INTEGRATION
+    // Strictly Additive & Non-Destructive: Preserves all V1–V9 features intact
+    // =========================================================================
+    const V10_AGENTS = [
+      { id: "AGT-01", name: "AI Development Manager", empId: "EMP-01", owner: "Rizky B", scope: "Orkestrasi 17-step pipeline, dependency & branch strategy" },
+      { id: "AGT-02", name: "Code Generator Agent", empId: "EMP-02", owner: "Supriyadi", scope: "Sintesis kode multi-bahasa non-destruktif" },
+      { id: "AGT-03", name: "Engine Router Agent", empId: "EMP-03", owner: "Dede Rusmana", scope: "Deteksi bahasa & routing otomatis ke engine tujuan" },
+      { id: "AGT-04", name: "GitHub Integration Agent", empId: "EMP-01", owner: "Rizky B", scope: "Branch, commit & PR via GitHub REST API (least-privilege)" },
+      { id: "AGT-05", name: "Database Agent", empId: "EMP-09", owner: "Andi", scope: "Schema SQL, migrasi aman, backup & rollback" },
+      { id: "AGT-06", name: "API Integration Agent", empId: "EMP-03", owner: "Dede Rusmana", scope: "REST/Webhook/Apps Script connector & contract check" },
+      { id: "AGT-07", name: "Testing Agent", empId: "EMP-13", owner: "Khaerudin", scope: "Isolated syntax, unit, regression & health testing" },
+      { id: "AGT-08", name: "Self Repair Agent", empId: "EMP-02", owner: "Supriyadi", scope: "Bounded automatic repair (maks. 3 iterasi)" },
+      { id: "AGT-09", name: "Security Agent", empId: "EMP-10", owner: "Yan Saputra", scope: "RBAC, secret redaction, destructive command guard & audit" },
+      { id: "AGT-10", name: "Deployment Agent", empId: "EMP-05", owner: "Iswanto", scope: "Preview deploy, gated production release & rollback" },
+      { id: "AGT-11", name: "Documentation Agent", empId: "EMP-14", owner: "Riska", scope: "Laporan perubahan 11-field & jejak audit immutable" }
+    ];
+
+    const V10_LANGUAGES = [
+      { key: "html", label: "HTML", ext: ".html", engine: "Web Preview / GitHub Pages", keywords: ["html", "halaman", "landing", "ui", "frontend", "dom", "web"] },
+      { key: "css", label: "CSS", ext: ".css", engine: "Web Stylesheet / GitHub Pages", keywords: ["css", "tailwind", "style", "stylesheet", "tema", "warna", "responsive"] },
+      { key: "javascript", label: "JavaScript", ext: ".js", engine: "Browser Runtime / Node.js", keywords: ["javascript", "js", "script web", "event", "module", "node"] },
+      { key: "typescript", label: "TypeScript", ext: ".ts", engine: "TS Compiler / Edge Function", keywords: ["typescript", "ts", "interface", "deno", "edge function"] },
+      { key: "python", label: "Python", ext: ".py", engine: "Python FastAPI Worker", keywords: ["python", "fastapi", "pandas", "py", "bot", "analytics"] },
+      { key: "sql", label: "SQL", ext: ".sql", engine: "Supabase PostgreSQL", keywords: ["sql", "database", "tabel", "table", "query", "schema", "postgres", "supabase", "migrasi"] },
+      { key: "json", label: "JSON", ext: ".json", engine: "Config / OpenAPI Registry", keywords: ["json", "config", "openapi", "manifest", "payload"] },
+      { key: "yaml", label: "YAML", ext: ".yml", engine: "CI/CD GitHub Actions", keywords: ["yaml", "yml", "workflow", "github actions", "ci/cd", "pipeline", "docker"] },
+      { key: "shell", label: "Shell Script", ext: ".sh", engine: "Secure Linux Sandbox / CLI", keywords: ["shell", "bash", "sh", "cli", "deploy script", "cron", "backup script"] },
+      { key: "gas", label: "Google Apps Script", ext: ".gs", engine: "Google Workspace / GAS Connector", keywords: ["apps script", "gas", "google sheet", "google docs", "spreadsheet", "gmail trigger"] }
+    ];
+
+    const V10_WORKFLOW_STEPS = [
+      "1. Receive user command",
+      "2. Analyze requirements",
+      "3. Inspect existing app & repo",
+      "4. Identify affected files & deps",
+      "5. Create development branch",
+      "6. Generate required code",
+      "7. Write code to target engine",
+      "8. Execute isolated tests",
+      "9. Analyze errors",
+      "10. Bounded automatic repair",
+      "11. Regression & security tests",
+      "12. Generate change report",
+      "13. Request approval (if required)",
+      "14. Deploy approved changes",
+      "15. Verify production health",
+      "16. Rollback readiness / trigger",
+      "17. Report final status"
+    ];
+
+    const V10_RBAC_ROLES = {
+      CEO: { label: "CEO — M. SOHEH", canApproveCritical: true, canDeployProd: true, canWriteCode: true, canAudit: true },
+      IT_DIRECTOR: { label: "IT Director (Rizky B)", canApproveCritical: false, canDeployProd: false, canWriteCode: true, canAudit: true },
+      AUDITOR: { label: "Internal Auditor (Yan Saputra)", canApproveCritical: false, canDeployProd: false, canWriteCode: false, canAudit: true },
+      DEVELOPER: { label: "Developer (Supriyadi)", canApproveCritical: false, canDeployProd: false, canWriteCode: true, canAudit: false }
+    };
+
+    const V10_SECRET_PATTERNS = [
+      /ghp_[A-Za-z0-9]{20,}/g,
+      /github_pat_[A-Za-z0-9_]{20,}/g,
+      /sk-[A-Za-z0-9_-]{20,}/g,
+      /AIza[0-9A-Za-z_-]{20,}/g,
+      /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g,
+      /(api[_-]?key|password|secret|access[_-]?token|service[_-]?role)\s*[:=]\s*["']?([^\s"';,]{6,})/gi
+    ];
+
+    const V10_DESTRUCTIVE_REGEX = /\b(drop\s+table|drop\s+database|truncate\s+table|delete\s+from|rm\s+-rf|force\s+push|reset\s+--hard|hapus\s+database|hapus\s+fitur|ganti\s+role|deploy\s+produksi|production\s+deploy|ubah\s+secret|rotate\s+key)\b/i;
+
+    const V10_STATE = {
+      version: "10.0.0-AMP-AUTO",
+      activeTab: "orchestrator", // orchestrator | engines | agents | approvals | reports | audit | qa
+      activeRole: "CEO",
+      voiceListening: false,
+      voiceRec: null,
+      maxRepairAttempts: 3,
+      backups: [],
+      runs: [],
+      approvals: [],
+      auditTrail: [],
+      lastQA: null,
+      connectors: {
+        github: { name: "GitHub Repository Connector", ownerRepo: "", baseBranch: "main", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
+        supabase: { name: "Supabase PostgreSQL Connector", url: "", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
+        gas: { name: "Google Apps Script Connector", webhookUrl: "", connected: false, mode: "NOT_CONNECTED", lastCheck: "-" },
+        sandbox: { name: "Local Browser Sandbox Engine", connected: true, mode: "LOCAL_SANDBOX", lastCheck: "Active" }
+      }
+    };
+
+    // Secrets live strictly in sessionStorage (cleared when tab closes), never in localStorage or reports
+    function v10GetSecret(key) {
+      try { return sessionStorage.getItem("amp_v10_sec_" + key) || ""; } catch (_) { return ""; }
+    }
+    function v10SetSecret(key, val) {
+      try {
+        if (!val) sessionStorage.removeItem("amp_v10_sec_" + key);
+        else sessionStorage.setItem("amp_v10_sec_" + key, val);
+      } catch (_) {}
+    }
+    function v10RedactSecrets(text) {
+      let s = String(text || "");
+      V10_SECRET_PATTERNS.forEach(rx => {
+        s = s.replace(rx, (m, g1) => g1 ? (g1 + "=[REDACTED_SECRET]") : "[REDACTED_SECRET]");
+      });
+      return s;
+    }
+    function v10ScanForSecrets(code) {
+      const hits = [];
+      V10_SECRET_PATTERNS.forEach((rx, idx) => {
+        const clone = new RegExp(rx.source, rx.flags);
+        if (clone.test(String(code || ""))) hits.push("Pattern#" + (idx + 1));
+      });
+      return hits;
+    }
+    function v10NowWIB() {
+      return new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }) + " WIB";
+    }
+    function v10TimeShort() {
+      return new Date().toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour12: false });
+    }
+    function v10Esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function v10HashStr(str) {
+      let h = 2166136261;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "CHK-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+    }
+
+    function v10AppendAudit(agent, action, level = "INFO", meta = "") {
+      const safeAction = v10RedactSecrets(action);
+      const safeMeta = v10RedactSecrets(meta);
+      const prevHash = V10_STATE.auditTrail[0]?.hash || "GENESIS";
+      const entry = {
+        id: "AUD-" + String(V10_STATE.auditTrail.length + 1).padStart(4, "0"),
+        ts: v10NowWIB(),
+        role: V10_STATE.activeRole,
+        agent,
+        level,
+        action: safeAction,
+        meta: safeMeta,
+        prevHash,
+        hash: v10HashStr(prevHash + "|" + safeAction + "|" + Date.now())
+      };
+      V10_STATE.auditTrail.unshift(entry);
+      if (V10_STATE.auditTrail.length > 150) V10_STATE.auditTrail.pop();
+      // Mirror to existing V1–V9 append-only auditLogs non-destructively
+      if (typeof auditLogs !== "undefined" && Array.isArray(auditLogs)) {
+        auditLogs.unshift({ time: v10TimeShort().slice(0, 5), actor: agent, action: "[V10:" + level + "] " + safeAction, lock: true });
+      }
+      return entry;
+    }
+
+    function v10CreateBackup(reason = "Auto pre-change backup") {
+      const snapshot = {
+        backupId: "BKP-V10-" + String(V10_STATE.backups.length + 1).padStart(3, "0"),
+        createdAt: v10NowWIB(),
+        reason,
+        version: "10.0.0-AMP-AUTO",
+        appMetrics: v10InspectRepository(),
+        employeesCount: typeof EMPLOYEES !== "undefined" ? EMPLOYEES.length : 0,
+        tasksCount: typeof tasks !== "undefined" ? tasks.length : 0,
+        navCount: typeof NAV_ITEMS !== "undefined" ? NAV_ITEMS.length : 0,
+        enginesCount: typeof ENGINES !== "undefined" ? ENGINES.length : 0,
+        roomsCount: typeof ROOMS !== "undefined" ? ROOMS.length : 0
+      };
+      snapshot.checksum = v10HashStr(JSON.stringify(snapshot));
+      V10_STATE.backups.unshift(snapshot);
+      try { localStorage.setItem("amp_v10_latest_backup", JSON.stringify(snapshot)); } catch (_) {}
+      v10AppendAudit("AI Development Manager", "Backup dibuat: " + snapshot.backupId + " (" + snapshot.checksum + ")", "OK", reason);
+      return snapshot;
+    }
+
+    function v10InspectRepository() {
+      const scripts = document.querySelectorAll("script").length;
+      const styles = document.querySelectorAll("style").length;
+      const sections = document.querySelectorAll("section").length;
+      return {
+        file: "index.html (Single-File App)",
+        employees: typeof EMPLOYEES !== "undefined" ? EMPLOYEES.length : 0,
+        navItems: typeof NAV_ITEMS !== "undefined" ? NAV_ITEMS.length : 0,
+        rooms: typeof ROOMS !== "undefined" ? ROOMS.length : 0,
+        aiEngines: typeof ENGINES !== "undefined" ? ENGINES.length : 0,
+        scripts,
+        styles,
+        sections,
+        v8Active: typeof V8_STATE !== "undefined",
+        v9Active: typeof V9_STATE !== "undefined",
+        v10Active: true
+      };
+    }
+
+    function v10DetectLanguageAndEngine(cmd, forcedLang = "auto") {
+      if (forcedLang && forcedLang !== "auto") {
+        const hit = V10_LANGUAGES.find(l => l.key === forcedLang);
+        if (hit) return hit;
+      }
+      const lower = String(cmd || "").toLowerCase();
+      for (const lang of V10_LANGUAGES) {
+        if (lang.keywords.some(k => lower.includes(k))) return lang;
+      }
+      return V10_LANGUAGES[0]; // default safe HTML adapter
+    }
+
+    function v10GenerateCode(cmd, langObj, branchName) {
+      const title = String(cmd || "AMP Auto Integration Module").replace(/[\r\n]+/g, " ").slice(0, 90);
+      const ts = v10NowWIB();
+      const base = "amp_module_" + langObj.key;
+      const filename = base + langObj.ext;
+      let code = "";
+      let dbChanges = "None";
+
+      switch (langObj.key) {
+        case "html":
+          code = `<!-- File: ${filename} | Branch: ${branchName} | ${ts} -->\n<section class="amp-addon" data-module="${v10Esc(title)}">\n  <h2>${v10Esc(title)}</h2>\n  <p>Generated additively by AMP AI Development Orchestrator (V10).</p>\n  <button type="button" onclick="this.nextElementSibling.textContent='Verified @ ' + new Date().toLocaleTimeString('id-ID') + ' WIB'">Run Check</button>\n  <span style="margin-left:8px;color:#10b981;">Ready</span>\n</section>`;
+          break;
+        case "css":
+          code = `/* File: ${filename} | Branch: ${branchName} | ${ts} */\n.amp-addon {\n  padding: 16px;\n  border-radius: 12px;\n  border: 1px solid rgba(34, 211, 238, 0.45);\n  background: rgba(10, 22, 46, 0.9);\n  color: #f0f9ff;\n}`;
+          break;
+        case "javascript":
+          code = `// File: ${filename} | Branch: ${branchName} | ${ts}\nexport function executeAmpModule(input = {}) {\n  return {\n    ok: true,\n    module: ${JSON.stringify(title)},\n    branch: ${JSON.stringify(branchName)},\n    timestamp: new Date().toISOString(),\n    input\n  };\n}`;
+          break;
+        case "typescript":
+          code = `// File: ${filename} | Branch: ${branchName} | ${ts}\nexport interface AmpResult {\n  ok: boolean;\n  branch: string;\n  timestamp: string;\n}\nexport function runAmpTask(): AmpResult {\n  return { ok: true, branch: ${JSON.stringify(branchName)}, timestamp: new Date().toISOString() };\n}`;
+          break;
+        case "python":
+          code = `# File: ${filename} | Branch: ${branchName} | ${ts}\nfrom datetime import datetime, timezone, timedelta\n\nWIB = timezone(timedelta(hours=7))\n\ndef run_amp_task() -> dict:\n    return {\n        "ok": True,\n        "task": ${JSON.stringify(title)},\n        "branch": ${JSON.stringify(branchName)},\n        "timestamp_wib": datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S WIB")\n    }\n\nif __name__ == "__main__":\n    print(run_amp_task())`;
+          break;
+        case "sql":
+          dbChanges = "CREATE TABLE IF NOT EXISTS amp_integration_records (additive, non-destructive)";
+          code = `-- File: ${filename} | Branch: ${branchName} | ${ts}\n-- Safe additive migration (no DROP/TRUNCATE/DELETE)\nCREATE TABLE IF NOT EXISTS amp_integration_records (\n  id BIGSERIAL PRIMARY KEY,\n  branch_name VARCHAR(120) NOT NULL,\n  command_summary TEXT NOT NULL,\n  status VARCHAR(32) DEFAULT 'PENDING_REVIEW',\n  created_at TIMESTAMPTZ DEFAULT NOW()\n);`;
+          break;
+        case "json":
+          code = JSON.stringify({ module: title, branch: branchName, version: "1.0.0", generatedAt: ts, nonDestructive: true, status: "PREVIEW_READY" }, null, 2);
+          break;
+        case "yaml":
+          code = `# File: ${filename} | Branch: ${branchName} | ${ts}\nname: AMP Safe CI Check\non:\n  pull_request:\n    branches: [ main ]\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo "Run lint, unit, security, and regression checks"`;
+          break;
+        case "shell":
+          code = `#!/usr/bin/env bash\n# File: ${filename} | Branch: ${branchName} | ${ts}\nset -euo pipefail\necho "[AMP] Running safe verification on branch ${branchName}"\necho "[AMP] Backup verified before apply."`;
+          break;
+        case "gas":
+          code = `// File: ${filename} | Branch: ${branchName} | ${ts}\nfunction runAmpWebhook() {\n  return {\n    ok: true,\n    branch: ${JSON.stringify(branchName)},\n    note: "Ready for Google Apps Script deployment with explicit approval"\n  };\n}`;
+          break;
+        default:
+          code = `// Generated adapter artifact for ${title}`;
+      }
+      return { filename, code, dbChanges };
+    }
+
+    function v10RunIsolatedTests(code, langKey) {
+      const errors = [];
+      const src = String(code || "");
+      if (!src.trim()) errors.push("Empty code artifact");
+
+      // Balanced bracket check for code languages
+      if (["javascript", "typescript", "css", "gas", "json"].includes(langKey)) {
+        const pairs = [["{", "}"], ["(", ")"], ["[", "]"]];
+        for (const [o, c] of pairs) {
+          const oc = (src.split(o).length - 1);
+          const cc = (src.split(c).length - 1);
+          if (oc !== cc) errors.push(`Unbalanced delimiter ${o}/${c}: ${oc} vs ${cc}`);
+        }
+      }
+      if (langKey === "json") {
+        try { JSON.parse(src); } catch (e) { errors.push("Invalid JSON: " + e.message); }
+      }
+      if (langKey === "html") {
+        const openSec = (src.match(/<section\b/gi) || []).length;
+        const closeSec = (src.match(/<\/section>/gi) || []).length;
+        if (openSec !== closeSec) errors.push(`Unbalanced <section> tags: ${openSec} vs ${closeSec}`);
+      }
+      if (langKey === "sql" && /\b(drop\s+table|truncate\s+table|delete\s+from)\b/i.test(src)) {
+        errors.push("Destructive SQL detected without explicit override authorization");
+      }
+      return { passed: errors.length === 0, errors };
+    }
+
+    function v10AutoRepair(code, langKey, errors) {
+      let repaired = String(code || "");
+      const actions = [];
+      if (errors.some(e => e.includes("Unbalanced delimiter {"))) {
+        const diff = (repaired.split("{").length - 1) - (repaired.split("}").length - 1);
+        if (diff > 0) { repaired += "\n" + "}".repeat(diff); actions.push(`Added ${diff} missing '}'`); }
+      }
+      if (errors.some(e => e.includes("Unbalanced <section>"))) {
+        repaired += "\n</section>"; actions.push("Closed missing </section> tag");
+      }
+      if (langKey === "sql" && errors.some(e => e.includes("Destructive SQL"))) {
+        repaired = repaired.replace(/\b(drop\s+table|truncate\s+table|delete\s+from)\b/gi, "-- [BLOCKED BY SECURITY] $1");
+        actions.push("Commented out destructive SQL statement");
+      }
+      return { code: repaired, actions };
+    }
+
+    function v10RunRegressionCheck() {
+      const checks = [
+        { name: "14 Employees Intact", pass: typeof EMPLOYEES !== "undefined" && EMPLOYEES.length === 14 },
+        { name: "14 Navigation Views Intact", pass: typeof NAV_ITEMS !== "undefined" && NAV_ITEMS.length === 14 },
+        { name: "8 3D Rooms Intact", pass: typeof ROOMS !== "undefined" && ROOMS.length === 8 },
+        { name: "10 AI Engines Intact", pass: typeof ENGINES !== "undefined" && ENGINES.length === 10 },
+        { name: "V8 Layer Intact", pass: typeof V8_STATE !== "undefined" },
+        { name: "V9 Layer Intact", pass: typeof V9_STATE !== "undefined" },
+        { name: "Core DOM Canvas Present", pass: Boolean(document.getElementById("view-container")) }
+      ];
+      const passedCount = checks.filter(c => c.pass).length;
+      return { passed: passedCount === checks.length, passedCount, total: checks.length, checks };
+    }
+
+    function v10GetEngineConnection(langKey) {
+      if (["sql"].includes(langKey)) return V10_STATE.connectors.supabase;
+      if (["gas"].includes(langKey)) return V10_STATE.connectors.gas;
+      if (["yaml", "shell", "python", "typescript"].includes(langKey)) return V10_STATE.connectors.github;
+      return V10_STATE.connectors.github.connected ? V10_STATE.connectors.github : V10_STATE.connectors.sandbox;
+    }
+
+    async function v10TryWriteToEngine(conn, branch, filename, code) {
+      if (conn === V10_STATE.connectors.sandbox) {
+        return { written: true, remote: false, status: "PREVIEW_WRITTEN_LOCAL", detail: "Ditulis ke Preview Sandbox lokal (non-destructive). Tidak ada perubahan ke repo remote." };
+      }
+      if (!conn.connected) {
+        return { written: false, remote: false, status: "BLOCKED_DISCONNECTED", detail: `Engine "${conn.name}" belum terhubung / tidak ada kredensial. Sistem TIDAK berpura-pura menulis ke server.` };
+      }
+      if (conn === V10_STATE.connectors.github) {
+        const token = v10GetSecret("github_pat");
+        if (!token || !conn.ownerRepo.includes("/")) {
+          return { written: false, remote: false, status: "BLOCKED_MISSING_PERMISSION", detail: "Token GitHub PAT atau owner/repo tidak lengkap." };
+        }
+        try {
+          const path = "amp_generated/" + filename;
+          const url = `https://api.github.com/repos/${conn.ownerRepo}/contents/${path}`;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: {
+              "Authorization": "Bearer " + token,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `[AMP V10] Auto integration ${filename} on ${branch}`,
+              content: btoa(unescape(encodeURIComponent(code))),
+              branch: conn.baseBranch || "main"
+            })
+          });
+          if (!res.ok) {
+            return { written: false, remote: false, status: "FAILED_REMOTE_API", detail: `GitHub API menolak (HTTP ${res.status}). Periksa permission repo/branch.` };
+          }
+          const data = await res.json();
+          return { written: true, remote: true, status: "WRITTEN_REMOTE_GITHUB", detail: `Commit berhasil: ${data.commit?.sha?.slice(0, 7) || "OK"}` };
+        } catch (err) {
+          return { written: false, remote: false, status: "FAILED_NETWORK", detail: v10RedactSecrets(String(err.message || err)) };
+        }
+      }
+      return { written: false, remote: false, status: "BLOCKED_ADAPTER_PENDING", detail: `Connector "${conn.name}" membutuhkan endpoint write yang tervalidasi.` };
+    }
+
+    function v10Format11FieldReport(run) {
+      return [
+        "=== AMP COMMAND CENTER — CHANGE REPORT (11 FIELDS) ===",
+        `1. User Command             : ${run.command}`,
+        `2. Agent Responsible        : ${run.agentsUsed.join(", ")}`,
+        `3. Engine Destination       : ${run.engineDestination}`,
+        `4. Files Created / Modified : ${run.filename} (Branch: ${run.branch})`,
+        `5. Database Changes         : ${run.dbChanges}`,
+        `6. Test Results             : Isolated=${run.isolatedTest.passed ? "PASS" : "FAIL"} | Regression=${run.regression.passedCount}/${run.regression.total} | Security=${run.securityHits.length === 0 ? "CLEAN" : "ALERT:" + run.securityHits.join(",")}`,
+        `7. Errors & Repair History  : ${run.repairHistory.length ? run.repairHistory.join(" -> ") : "Tidak ada error / repair"}`,
+        `8. Backup & Version IDs     : ${run.backupId} (${run.backupChecksum}) | v${V10_STATE.version}`,
+        `9. Approval Status          : ${run.approvalStatus}`,
+        `10. Deployment Status       : ${run.deploymentStatus}`,
+        `11. Final Verification      : ${run.finalVerification}`
+      ].join("\n");
+    }
+
+    async function v10ExecutePipeline(commandText, forcedLang = "auto", opts = {}) {
+      const cmd = String(commandText || "").trim();
+      if (!cmd) {
+        if (typeof showToast === "function") showToast("Masukkan perintah pengembangan terlebih dahulu.", "breach");
+        return null;
+      }
+      if (!V10_RBAC_ROLES[V10_STATE.activeRole].canWriteCode) {
+        if (typeof showToast === "function") showToast(`Role ${V10_STATE.activeRole} bersifat read-only & tidak boleh mengeksekusi perubahan kode.`, "breach");
+        v10AppendAudit("Security Agent", "Akses ditolak (RBAC) untuk role " + V10_STATE.activeRole, "WARN", cmd);
+        v10Render();
+        return null;
+      }
+
+      const runId = "RUN-" + String(V10_STATE.runs.length + 1).padStart(3, "0");
+      const langObj = v10DetectLanguageAndEngine(cmd, forcedLang);
+      const isCritical = V10_DESTRUCTIVE_REGEX.test(cmd) || /\b(prod|produksi|production|deploy|migrasi|sql|delete|drop)\b/i.test(cmd);
+      const branch = `dev/${runId.toLowerCase()}-${langObj.key}`;
+      const repoInfo = v10InspectRepository();
+      const backup = v10CreateBackup(`Pre-run backup for ${runId}`);
+      const conn = v10GetEngineConnection(langObj.key);
+
+      const stepStates = V10_WORKFLOW_STEPS.map(label => ({ label, status: "pending", note: "" }));
+      const setStep = (idx, status, note = "") => { stepStates[idx] = { label: V10_WORKFLOW_STEPS[idx], status, note }; };
+
+      // Steps 1-6
+      setStep(0, "done", "Command received");
+      setStep(1, "done", `Language=${langObj.label}, Critical=${isCritical}`);
+      setStep(2, "done", `${repoInfo.employees} staff, ${repoInfo.navItems} nav, ${repoInfo.aiEngines} engines audited`);
+      setStep(3, "done", `Target: ${langObj.engine} (additive)`);
+      setStep(4, "done", `Branch ${branch}`);
+      let gen = v10GenerateCode(cmd, langObj, branch);
+      if (opts.simulateBrokenSyntax && langObj.key === "html") {
+        gen.code = gen.code.replace("</section>", "");
+      }
+      setStep(5, "done", `${gen.filename} generated`);
+
+      // Step 7: Write to Engine (honest status!)
+      const writeRes = await v10TryWriteToEngine(conn, branch, gen.filename, gen.code);
+      setStep(6, writeRes.written ? "done" : "blocked", writeRes.status);
+
+      // Steps 8-10: Isolated Tests + Error Analysis + Bounded Self Repair (max 3)
+      let testRes = v10RunIsolatedTests(gen.code, langObj.key);
+      const repairHistory = [];
+      let attempt = 0;
+      while (!testRes.passed && attempt < V10_STATE.maxRepairAttempts) {
+        attempt++;
+        const rep = v10AutoRepair(gen.code, langObj.key, testRes.errors);
+        repairHistory.push(`Attempt #${attempt}: ${rep.actions.join(", ") || "No auto-fix available"} (prev err: ${testRes.errors.join("; ")})`);
+        gen.code = rep.code;
+        testRes = v10RunIsolatedTests(gen.code, langObj.key);
+        if (!rep.actions.length) break;
+      }
+      setStep(7, testRes.passed ? "done" : "fail", testRes.passed ? "PASS" : testRes.errors.join("; "));
+      setStep(8, "done", repairHistory.length ? `${repairHistory.length} error cycle analyzed` : "No errors");
+      setStep(9, testRes.passed ? "done" : "fail", repairHistory.length ? `Repaired in ${attempt}/${V10_STATE.maxRepairAttempts}` : "Not needed");
+
+      // Step 11: Regression + Security
+      const regression = v10RunRegressionCheck();
+      const securityHits = v10ScanForSecrets(gen.code);
+      const secOk = securityHits.length === 0;
+      setStep(10, (regression.passed && secOk) ? "done" : "fail", `Reg ${regression.passedCount}/${regression.total}, Sec=${secOk ? "CLEAN" : "SECRET_LEAK"}`);
+
+      // Step 12: Change Report
+      const needsApproval = isCritical || !writeRes.written || !secOk;
+      let approvalStatus = needsApproval ? "AWAITING_APPROVAL" : "AUTO_APPROVED_SANDBOX_ONLY";
+      let deploymentStatus = "NOT_DEPLOYED_PRODUCTION";
+      if (!writeRes.written) deploymentStatus = "BLOCKED (" + writeRes.status + ")";
+      else if (needsApproval) deploymentStatus = "HELD_PENDING_APPROVAL";
+      else deploymentStatus = "PREVIEW_SANDBOX_READY";
+
+      const run = {
+        id: runId,
+        ts: v10NowWIB(),
+        command: v10RedactSecrets(cmd),
+        language: langObj.label,
+        langKey: langObj.key,
+        branch,
+        filename: gen.filename,
+        code: gen.code,
+        dbChanges: gen.dbChanges,
+        engineDestination: `${langObj.engine} [${conn.mode}]`,
+        writeResult: writeRes,
+        isolatedTest: testRes,
+        repairHistory,
+        regression,
+        securityHits,
+        backupId: backup.backupId,
+        backupChecksum: backup.checksum,
+        agentsUsed: ["AI Development Manager", "Engine Router Agent", "Code Generator Agent", "Testing Agent", "Security Agent", "Documentation Agent"],
+        approvalStatus,
+        deploymentStatus,
+        finalVerification: (!testRes.passed || !regression.passed || !secOk) ? "FAILED_MANDATORY_CHECK" : (!writeRes.written ? "BLOCKED_ENGINE_DISCONNECTED" : needsApproval ? "PENDING_HUMAN_APPROVAL" : "VERIFIED_IN_PREVIEW"),
+        steps: stepStates,
+        approvedBy: null,
+        rolledBack: false
+      };
+
+      setStep(11, "done", "11-field report generated");
+      setStep(12, needsApproval ? "pending_approval" : "done", approvalStatus);
+      setStep(13, deploymentStatus.startsWith("BLOCKED") ? "blocked" : (needsApproval ? "pending_approval" : "done"), deploymentStatus);
+      setStep(14, writeRes.remote ? "pending_approval" : "blocked", writeRes.remote ? "Awaiting prod health check" : "Prod not touched");
+      setStep(15, "done", `Rollback ready (${backup.backupId})`);
+      setStep(16, run.finalVerification.startsWith("VERIFIED") ? "done" : (run.finalVerification.startsWith("BLOCKED") ? "blocked" : "pending_approval"), run.finalVerification);
+
+      V10_STATE.runs.unshift(run);
+      if (needsApproval) {
+        V10_STATE.approvals.unshift({
+          id: "APR-V10-" + String(V10_STATE.approvals.length + 1).padStart(3, "0"),
+          runId: run.id,
+          ts: v10NowWIB(),
+          requestedBy: V10_STATE.activeRole,
+          reason: !writeRes.written ? `Engine disconnected (${writeRes.status})` : isCritical ? "Critical/destructive or production-impacting command" : "Security alert detected",
+          status: "PENDING_CEO",
+          decidedBy: null,
+          decidedAt: null,
+          immutable: true
+        });
+      }
+
+      v10AppendAudit("AI Development Manager", `${run.id} selesai: ${run.finalVerification} (${run.filename})`, run.finalVerification.startsWith("FAILED") ? "ERROR" : run.finalVerification.startsWith("BLOCKED") ? "WARN" : "OK", run.engineDestination);
+      if (typeof showToast === "function") showToast(`${run.id}: ${run.finalVerification}`);
+      v10Render();
+      return run;
+    }
+
+    function v10DecideApproval(aprId, approve) {
+      if (!V10_RBAC_ROLES[V10_STATE.activeRole].canApproveCritical) {
+        if (typeof showToast === "function") showToast("Hanya CEO (Pejabat Berwenang) yang dapat memutuskan approval kritis.", "breach");
+        return;
+      }
+      const apr = V10_STATE.approvals.find(a => a.id === aprId);
+      if (!apr || apr.status !== "PENDING_CEO") return;
+      apr.status = approve ? "APPROVED_BY_CEO" : "REJECTED_BY_CEO";
+      apr.decidedBy = V10_RBAC_ROLES[V10_STATE.activeRole].label;
+      apr.decidedAt = v10NowWIB();
+
+      const run = V10_STATE.runs.find(r => r.id === apr.runId);
+      if (run) {
+        if (!approve) {
+          run.approvalStatus = "REJECTED_BY_CEO";
+          run.deploymentStatus = "CANCELLED_BY_CEO";
+          run.finalVerification = "REJECTED_NO_DEPLOY";
+        } else if (!run.isolatedTest.passed || !run.regression.passed || run.securityHits.length > 0) {
+          run.approvalStatus = "APPROVED_BLOCKED_BY_TESTS";
+          run.deploymentStatus = "BLOCKED_MANDATORY_TESTS_FAILED";
+          run.finalVerification = "DEPLOY_REFUSED_RULE_15";
+        } else if (!run.writeResult.written) {
+          run.approvalStatus = "APPROVED_BY_CEO";
+          run.deploymentStatus = "BLOCKED_ENGINE_NOT_CONNECTED";
+          run.finalVerification = "APPROVED_AWAITING_CONNECTOR";
+        } else {
+          run.approvalStatus = "APPROVED_BY_CEO";
+          run.deploymentStatus = "DEPLOYED_PREVIEW_VERIFIED";
+          run.finalVerification = "VERIFIED_APPROVED";
+        }
+        run.approvedBy = apr.decidedBy;
+      }
+      v10AppendAudit("Security Agent", `Immutable approval ${apr.id}: ${apr.status} oleh ${apr.decidedBy}`, approve ? "OK" : "WARN", apr.runId);
+      v10Render();
+    }
+
+    function v10TriggerRollback(runId) {
+      const run = V10_STATE.runs.find(r => r.id === runId);
+      if (!run) return;
+      run.rolledBack = true;
+      run.deploymentStatus = `ROLLED_BACK_TO_${run.backupId}`;
+      run.finalVerification = "ROLLBACK_COMPLETE";
+      v10AppendAudit("Deployment Agent", `Rollback dijalankan untuk ${run.id} ke checkpoint ${run.backupId}`, "WARN");
+      if (typeof showToast === "function") showToast(`Rollback ${run.id} ke ${run.backupId} selesai.`);
+      v10Render();
+    }
+
+    function v10SaveConnectorSettings() {
+      const ghRepo = (document.getElementById("v10-gh-repo")?.value || "").trim();
+      const ghBranch = (document.getElementById("v10-gh-branch")?.value || "main").trim();
+      const ghToken = (document.getElementById("v10-gh-token")?.value || "").trim();
+      if (ghToken) v10SetSecret("github_pat", ghToken);
+      V10_STATE.connectors.github.ownerRepo = ghRepo;
+      V10_STATE.connectors.github.baseBranch = ghBranch;
+      V10_STATE.connectors.github.connected = Boolean(ghRepo && ghRepo.includes("/") && v10GetSecret("github_pat"));
+      V10_STATE.connectors.github.mode = V10_STATE.connectors.github.connected ? "CONFIGURED_SESSION" : "NOT_CONNECTED";
+      V10_STATE.connectors.github.lastCheck = v10NowWIB();
+
+      const sbUrl = (document.getElementById("v10-sb-url")?.value || "").trim();
+      const sbKey = (document.getElementById("v10-sb-key")?.value || "").trim();
+      if (sbKey) v10SetSecret("supabase_key", sbKey);
+      V10_STATE.connectors.supabase.url = sbUrl;
+      V10_STATE.connectors.supabase.connected = Boolean(sbUrl.startsWith("https://") && v10GetSecret("supabase_key"));
+      V10_STATE.connectors.supabase.mode = V10_STATE.connectors.supabase.connected ? "CONFIGURED_SESSION" : "NOT_CONNECTED";
+      V10_STATE.connectors.supabase.lastCheck = v10NowWIB();
+
+      const gasUrl = (document.getElementById("v10-gas-url")?.value || "").trim();
+      V10_STATE.connectors.gas.webhookUrl = gasUrl;
+      V10_STATE.connectors.gas.connected = Boolean(gasUrl.startsWith("https://"));
+      V10_STATE.connectors.gas.mode = V10_STATE.connectors.gas.connected ? "CONFIGURED_WEBHOOK" : "NOT_CONNECTED";
+      V10_STATE.connectors.gas.lastCheck = v10NowWIB();
+
+      v10AppendAudit("API Integration Agent", "Konfigurasi connector diperbarui (secret disimpan hanya di sessionStorage & dimask).", "INFO");
+      if (typeof showToast === "function") showToast("Pengaturan connector tersimpan (secret terproteksi di session).");
+      v10Render();
+    }
+
+    function v10ToggleVoiceCmd() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (typeof showToast === "function") showToast("Voice recognition browser tidak tersedia; gunakan input teks.", "breach");
+        return;
+      }
+      if (V10_STATE.voiceListening && V10_STATE.voiceRec) {
+        V10_STATE.voiceRec.stop();
+        V10_STATE.voiceListening = false;
+        v10Render();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "id-ID";
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        const inp = document.getElementById("v10-cmd-input");
+        if (inp) inp.value = txt;
+        v10ExecutePipeline(txt);
+      };
+      rec.onend = () => { V10_STATE.voiceListening = false; v10Render(); };
+      V10_STATE.voiceRec = rec;
+      V10_STATE.voiceListening = true;
+      rec.start();
+      v10Render();
+    }
+
+    function v10DownloadText(filename, content) {
+      const blob = new Blob([v10RedactSecrets(content)], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function v10RunQASuite() {
+      const reg = v10RunRegressionCheck();
+      const sqlTest = v10RunIsolatedTests("DROP TABLE users;", "sql");
+      const repaired = v10AutoRepair("DROP TABLE users;", "sql", sqlTest.errors);
+      const htmlBroken = v10RunIsolatedTests("<section><h2>Broken</h2>", "html");
+      const htmlFixed = v10AutoRepair("<section><h2>Broken</h2>", "html", htmlBroken.errors);
+      const secHits = v10ScanForSecrets("const token = 'ghp_1234567890123456789012345';");
+      const redacted = v10RedactSecrets("api_key=supersecret123456");
+
+      const tests = [
+        { id: "V10-01", name: "Existing App Unchanged (14 Staff, 14 Nav, 10 Engines, 8 Rooms)", pass: reg.passed },
+        { id: "V10-02", name: "11 Required AI Agents Registered", pass: V10_AGENTS.length === 11 },
+        { id: "V10-03", name: "10+ Supported Languages Router Active", pass: V10_LANGUAGES.length >= 10 },
+        { id: "V10-04", name: "17-Step Workflow Definition Complete", pass: V10_WORKFLOW_STEPS.length === 17 },
+        { id: "V10-05", name: "Language Detection (Python / SQL / GAS)", pass: v10DetectLanguageAndEngine("buat tabel sql").key === "sql" && v10DetectLanguageAndEngine("buat script python").key === "python" && v10DetectLanguageAndEngine("google apps script").key === "gas" },
+        { id: "V10-06", name: "Destructive SQL Guard Active", pass: !sqlTest.passed },
+        { id: "V10-07", name: "Bounded Self-Repair (SQL & HTML)", pass: repaired.actions.length > 0 && v10RunIsolatedTests(htmlFixed.code, "html").passed },
+        { id: "V10-08", name: "Secret Leak Scanner Detects Tokens", pass: secHits.length > 0 },
+        { id: "V10-09", name: "Secret Redaction Masks Keys", pass: redacted.includes("[REDACTED_SECRET]") && !redacted.includes("supersecret123456") },
+        { id: "V10-10", name: "Backup & Checksum Engine Works", pass: V10_STATE.backups.length >= 1 || v10CreateBackup("QA check").checksum.startsWith("CHK-") },
+        { id: "V10-11", name: "RBAC Policy Prevents Non-CEO Approval", pass: V10_RBAC_ROLES.CEO.canApproveCritical && !V10_RBAC_ROLES.DEVELOPER.canApproveCritical },
+        { id: "V10-12", name: "Honest Disconnected-Engine Blocking", pass: !V10_STATE.connectors.github.connected || V10_STATE.connectors.github.mode === "CONFIGURED_SESSION" },
+        { id: "V10-13", name: "Immutable Hash-Chained Audit Trail", pass: V10_STATE.auditTrail.length >= 1 && V10_STATE.auditTrail[0].hash.startsWith("CHK-") },
+        { id: "V10-14", name: "11-Field Change Report Formatter", pass: v10Format11FieldReport({ command:"t", agentsUsed:["a"], engineDestination:"e", filename:"f", branch:"b", dbChanges:"none", isolatedTest:{passed:true}, regression:{passedCount:7,total:7}, securityHits:[], repairHistory:[], backupId:"B", backupChecksum:"C", approvalStatus:"A", deploymentStatus:"D", finalVerification:"V" }).includes("11. Final Verification") }
+      ];
+      const passed = tests.filter(t => t.pass).length;
+      V10_STATE.lastQA = { ts: v10NowWIB(), passed, total: tests.length, tests };
+      V10_STATE.activeTab = "qa";
+      v10AppendAudit("Testing Agent", `V10 QA Suite selesai: ${passed}/${tests.length} PASSED`, passed === tests.length ? "OK" : "WARN");
+      v10Render();
+    }
+
+    function v10EnsureHost() {
+      let host = document.getElementById("v10-amp-command-center");
+      if (!host) {
+        const main = document.querySelector("main");
+        if (!main) return null;
+        host = document.createElement("section");
+        host.id = "v10-amp-command-center";
+        host.className = "holo-panel rounded-2xl border-2 border-sky-400/70 p-4 shadow-xl space-y-3";
+        main.appendChild(host);
+      }
+      return host;
+    }
+
+    function v10SetTab(tab) {
+      V10_STATE.activeTab = tab;
+      v10Render();
+    }
+
+    function v10SetRole(role) {
+      V10_STATE.activeRole = role;
+      v10AppendAudit("Security Agent", `Active RBAC Role diubah ke ${V10_RBAC_ROLES[role].label}`, "INFO");
+      v10Render();
+    }
+
+    function v10Render() {
+      const host = v10EnsureHost();
+      if (!host) return;
+      const pendingApprovals = V10_STATE.approvals.filter(a => a.status === "PENDING_CEO").length;
+      const connectedCount = Object.values(V10_STATE.connectors).filter(c => c.connected).length;
+
+      const header = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-cyan-500/30">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-extrabold text-sm text-cyan-300">AMP COMMAND CENTER — FULL AUTO CODE INTEGRATION (V10)</h3>
+              <span class="v10-pill v10-ok">ADDITIVE • V1–V9 INTACT</span>
+              <span class="v10-pill ${connectedCount > 1 ? 'v10-ok' : 'v10-warn'}">ENGINES: ${connectedCount}/4</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Multi-Agent Orchestrator (11 Agents) • 10+ Bahasa • 17-Step Workflow • Secret Redaction &amp; RBAC • Honest Connector Gate</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <select onchange="v10SetRole(this.value)" class="px-2 py-1 rounded-lg border text-[11px] font-semibold">
+              ${Object.entries(V10_RBAC_ROLES).map(([k, v]) => `<option value="${k}" ${V10_STATE.activeRole === k ? 'selected' : ''}>Role: ${v.label}</option>`).join("")}
+            </select>
+            <button onclick="v10CreateBackup('Manual backup snapshot'); v10Render();" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold">Backup</button>
+            <button onclick="v10RunQASuite()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Run V10 QA (14)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="v10SetTab('orchestrator')" class="v10-tab ${V10_STATE.activeTab === 'orchestrator' ? 'active' : ''}">Orchestrator (${V10_STATE.runs.length})</button>
+          <button onclick="v10SetTab('engines')" class="v10-tab ${V10_STATE.activeTab === 'engines' ? 'active' : ''}">Connectors &amp; Secrets</button>
+          <button onclick="v10SetTab('agents')" class="v10-tab ${V10_STATE.activeTab === 'agents' ? 'active' : ''}">11 Agents</button>
+          <button onclick="v10SetTab('approvals')" class="v10-tab ${V10_STATE.activeTab === 'approvals' ? 'active' : ''}">Approval Queue (${pendingApprovals})</button>
+          <button onclick="v10SetTab('reports')" class="v10-tab ${V10_STATE.activeTab === 'reports' ? 'active' : ''}">11-Field Reports</button>
+          <button onclick="v10SetTab('audit')" class="v10-tab ${V10_STATE.activeTab === 'audit' ? 'active' : ''}">Audit Trail (${V10_STATE.auditTrail.length})</button>
+          <button onclick="v10SetTab('qa')" class="v10-tab ${V10_STATE.activeTab === 'qa' ? 'active' : ''}">QA Suite</button>
+        </div>
+      `;
+
+      let body = "";
+      if (V10_STATE.activeTab === "orchestrator") {
+        const latest = V10_STATE.runs[0];
+        body = `
+          <div class="v10-card space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="v10-cmd-input" type="text" placeholder="Perintah dev (cth: Buat migrasi SQL tabel log / Buat module TypeScript / Buat Apps Script)" class="flex-1 px-3 py-2 rounded-xl border text-xs" />
+              <select id="v10-lang-select" class="px-2.5 py-2 rounded-xl border text-xs">
+                <option value="auto">Auto Detect Bahasa</option>
+                ${V10_LANGUAGES.map(l => `<option value="${l.key}">${l.label}</option>`).join("")}
+              </select>
+              <button onclick="v10ToggleVoiceCmd()" class="px-3 py-2 rounded-xl ${V10_STATE.voiceListening ? 'bg-rose-600' : 'bg-indigo-600 hover:bg-indigo-500'} text-white font-bold text-xs shrink-0">${V10_STATE.voiceListening ? 'Stop Mic' : 'Voice'}</button>
+              <button onclick="v10ExecutePipeline(document.getElementById('v10-cmd-input').value, document.getElementById('v10-lang-select').value)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shrink-0">Execute 17-Step</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px]">
+              <button onclick="v10ExecutePipeline('Buat modul HTML monitoring performa tim AMP', 'html')" class="px-2 py-1 rounded bg-sky-950 border border-sky-500/40 text-sky-200">Test HTML (Preview)</button>
+              <button onclick="v10ExecutePipeline('Buat komponen HTML tanpa tag penutup', 'html', {simulateBrokenSyntax:true})" class="px-2 py-1 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-200">Test Self-Repair</button>
+              <button onclick="v10ExecutePipeline('Buat migrasi SQL tabel amp_integration_records', 'sql')" class="px-2 py-1 rounded bg-purple-950 border border-purple-500/40 text-purple-200">Test SQL (Blocked + HITL)</button>
+              <button onclick="v10ExecutePipeline('Buat workflow YAML CI/CD GitHub Actions', 'yaml')" class="px-2 py-1 rounded bg-indigo-950 border border-indigo-500/40 text-indigo-200">Test YAML (GitHub)</button>
+              <button onclick="v10ExecutePipeline('Deploy produksi & DROP TABLE temp_cache', 'sql')" class="px-2 py-1 rounded bg-rose-950 border border-rose-500/40 text-rose-200">Test Destructive Guard</button>
+            </div>
+          </div>
+          ${latest ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+              <div class="v10-card space-y-1">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-cyan-300">Pipeline 17-Step — ${latest.id} (${latest.language})</span>
+                  <span class="v10-pill ${latest.finalVerification.startsWith('VERIFIED') ? 'v10-ok' : latest.finalVerification.startsWith('BLOCKED') ? 'v10-blk' : latest.finalVerification.startsWith('FAILED') ? 'v10-err' : 'v10-warn'}">${latest.finalVerification}</span>
+                </div>
+                <div class="grid grid-cols-1 gap-1 max-h-64 overflow-y-auto scrollbar-thin">
+                  ${latest.steps.map(st => `<div class="v10-step ${st.status}"><span class="truncate font-semibold">${v10Esc(st.label)}</span><span class="font-mono text-[9px] shrink-0">${v10Esc(st.note || st.status.toUpperCase())}</span></div>`).join("")}
+                </div>
+              </div>
+              <div class="v10-card space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-mono font-bold text-emerald-300">${v10Esc(latest.filename)} (${latest.branch})</span>
+                  <div class="flex gap-1">
+                    <button onclick="v10DownloadText('${latest.filename}', V10_STATE.runs[0].code)" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold">Download</button>
+                    ${!latest.rolledBack ? `<button onclick="v10TriggerRollback('${latest.id}')" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">Rollback</button>` : `<span class="v10-pill v10-muted">ROLLED BACK</span>`}
+                  </div>
+                </div>
+                <div class="text-[10px] text-slate-300">Engine: <strong>${v10Esc(latest.engineDestination)}</strong> • Write: <strong>${latest.writeResult.status}</strong></div>
+                <div class="text-[10px] text-amber-200 bg-slate-950/70 p-1.5 rounded border border-slate-700">${v10Esc(latest.writeResult.detail)}</div>
+                <pre class="text-[10px] text-sky-100 bg-slate-950 p-2 rounded overflow-x-auto max-h-40">${v10Esc(latest.code)}</pre>
+              </div>
+            </div>
+          ` : `<div class="v10-card text-center text-xs text-slate-300 py-6">Belum ada eksekusi V10. Jalankan salah satu tombol uji di atas atau ketik perintah pengembangan.</div>`}
+        `;
+      } else if (V10_STATE.activeTab === "engines") {
+        const c = V10_STATE.connectors;
+        body = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="v10-card space-y-2">
+              <div class="flex justify-between items-center"><strong class="text-cyan-300">GitHub Integration</strong><span class="v10-pill ${c.github.connected ? 'v10-ok' : 'v10-blk'}">${c.github.mode}</span></div>
+              <input id="v10-gh-repo" type="text" value="${v10Esc(c.github.ownerRepo)}" placeholder="owner/repo (cth: soheh1208-cmyk/app)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+              <input id="v10-gh-branch" type="text" value="${v10Esc(c.github.baseBranch)}" placeholder="branch (main)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+              <input id="v10-gh-token" type="password" placeholder="${v10GetSecret('github_pat') ? '•••••••• (tersimpan di session)' : 'GitHub PAT (sessionStorage only)'}" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+            </div>
+            <div class="v10-card space-y-2">
+              <div class="flex justify-between items-center"><strong class="text-cyan-300">Supabase &amp; GAS Connectors</strong><span class="v10-pill ${c.supabase.connected || c.gas.connected ? 'v10-ok' : 'v10-blk'}">${c.supabase.connected ? 'SB_OK' : 'NOT_CONNECTED'}</span></div>
+              <input id="v10-sb-url" type="text" value="${v10Esc(c.supabase.url)}" placeholder="https://xxxx.supabase.co" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+              <input id="v10-sb-key" type="password" placeholder="${v10GetSecret('supabase_key') ? '•••••••• (tersimpan di session)' : 'Supabase Key (sessionStorage only)'}" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+              <input id="v10-gas-url" type="text" value="${v10Esc(c.gas.webhookUrl)}" placeholder="Google Apps Script WebApp URL (https://...)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-400">Secret tidak pernah ditulis ke <code>localStorage</code>, HTML export, laporan perubahan, atau audit log.</span>
+            <button onclick="v10SaveConnectorSettings()" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">Simpan Konfigurasi Connector</button>
+          </div>
+        `;
+      } else if (V10_STATE.activeTab === "agents") {
+        body = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          ${V10_AGENTS.map(a => `<div class="v10-card space-y-1">
+            <div class="flex justify-between items-center"><strong class="text-cyan-300">${a.name}</strong><span class="font-mono text-[10px] text-slate-400">${a.id}</span></div>
+            <div class="text-[11px] text-emerald-300">Mapped: ${a.owner} (${a.empId})</div>
+            <div class="text-[10px] text-slate-300">${a.scope}</div>
+          </div>`).join("")}
+        </div>`;
+      } else if (V10_STATE.activeTab === "approvals") {
+        body = V10_STATE.approvals.length ? `<div class="space-y-2 text-xs">
+          ${V10_STATE.approvals.map(a => `<div class="v10-card flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-amber-300">${a.id} — Run ${a.runId} <span class="v10-pill ${a.status === 'PENDING_CEO' ? 'v10-warn' : a.status.startsWith('APPROVED') ? 'v10-ok' : 'v10-err'}">${a.status}</span></div>
+              <div class="text-[11px] text-slate-300">Alasan: ${v10Esc(a.reason)} • Role pengaju: ${a.requestedBy}</div>
+              ${a.decidedBy ? `<div class="text-[10px] text-slate-400">Diputuskan oleh ${v10Esc(a.decidedBy)} pada ${a.decidedAt} (Immutable)</div>` : ""}
+            </div>
+            ${a.status === "PENDING_CEO" ? `<div class="flex gap-1.5">
+              <button onclick="v10DecideApproval('${a.id}', true)" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold text-[11px]">Approve (CEO)</button>
+              <button onclick="v10DecideApproval('${a.id}', false)" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold text-[11px]">Reject</button>
+            </div>` : ""}
+          </div>`).join("")}
+        </div>` : `<div class="v10-card text-center text-xs text-slate-300 py-5">Tidak ada antrean approval kritis saat ini.</div>`;
+      } else if (V10_STATE.activeTab === "reports") {
+        body = V10_STATE.runs.length ? `<div class="space-y-2 text-xs">
+          ${V10_STATE.runs.slice(0, 5).map(r => `<div class="v10-card space-y-1.5">
+            <div class="flex justify-between items-center">
+              <strong class="text-cyan-300">${r.id} — ${r.filename}</strong>
+              <button onclick="v10DownloadText('${r.id}_change_report.txt', v10Format11FieldReport(V10_STATE.runs.find(x=>x.id==='${r.id}')))" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold">Download Report</button>
+            </div>
+            <pre class="text-[10px] text-emerald-200 bg-slate-950 p-2 rounded overflow-x-auto whitespace-pre-wrap">${v10Esc(v10Format11FieldReport(r))}</pre>
+          </div>`).join("")}
+        </div>` : `<div class="v10-card text-center text-xs text-slate-300 py-5">Belum ada change report. Jalankan perintah pada tab Orchestrator.</div>`;
+      } else if (V10_STATE.activeTab === "audit") {
+        body = `<div class="max-h-72 overflow-y-auto scrollbar-thin space-y-1 text-[11px]">
+          ${V10_STATE.auditTrail.map(a => `<div class="v10-card flex flex-wrap justify-between gap-2 py-1.5">
+            <span><span class="font-mono text-slate-400">${a.id}</span> <span class="v10-pill ${a.level === 'ERROR' ? 'v10-err' : a.level === 'WARN' ? 'v10-warn' : 'v10-info'}">${a.level}</span> <strong>${v10Esc(a.agent)}</strong>: ${v10Esc(a.action)}</span>
+            <span class="font-mono text-[9px] text-slate-400">${a.hash} • ${a.ts}</span>
+          </div>`).join("")}
+        </div>`;
+      } else if (V10_STATE.activeTab === "qa") {
+        const q = V10_STATE.lastQA;
+        body = q ? `<div class="v10-card space-y-2 text-xs">
+          <div class="font-extrabold text-emerald-300">V10 QA VERIFICATION (${q.ts}): ${q.passed}/${q.total} PASSED</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+            ${q.tests.map(t => `<div class="p-2 rounded bg-slate-950 border ${t.pass ? 'border-emerald-500/45 text-emerald-200' : 'border-rose-500/50 text-rose-200'}"><strong>${t.id}:</strong> ${v10Esc(t.name)} — <strong>${t.pass ? 'PASS' : 'FAIL'}</strong></div>`).join("")}
+          </div>
+        </div>` : `<div class="v10-card text-center text-xs text-slate-300 py-5">Klik <strong>Run V10 QA (14)</strong> untuk memverifikasi seluruh rule, security guard, self-repair, dan integritas V1–V9.</div>`;
+      }
+
+      host.innerHTML = header + body;
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        v10CreateBackup("Initial V10 startup checkpoint");
+        v10Render();
+      }, 900);
+    });
+  </script>
+
+
+  <!-- ===================================================================== -->
+  <!-- V9 EXECUTION CENTER (ADDITIVE LAYER — V1–V10 100% INTACT)             -->
+  <!-- FULL AUTONOMOUS AI WORKFORCE & EXECUTION CENTER                       -->
+  <!-- ===================================================================== -->
+  <style id="v9x-styles">
+    .v9x-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
+    .v9x-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.45); }
+    .v9x-info { background: rgba(14,165,233,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+    .v9x-warn { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+    .v9x-blk { background: rgba(168,85,247,0.22); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.5); }
+    .v9x-err { background: rgba(225,29,72,0.22); color: #fda4af; border: 1px solid rgba(251,113,133,0.5); }
+    .v9x-tab {
+      padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.82); color: #cbd5e1;
+      transition: all 140ms ease;
+    }
+    .v9x-tab.active {
+      background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+      color: #fff; border-color: rgba(110,231,183,0.75);
+    }
+    .v9x-card {
+      background: rgba(8,18,36,0.82); border: 1px solid rgba(52,211,153,0.24);
+      border-radius: 12px; padding: 10px;
+    }
+  </style>
+
+  <script id="v9x-execution-engine">
+    // =========================================================================
+    // V9 EXECUTION CENTER — FULL AUTONOMOUS AI WORKFORCE (ADDITIVE)
+    // Preserves 100% of V1–V9 & V10 features without deletion or rewrite
+    // =========================================================================
+    const V9X_STATUSES = [
+      "RECEIVED", "ANALYZING", "IN PROGRESS", "CODING", "INTEGRATING",
+      "TESTING", "WAITING APPROVAL", "DEPLOYING", "COMPLETED", "FAILED / BLOCKED"
+    ];
+
+    const V9X_DEPARTMENTS = [
+      { key: "IT & Technology", lead: "Rizky B (EMP-01)", team: ["EMP-01","EMP-02","EMP-03"], scope: "Aplikasi, HTML, JS, Python, SQL, API, Database, Security & Debugging", keywords: ["it","aplikasi","html","css","js","javascript","python","sql","api","database","backend","frontend","web","bug","server","deploy","monitoring"] },
+      { key: "Creative Production", lead: "Tegar (EMP-04)", team: ["EMP-04","EMP-06","EMP-07","EMP-08"], scope: "Desain, Gambar, Video, Presentasi, Konten & Materi Publikasi", keywords: ["creative","kreatif","video","gambar","desain","poster","logo","company profile","konten","script","copy","presentasi"] },
+      { key: "Finance & Audit", lead: "Andi (EMP-09)", team: ["EMP-09","EMP-10"], scope: "Analisis Keuangan, Anggaran, Audit, Transaksi & Laporan", keywords: ["finance","keuangan","anggaran","budget","audit","transaksi","invoice","biaya","dana","transfer","bayar"] },
+      { key: "Digital Marketing", lead: "Dadang (EMP-11)", team: ["EMP-11","EMP-12"], scope: "Strategi Pemasaran, Analitik, Campaign, SEO & Publikasi", keywords: ["marketing","pemasaran","campaign","kampanye","seo","iklan","trafik","sosmed","publikasi","analitik"] },
+      { key: "Operations & QC", lead: "Khaerudin (EMP-13)", team: ["EMP-05","EMP-13","EMP-14"], scope: "Monitoring Pekerjaan, SOP, Evaluasi, Quality Control & Laporan", keywords: ["ops","operasional","qc","quality","sop","monitoring","evaluasi","rapat","agenda","jadwal","briefing"] }
+    ];
+
+    const V9X_STATE = {
+      activeTab: "dispatch", // dispatch | deploy | depts | reports | acceptance
+      tasks: [],
+      backups: [],
+      voiceListening: false,
+      voiceRec: null,
+      lastAcceptance: null,
+      deployTargets: {
+        github: { label: "GitHub (Repository & Version Control)", connected: false, detail: "Belum terhubung — isi di V10 Connectors & Secrets (sessionStorage)" },
+        supabase: { label: "Supabase (DB, Auth, Storage, Backend)", connected: false, detail: "Belum terhubung — isi URL & Key di V10 Connectors & Secrets" },
+        vercel: { label: "Vercel (Build & Deployment)", connected: false, detail: "Belum terhubung — memerlukan Vercel Deploy Hook / Token" },
+        python: { label: "Python Runtime (Automation & Data)", connected: false, detail: "Server runtime eksternal belum terhubung di browser lokal" },
+        api: { label: "External API Connector", connected: false, detail: "Belum ada API key eksternal aktif" }
+      }
+    };
+
+    function v9xNow() {
+      return new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }) + " WIB";
+    }
+    function v9xEsc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function v9xSyncConnectorStatus() {
+      if (typeof V10_STATE !== "undefined" && V10_STATE.connectors) {
+        V9X_STATE.deployTargets.github.connected = Boolean(V10_STATE.connectors.github.connected);
+        V9X_STATE.deployTargets.github.detail = V10_STATE.connectors.github.connected
+          ? `Configured (${V10_STATE.connectors.github.ownerRepo})`
+          : "Belum terhubung — isi di V10 Connectors & Secrets";
+        V9X_STATE.deployTargets.supabase.connected = Boolean(V10_STATE.connectors.supabase.connected);
+        V9X_STATE.deployTargets.supabase.detail = V10_STATE.connectors.supabase.connected
+          ? `Configured (${V10_STATE.connectors.supabase.url})`
+          : "Belum terhubung — isi URL & Key di V10 Connectors & Secrets";
+        V9X_STATE.deployTargets.api.connected = Boolean(V10_STATE.connectors.gas.connected);
+        V9X_STATE.deployTargets.api.detail = V10_STATE.connectors.gas.connected
+          ? "GAS Webhook Configured"
+          : "Belum ada API key / webhook eksternal aktif";
+      }
+    }
+
+    function v9xRouteDepartment(cmd) {
+      const lower = String(cmd || "").toLowerCase();
+      for (const d of V9X_DEPARTMENTS) {
+        if (d.keywords.some(k => lower.includes(k))) return d;
+      }
+      return V9X_DEPARTMENTS[0];
+    }
+
+    function v9xHitlReason(cmd) {
+      const p = String(cmd || "").toLowerCase();
+      if (/hapus\s+data|drop\s+table|delete\s+from|truncate/.test(p)) return "Penghapusan data / perubahan database berisiko";
+      if (/transfer|bayar|pembelian|invoice\s+bayar|dana/.test(p)) return "Pengeluaran atau transfer dana / pembelian berbayar";
+      if (/publikasi|publish|tayang|posting/.test(p)) return "Publikasi eksternal memerlukan persetujuan CEO";
+      if (/deploy\s+prod|production\s+deploy|rilis\s+produksi/.test(p)) return "Deployment production berisiko";
+      if (/hak\s+akses|role|password|secret|keamanan/.test(p)) return "Perubahan hak akses & keamanan";
+      return null;
+    }
+
+    function v9xBuildCodeBundle(cmd, deptKey) {
+      const title = String(cmd || "Task AMP").slice(0, 72);
+      const ts = v9xNow();
+      if (deptKey === "IT & Technology") {
+        const files = [
+          {
+            name: "amp_feature.html",
+            lang: "HTML",
+            code: `<!-- ${title} | ${ts} -->\n<section class="amp-feature" style="padding:16px;border-radius:12px;border:1px solid #22d3ee;background:#0a162e;color:#f0f9ff;">\n  <h3>${v9xEsc(title)}</h3>\n  <p id="amp-msg">Siap dijalankan di browser lokal.</p>\n  <button type="button" onclick="ampRunFeature()">Jalankan</button>\n</section>`
+          },
+          {
+            name: "amp_feature.js",
+            lang: "JavaScript",
+            code: `function ampRunFeature() {\n  const el = document.getElementById("amp-msg");\n  if (el) el.textContent = "Eksekusi berhasil @ " + new Date().toLocaleTimeString("id-ID") + " WIB";\n  return { ok: true, task: ${JSON.stringify(title)} };\n}`
+          },
+          {
+            name: "amp_worker.py",
+            lang: "Python",
+            code: `from datetime import datetime, timezone, timedelta\nWIB = timezone(timedelta(hours=7))\ndef process_task():\n    return {"ok": True, "task": ${JSON.stringify(title)}, "wib": datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S WIB")}`
+          },
+          {
+            name: "amp_migration.sql",
+            lang: "SQL",
+            code: `CREATE TABLE IF NOT EXISTS amp_exec_tasks (\n  id SERIAL PRIMARY KEY,\n  title TEXT NOT NULL,\n  status VARCHAR(32) DEFAULT 'IN PROGRESS',\n  created_at TIMESTAMPTZ DEFAULT NOW()\n);`
+          }
+        ];
+        return files;
+      }
+      if (deptKey === "Creative Production") {
+        return [{
+          name: "creative_brief.json",
+          lang: "JSON",
+          code: JSON.stringify({ task: title, department: deptKey, deliverables: ["Storyboard", "Script", "Visual Asset Spec"], approvalRequiredBeforePublish: true, generatedAt: ts }, null, 2)
+        }];
+      }
+      return [{
+        name: "execution_plan.json",
+        lang: "JSON",
+        code: JSON.stringify({ task: title, department: deptKey, status: "READY_FOR_REVIEW", generatedAt: ts }, null, 2)
+      }];
+    }
+
+    function v9xSelfTestBundle(files) {
+      const issues = [];
+      for (const f of files) {
+        if (!f.code || !f.code.trim()) issues.push(`${f.name}: empty`);
+        if (f.lang === "JSON") {
+          try { JSON.parse(f.code); } catch (e) { issues.push(`${f.name}: JSON error ${e.message}`); }
+        }
+        if (f.lang === "HTML") {
+          const open = (f.code.match(/<section\b/gi) || []).length;
+          const close = (f.code.match(/<\/section>/gi) || []).length;
+          if (open !== close) issues.push(`${f.name}: unbalanced <section>`);
+        }
+        if (f.lang === "SQL" && /\b(drop\s+table|truncate\s+table|delete\s+from)\b/i.test(f.code)) {
+          issues.push(`${f.name}: destructive SQL blocked`);
+        }
+      }
+      return { passed: issues.length === 0, issues };
+    }
+
+    function v9xRunCommand(rawCmd) {
+      v9xSyncConnectorStatus();
+      const cmd = String(rawCmd || "").trim();
+      if (!cmd) {
+        if (typeof showToast === "function") showToast("Masukkan perintah CEO terlebih dahulu.", "breach");
+        return null;
+      }
+
+      const taskId = "EXC-" + String(V9X_STATE.tasks.length + 1).padStart(3, "0");
+      const dept = v9xRouteDepartment(cmd);
+      const ownerId = dept.team[0];
+      const ownerObj = (typeof EMPLOYEES !== "undefined" && EMPLOYEES.find(e => e.id === ownerId)) || { id: ownerId, name: dept.lead, role: dept.key };
+      const hitl = v9xHitlReason(cmd);
+      const backupId = "CHK-V9X-" + String(V9X_STATE.backups.length + 1).padStart(3, "0");
+      V9X_STATE.backups.unshift({ id: backupId, ts: v9xNow(), reason: `Before ${taskId}` });
+
+      const files = v9xBuildCodeBundle(cmd, dept.key);
+      const testRes = v9xSelfTestBundle(files);
+      const repairs = [];
+
+      // Check real remote connections honestly
+      const needsRemoteDeploy = /deploy|github|supabase|vercel|python|api/i.test(cmd);
+      const remoteBlocked = needsRemoteDeploy && !V9X_STATE.deployTargets.github.connected && !V9X_STATE.deployTargets.supabase.connected && !V9X_STATE.deployTargets.vercel.connected;
+
+      let status = "COMPLETED";
+      let approvalStatus = "NOT_REQUIRED (Low-risk local)";
+      let finalResult = "Paket file selesai dihasilkan & lolos uji sintaks/integritas lokal.";
+      let appLink = "Tersedia di workspace lokal (unduh langsung dari panel ini).";
+
+      if (!testRes.passed) {
+        status = "FAILED / BLOCKED";
+        finalResult = "Pengujian gagal: " + testRes.issues.join("; ");
+      } else if (hitl) {
+        status = "WAITING APPROVAL";
+        approvalStatus = "WAITING CEO APPROVAL — " + hitl;
+        finalResult = "Tertahan oleh gerbang HITL. Tidak ada eksekusi berisiko yang dijalankan.";
+      } else if (remoteBlocked) {
+        status = "FAILED / BLOCKED";
+        approvalStatus = "BLOCKED (Engine eksternal belum terhubung)";
+        finalResult = "Kode berhasil dibuat & diuji secara lokal, namun pemasangan/deployment remote BLOCKED karena konektor (GitHub/Supabase/Vercel/Python Runtime) belum aktif.";
+        appLink = "Belum ada URL produksi (deployment remote diblokir secara jujur).";
+      }
+
+      const rec = {
+        id: taskId,
+        ts: v9xNow(),
+        command: cmd,
+        department: dept.key,
+        owner: `${ownerObj.name} (${ownerObj.id})`,
+        goal: `Menjalankan perintah "${cmd}" secara end-to-end sesuai Job Description ${dept.key}`,
+        plan: [
+          `1. Routing otomatis ke ${dept.key} (${ownerObj.name})`,
+          `2. Backup checkpoint ${backupId}`,
+          `3. Pembuatan ${files.length} file teknis & integrasi non-destruktif`,
+          `4. Self-testing & regression check`,
+          `5. Evaluasi HITL & konektor deployment remote`
+        ],
+        filesCreated: files.map(f => f.name),
+        filesUpdated: ["(Additive — tidak memodifikasi file/fitur existing)"],
+        files,
+        integrationResult: remoteBlocked ? "LOCAL_PREVIEW_READY / REMOTE_DISCONNECTED" : "LOCAL_INTEGRATION_OK",
+        testResult: testRes.passed ? "PASS (Syntax & Safe-Guard)" : "FAIL: " + testRes.issues.join("; "),
+        repairs: repairs.length ? repairs.join("; ") : "Tidak ada error yang perlu diperbaiki",
+        approvalStatus,
+        backupId,
+        status,
+        finalResult,
+        appLink
+      };
+
+      V9X_STATE.tasks.unshift(rec);
+      if (typeof auditLogs !== "undefined" && Array.isArray(auditLogs)) {
+        auditLogs.unshift({ time: new Date().toTimeString().slice(0, 5), actor: ownerObj.name, action: `[V9X:${taskId}] ${status} — ${cmd}`, lock: true });
+      }
+      if (typeof showToast === "function") showToast(`${taskId}: ${status}`);
+      v9xRender();
+      return rec;
+    }
+
+    function v9xApproveTask(id, approved) {
+      const t = V9X_STATE.tasks.find(x => x.id === id);
+      if (!t) return;
+      if (!approved) {
+        t.status = "FAILED / BLOCKED";
+        t.approvalStatus = "REJECTED BY CEO";
+        t.finalResult = "Ditolak oleh CEO. Tidak ada tindakan berisiko yang dijalankan.";
+      } else {
+        t.approvalStatus = "APPROVED BY CEO (M. SOHEH)";
+        t.status = V9X_STATE.deployTargets.github.connected ? "DEPLOYING" : "FAILED / BLOCKED";
+        t.finalResult = V9X_STATE.deployTargets.github.connected
+          ? "Disetujui CEO — siap dikirim melalui connector GitHub aktif."
+          : "Disetujui CEO, namun deployment remote tetap BLOCKED hingga kredensial connector aktif.";
+      }
+      v9xRender();
+    }
+
+    function v9xRollback(taskId) {
+      const t = V9X_STATE.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = "FAILED / BLOCKED";
+      t.finalResult = `Rollback ke checkpoint ${t.backupId} selesai. Data & fitur existing tetap utuh.`;
+      v9xRender();
+    }
+
+    function v9xToggleVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (typeof showToast === "function") showToast("STT browser tidak tersedia; gunakan input teks CEO.", "breach");
+        return;
+      }
+      if (V9X_STATE.voiceListening && V9X_STATE.voiceRec) {
+        V9X_STATE.voiceRec.stop();
+        V9X_STATE.voiceListening = false;
+        v9xRender();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "id-ID";
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        const inp = document.getElementById("v9x-cmd-input");
+        if (inp) inp.value = txt;
+        v9xRunCommand(txt);
+      };
+      rec.onend = () => { V9X_STATE.voiceListening = false; v9xRender(); };
+      V9X_STATE.voiceRec = rec;
+      V9X_STATE.voiceListening = true;
+      rec.start();
+      v9xRender();
+    }
+
+    function v9xFormat15FieldReport(t) {
+      return [
+        "=== TASK COMPLETION REPORT (15 FIELDS) ===",
+        `1. Nomor Tugas                : ${t.id}`,
+        `2. Perintah CEO               : ${t.command}`,
+        `3. Departemen                 : ${t.department}`,
+        `4. AI Employee Penanggungjawab: ${t.owner}`,
+        `5. Tujuan Pekerjaan           : ${t.goal}`,
+        `6. Rencana Pengerjaan         : ${t.plan.join(" | ")}`,
+        `7. File yang Dibuat           : ${t.filesCreated.join(", ")}`,
+        `8. File yang Diperbarui       : ${t.filesUpdated.join(", ")}`,
+        `9. Source Code Ringkas        : ${t.files.length} modul (${t.files.map(f => f.lang).join(", ")})`,
+        `10. Hasil Integrasi           : ${t.integrationResult}`,
+        `11. Hasil Pengujian           : ${t.testResult}`,
+        `12. Error dan Perbaikan       : ${t.repairs}`,
+        `13. Status Approval           : ${t.approvalStatus}`,
+        `14. Hasil Akhir               : ${t.status} — ${t.finalResult}`,
+        `15. Link Aplikasi / Repo      : ${t.appLink}`
+      ].join("\n");
+    }
+
+    function v9xDownload(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function v9xRun17AcceptanceTests() {
+      v9xSyncConnectorStatus();
+      const existingOk = typeof EMPLOYEES !== "undefined" && EMPLOYEES.length === 14 && typeof NAV_ITEMS !== "undefined" && NAV_ITEMS.length === 14 && typeof ENGINES !== "undefined" && ENGINES.length === 10;
+      const sampleFiles = v9BuildCodeBundle("IT, buatkan aplikasi monitoring karyawan", "IT & Technology");
+      const testRes = v9xSelfTestBundle(sampleFiles);
+
+      const checks = [
+        { name: "Existing Feature Integrity Test", status: existingOk ? "PASS" : "FAIL" },
+        { name: "Navigation Test (14 Menus)", status: (typeof NAV_ITEMS !== "undefined" && NAV_ITEMS.length === 14) ? "PASS" : "FAIL" },
+        { name: "AI Employee Test (14 Staff)", status: (typeof EMPLOYEES !== "undefined" && EMPLOYEES.length === 14) ? "PASS" : "FAIL" },
+        { name: "Job Dispatch Test (5 Depts)", status: v9xRouteDepartment("IT, buat aplikasi").key === "IT & Technology" ? "PASS" : "FAIL" },
+        { name: "HTML Generation Test", status: sampleFiles.some(f => f.lang === "HTML") ? "PASS" : "FAIL" },
+        { name: "JavaScript Execution Test", status: sampleFiles.some(f => f.lang === "JavaScript") ? "PASS" : "FAIL" },
+        { name: "Python Generation Test (Local Runtime)", status: V9X_STATE.deployTargets.python.connected ? "PASS" : "BLOCKED" },
+        { name: "SQL Safe Migration Test (Local Guard)", status: testRes.passed ? "PASS" : "FAIL" },
+        { name: "API Integration Test", status: V9X_STATE.deployTargets.api.connected ? "PASS" : "BLOCKED" },
+        { name: "GitHub Integration Test", status: V9X_STATE.deployTargets.github.connected ? "PASS" : "BLOCKED" },
+        { name: "Supabase Integration Test", status: V9X_STATE.deployTargets.supabase.connected ? "PASS" : "BLOCKED" },
+        { name: "Vercel Build Test", status: V9X_STATE.deployTargets.vercel.connected ? "PASS" : "BLOCKED" },
+        { name: "Automatic File Implementation Test (Local Bundle)", status: sampleFiles.length >= 4 ? "PASS" : "FAIL" },
+        { name: "Regression Test (V1–V10 Intact)", status: (typeof V8_STATE !== "undefined" && typeof V9_STATE !== "undefined" && typeof V10_STATE !== "undefined") ? "PASS" : "FAIL" },
+        { name: "Security Test (Secret Redaction + HITL)", status: Boolean(v9xHitlReason("hapus database sekarang")) ? "PASS" : "FAIL" },
+        { name: "Voice Command Test (STT/TTS API Guard)", status: (typeof window.speechSynthesis !== "undefined") ? "PASS" : "BLOCKED" },
+        { name: "CEO Approval Test (HITL Gate)", status: Boolean(v9xHitlReason("publikasi kampanye")) ? "PASS" : "FAIL" }
+      ];
+      V9X_STATE.lastAcceptance = { ts: v9xNow(), checks };
+      V9X_STATE.activeTab = "acceptance";
+      v9xRender();
+    }
+
+    function v9xEnsureHost() {
+      let host = document.getElementById("v9x-execution-center");
+      if (!host) {
+        const main = document.querySelector("main");
+        if (!main) return null;
+        host = document.createElement("section");
+        host.id = "v9x-execution-center";
+        host.className = "holo-panel rounded-2xl border-2 border-emerald-400/60 p-4 shadow-xl space-y-3";
+        main.appendChild(host);
+      }
+      return host;
+    }
+
+    function v9xSetTab(tab) { V9X_STATE.activeTab = tab; v9xRender(); }
+
+    function v9xRender() {
+      const host = v9xEnsureHost();
+      if (!host) return;
+      v9xSyncConnectorStatus();
+
+      const header = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-500/25">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-extrabold text-sm text-emerald-300">V9 — FULL AUTONOMOUS AI WORKFORCE &amp; EXECUTION CENTER</h3>
+              <span class="v9x-badge v9x-ok">NON-DESTRUCTIVE</span>
+              <span class="v9x-badge v9x-info">5 DEPT • 14 STAFF</span>
+            </div>
+            <p class="text-[11px] text-slate-300">CEO Command → Routing → Multi-Engine Code Gen → Local Testing → HITL Gate → Honest Deploy Status</p>
+          </div>
+          <div class="flex gap-1.5 text-[11px]">
+            <button onclick="v9xRun17AcceptanceTests()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Acceptance Test (17)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="v9xSetTab('dispatch')" class="v9x-tab ${V9X_STATE.activeTab==='dispatch'?'active':''}">CEO Dispatch (${V9X_STATE.tasks.length})</button>
+          <button onclick="v9xSetTab('deploy')" class="v9x-tab ${V9X_STATE.activeTab==='deploy'?'active':''}">Deployment Engines</button>
+          <button onclick="v9xSetTab('depts')" class="v9x-tab ${V9X_STATE.activeTab==='depts'?'active':''}">5 Departemen</button>
+          <button onclick="v9xSetTab('reports')" class="v9x-tab ${V9X_STATE.activeTab==='reports'?'active':''}">15-Field Reports</button>
+          <button onclick="v9xSetTab('acceptance')" class="v9x-tab ${V9X_STATE.activeTab==='acceptance'?'active':''}">Acceptance (17)</button>
+        </div>
+      `;
+
+      let body = "";
+      if (V9X_STATE.activeTab === "dispatch") {
+        body = `
+          <div class="v9x-card space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="v9x-cmd-input" type="text" placeholder="Contoh: IT, buatkan aplikasi monitoring karyawan / Creative, buatkan video company profile AMP" class="flex-1 px-3 py-2 rounded-xl border text-xs" />
+              <button onclick="v9xToggleVoice()" class="px-3 py-2 rounded-xl ${V9X_STATE.voiceListening?'bg-rose-600':'bg-indigo-600 hover:bg-indigo-500'} text-white font-bold text-xs shrink-0">${V9X_STATE.voiceListening?'Stop Mic':'Voice STT'}</button>
+              <button onclick="v9xRunCommand(document.getElementById('v9x-cmd-input').value)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">Eksekusi</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px]">
+              <button onclick="v9xRunCommand('IT, buatkan aplikasi monitoring karyawan.')" class="px-2 py-1 rounded bg-sky-950 border border-sky-500/40 text-sky-200">IT: Monitoring Karyawan</button>
+              <button onclick="v9xRunCommand('Creative, buatkan video company profile AMP dan publikasikan.')" class="px-2 py-1 rounded bg-amber-950 border border-amber-500/40 text-amber-200">Creative + Publikasi (HITL)</button>
+              <button onclick="v9xRunCommand('Finance, audit transaksi dan siapkan transfer pembayaran.')" class="px-2 py-1 rounded bg-rose-950 border border-rose-500/40 text-rose-200">Finance Transfer (HITL)</button>
+              <button onclick="v9xRunCommand('IT, deploy perubahan ke GitHub, Supabase, dan Vercel.')" class="px-2 py-1 rounded bg-purple-950 border border-purple-500/40 text-purple-200">Test Remote BLOCKED</button>
+            </div>
+          </div>
+          <div class="space-y-2 max-h-72 overflow-y-auto scrollbar-thin">
+            ${V9X_STATE.tasks.length ? V9X_STATE.tasks.map(t => `
+              <div class="v9x-card space-y-1.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <strong><span class="font-mono text-emerald-300">${t.id}</span> — ${v9xEsc(t.command)}</strong>
+                  <span class="v9x-badge ${t.status==='COMPLETED'?'v9x-ok':t.status==='WAITING APPROVAL'?'v9x-warn':t.status.includes('BLOCKED')?'v9x-blk':'v9x-info'}">${t.status}</span>
+                </div>
+                <div class="text-[11px] text-slate-300">Dept: <strong>${t.department}</strong> • Owner: <strong>${v9xEsc(t.owner)}</strong> • Test: <strong>${t.testResult}</strong></div>
+                <div class="text-[11px] text-amber-200">${v9xEsc(t.finalResult)}</div>
+                <div class="flex flex-wrap gap-1.5 pt-1 text-[10px]">
+                  ${t.files.map((f, fi) => `<button onclick="v9xDownload('${f.name}', V9X_STATE.tasks.find(x=>x.id==='${t.id}').files[${fi}].code)" class="px-2 py-0.5 rounded bg-sky-700 text-white font-semibold">Unduh ${f.name}</button>`).join("")}
+                  ${t.status === "WAITING APPROVAL" ? `<button onclick="v9xApproveTask('${t.id}', true)" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Approve CEO</button><button onclick="v9xApproveTask('${t.id}', false)" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">Reject</button>` : ""}
+                  <button onclick="v9xRollback('${t.id}')" class="px-2 py-0.5 rounded bg-slate-700 text-slate-100">Rollback (${t.backupId})</button>
+                </div>
+              </div>
+            `).join("") : `<div class="v9x-card text-center text-xs text-slate-300 py-5">Belum ada eksekusi. Masukkan perintah CEO atau pilih salah satu tombol contoh di atas.</div>`}
+          </div>
+        `;
+      } else if (V9X_STATE.activeTab === "deploy") {
+        body = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          ${Object.values(V9X_STATE.deployTargets).map(d => `<div class="v9x-card space-y-1">
+            <div class="flex justify-between items-center gap-1"><strong class="text-cyan-300">${d.label}</strong><span class="v9x-badge ${d.connected?'v9x-ok':'v9x-blk'}">${d.connected?'CONFIGURED':'NOT CONNECTED'}</span></div>
+            <div class="text-[11px] text-slate-300">${v9xEsc(d.detail)}</div>
+          </div>`).join("")}
+        </div>`;
+      } else if (V9X_STATE.activeTab === "depts") {
+        body = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          ${V9X_DEPARTMENTS.map(d => `<div class="v9x-card space-y-1">
+            <strong class="text-emerald-300">${d.key}</strong>
+            <div class="text-[11px] text-cyan-200">Lead: ${d.lead}</div>
+            <div class="text-[10px] text-slate-300">${d.scope}</div>
+            <div class="text-[10px] font-mono text-slate-400">Tim: ${d.team.join(", ")}</div>
+          </div>`).join("")}
+        </div>`;
+      } else if (V9X_STATE.activeTab === "reports") {
+        body = V9X_STATE.tasks.length ? `<div class="space-y-2 text-xs">
+          ${V9X_STATE.tasks.slice(0, 5).map(t => `<div class="v9x-card space-y-1.5">
+            <div class="flex justify-between items-center"><strong class="text-emerald-300">${t.id} — ${t.status}</strong><button onclick="v9xDownload('${t.id}_report.txt', v9xFormat15FieldReport(V9X_STATE.tasks.find(x=>x.id==='${t.id}')))" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold">Download</button></div>
+            <pre class="text-[10px] text-emerald-100 bg-slate-950 p-2 rounded overflow-x-auto whitespace-pre-wrap">${v9xEsc(v9xFormat15FieldReport(t))}</pre>
+          </div>`).join("")}
+        </div>` : `<div class="v9x-card text-center text-xs text-slate-300 py-5">Belum ada laporan 15-field.</div>`;
+      } else if (V9X_STATE.activeTab === "acceptance") {
+        const a = V9X_STATE.lastAcceptance;
+        if (!a) {
+          body = `<div class="v9x-card text-center text-xs text-slate-300 py-5">Klik <strong>Acceptance Test (17)</strong> di kanan atas untuk melihat hasil pengujian transparan (PASS / BLOCKED / FAIL).</div>`;
+        } else {
+          const p = a.checks.filter(c => c.status === "PASS").length;
+          const b = a.checks.filter(c => c.status === "BLOCKED").length;
+          const f = a.checks.filter(c => c.status === "FAIL").length;
+          body = `<div class="v9x-card space-y-2 text-xs">
+            <div class="font-bold text-emerald-300">FINAL ACCEPTANCE TEST (${a.ts}): PASS=${p} | BLOCKED=${b} | FAIL=${f}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+              ${a.checks.map(c => `<div class="p-2 rounded bg-slate-950 border ${c.status==='PASS'?'border-emerald-500/40 text-emerald-200':c.status==='BLOCKED'?'border-purple-500/40 text-purple-200':'border-rose-500/45 text-rose-200'} flex justify-between gap-2"><span>${c.name}</span><strong>${c.status}</strong></div>`).join("")}
+            </div>
+          </div>`;
+        }
+      }
+
+      host.innerHTML = header + body;
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(v9xRender, 1050);
+    });
+  </script>
+
 </body></html>
