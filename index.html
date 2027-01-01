@@ -2788,7 +2788,7 @@ export default function MonitoringApp() {
       grid.innerHTML = Object.values(engineStatus).map(s => {
         const col = (s.status === 'CONNECTED' || s.status === 'READY') ? '#34d399' :
                     (s.status === 'UNREACHABLE' || s.status === 'AUTH_ERROR' || s.status === 'UNSUPPORTED') ? '#f87171' : '#fbbf24';
-        return `<div class="diag-item"><span style="color:#cbd5e1;">${escapeHtml(s.label)}</span><strong style="color:${col};font-size:9.5px;">${escapeHtml(s.status)}</strong></div>`;
+        return `<div class="diag-item" title="${escapeHtml(s.detail || '')}"><span style="color:#cbd5e1;">${escapeHtml(s.label)}</span><strong style="color:${col};font-size:9.5px;">${escapeHtml(s.status)}${s.detail && s.detail.startsWith('HTTP') ? ' (' + escapeHtml(s.detail) + ')' : ''}</strong></div>`;
       }).join('');
     }
 
@@ -2871,22 +2871,33 @@ export default function MonitoringApp() {
       statusEl.style.color = '#38bdf8';
       statusEl.textContent = '⏳ Memeriksa respons valid dari endpoint yang dikonfigurasi...';
 
-      // Test Supabase (HTTPS public REST)
+      // Test Supabase (HTTPS public REST — mendukung legacy anon JWT 'eyJ...' & 'sb_publishable_...')
       if (sbUrl && sbUrl.startsWith('https://')) {
         try {
-          const headers = sbKey ? { apikey: sbKey, Authorization: `Bearer ${sbKey}` } : {};
-          const res = await fetch(`${sbUrl.replace(/\/$/, '')}/rest/v1/`, { method: 'GET', headers });
-          if (res.ok || res.status === 401 || res.status === 404) {
-            engineStatus.supabase.status = res.ok ? 'CONNECTED' : 'AUTH_ERROR';
+          const cleanUrl = sbUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
+          const headers = {};
+          if (sbKey) {
+            headers.apikey = sbKey;
+            if (sbKey.startsWith('eyJ')) headers.Authorization = `Bearer ${sbKey}`;
+          }
+          const res = await fetch(`${cleanUrl}/rest/v1/`, { method: 'GET', headers });
+          if (res.ok) {
+            engineStatus.supabase.status = 'CONNECTED';
+            engineStatus.supabase.detail = `HTTP ${res.status}`;
+          } else if (res.status === 401 || res.status === 403 || res.status === 404) {
+            engineStatus.supabase.status = 'AUTH_ERROR';
             engineStatus.supabase.detail = `HTTP ${res.status}`;
           } else {
             engineStatus.supabase.status = 'UNREACHABLE';
+            engineStatus.supabase.detail = `HTTP ${res.status}`;
           }
         } catch (e) {
           engineStatus.supabase.status = 'UNREACHABLE';
+          engineStatus.supabase.detail = e.message || 'Gagal menjangkau';
         }
       } else {
         engineStatus.supabase.status = sbUrl ? 'INVALID_URL' : 'NOT_CONFIGURED';
+        engineStatus.supabase.detail = sbUrl ? 'Harus diawali https://' : 'URL belum diisi';
       }
 
       // Test Gemini API (HTTPS)
