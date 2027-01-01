@@ -6538,4 +6538,150 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
     });
   </script>
 
+
+<!-- AMP MASTER SYSTEM UPGRADE — additive governance layer; existing UI/modules preserved -->
+<script id="amp-master-autonomy-governance">
+(() => {
+  "use strict";
+  const VERSION = "1.0.0";
+  const state = {
+    version: VERSION,
+    phase: "READY",
+    lastTask: null,
+    lastReport: null,
+    history: [],
+    verified: false
+  };
+  const now = () => new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+  const safe = (v) => String(v == null ? "" : v).slice(0, 4000);
+  const log = (event, detail, status = "INFO") => {
+    const item = { at: now(), event: safe(event), detail: safe(detail), status };
+    state.history.unshift(item);
+    state.history = state.history.slice(0, 100);
+    try {
+      if (typeof window.v10AppendAudit === "function") {
+        window.v10AppendAudit("AMP Autonomy Governance", item.event + ": " + item.detail, status, "MASTER-UPGRADE");
+      }
+    } catch (_) {}
+    return item;
+  };
+
+  // A generated code preview is NOT equivalent to applying code to a repository,
+  // running tests, or deploying. Keep these states explicitly separate.
+  const required = [
+    "request_completed", "changes_applied", "integration_verified",
+    "tests_passed", "regression_passed", "security_passed",
+    "build_passed", "deployment_verified", "no_pending_work"
+  ];
+
+  function validateReport(report) {
+    const missing = required.filter(k => report[k] !== true);
+    const notes = Array.isArray(report.evidence) ? report.evidence : [];
+    const evidenceOk = notes.length >= required.length &&
+      required.every(k => notes.some(x => x && x.check === k && x.result === "PASS" && safe(x.detail).trim()));
+    return { pass: missing.length === 0 && evidenceOk, missing, evidenceOk };
+  }
+
+  function speak(text) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      log("VOICE_UNAVAILABLE", "Browser tidak menyediakan Text-to-Speech.", "WARNING");
+      return false;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "id-ID";
+      utterance.rate = 0.96;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+      return true;
+    } catch (err) {
+      log("VOICE_ERROR", safe(err && err.message || err), "ERROR");
+      return false;
+    }
+  }
+
+  // Call only with evidence returned by the real backend/test runner.
+  // This function deliberately refuses success if even one gate is unverified.
+  window.ampSubmitFinalQualityReport = function(report) {
+    if (!report || typeof report !== "object") {
+      throw new TypeError("Laporan quality gate wajib berupa object.");
+    }
+    const result = validateReport(report);
+    state.lastReport = { at: now(), report, result };
+    state.verified = result.pass;
+    if (result.pass) {
+      state.phase = "COMPLETE_VERIFIED";
+      log("FINAL_QUALITY_GATE", "Seluruh kriteria wajib PASS dan bukti tersedia.", "SUCCESS");
+      speak("Pak, semua sudah selesai, permintaan tinggal digunakan.");
+    } else {
+      state.phase = "INCOMPLETE";
+      log("FINAL_QUALITY_GATE", "Belum lolos. Kriteria belum terpenuhi: " + result.missing.join(", ") +
+        (result.evidenceOk ? "" : "; bukti PASS belum lengkap."), "WARNING");
+      speak("Pak, pekerjaan belum selesai. Masih terdapat beberapa proses yang sedang diperbaiki.");
+    }
+    return { ...result, phase: state.phase };
+  };
+
+  window.ampGetAutonomyStatus = () => ({
+    version: state.version,
+    phase: state.phase,
+    verified: state.verified,
+    lastTask: state.lastTask,
+    lastReport: state.lastReport,
+    history: state.history.slice()
+  });
+
+  // Observe the existing code-generation pipeline without replacing it.
+  // Its successful return means code generation completed, not deployment.
+  const attachObserver = () => {
+    const original = window.v10ExecutePipeline;
+    if (typeof original !== "function" || original.__ampGovernanceWrapped) return false;
+    const wrapped = async function(commandText, forcedLang = "auto", opts = {}) {
+      state.lastTask = { command: safe(commandText), startedAt: now(), phase: "CODE_GENERATION" };
+      state.phase = "IN_PROGRESS";
+      state.verified = false;
+      log("TASK_ACCEPTED", "Perintah diterima oleh pipeline existing; menunggu hasil.", "INFO");
+      try {
+        const result = await original.apply(this, arguments);
+        const generated = Boolean(result);
+        state.lastTask = {
+          command: safe(commandText),
+          finishedAt: now(),
+          phase: generated ? "CODE_GENERATED_NOT_DEPLOYED" : "PIPELINE_RESULT_UNCONFIRMED"
+        };
+        state.phase = generated ? "AWAITING_IMPLEMENTATION_VERIFICATION" : "INCOMPLETE";
+        log("PIPELINE_RESULT", generated
+          ? "Pipeline existing mengembalikan hasil. Penerapan file, integrasi, pengujian, dan deployment belum otomatis terverifikasi."
+          : "Pipeline tidak mengembalikan hasil yang dapat dikonfirmasi.", generated ? "WARNING" : "ERROR");
+        return result;
+      } catch (err) {
+        state.phase = "INCOMPLETE";
+        log("PIPELINE_ERROR", safe(err && err.message || err), "ERROR");
+        throw err;
+      }
+    };
+    wrapped.__ampGovernanceWrapped = true;
+    window.v10ExecutePipeline = wrapped;
+    return true;
+  };
+
+  // Existing V10/V11 scripts load in document order. Retry briefly until the
+  // original function exists; do not alter its implementation.
+  let attempts = 0;
+  const timer = window.setInterval(() => {
+    attempts++;
+    if (attachObserver() || attempts >= 30) window.clearInterval(timer);
+  }, 500);
+
+  window.AMP_AUTONOMY_GOVERNANCE = Object.freeze({
+    version: VERSION,
+    requiredQualityGates: required.slice(),
+    getStatus: window.ampGetAutonomyStatus,
+    submitFinalQualityReport: window.ampSubmitFinalQualityReport
+  });
+  log("MASTER_UPGRADE_LOADED", "Lapisan quality gate, audit, dan TTS berhasil dimuat. Integrasi backend tetap bergantung pada service nyata.", "INFO");
+})();
+</script>
+
 </body></html>
