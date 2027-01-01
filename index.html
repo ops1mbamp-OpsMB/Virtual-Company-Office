@@ -4786,7 +4786,7 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
           };
           let existingSha = null;
           try {
-            const checkRes = await fetch(url + `?ref=${encodeURIComponent(targetBranch)}`, { method: "GET", headers: reqHeaders });
+            const checkRes = await fetch(url + `?ref=${encodeURIComponent(targetBranch)}&_t=${Date.now()}`, { method: "GET", headers: reqHeaders, cache: "no-store" });
             if (checkRes.ok) {
               const checkData = await checkRes.json();
               if (checkData && checkData.sha) existingSha = checkData.sha;
@@ -5235,7 +5235,7 @@ REKOMENDASI   : Lakukan verifikasi akhir dan klik APPROVE untuk status COMPLETED
                   </div>
                 </div>
                 <div class="text-[10px] text-slate-300">Engine: <strong>${v10Esc(latest.engineDestination)}</strong> • Write: <strong>${latest.writeResult.status}</strong></div>
-                <div class="text-[10px] text-amber-200 bg-slate-950/70 p-1.5 rounded border border-slate-700">${v10Esc(latest.writeResult.detail)}</div>
+                <div class="text-[10px] text-amber-200 bg-slate-950/70 p-1.5 rounded border border-slate-700 break-words whitespace-pre-wrap">${v10Esc(latest.writeResult.detail)}</div>
                 <pre class="text-[10px] text-sky-100 bg-slate-950 p-2 rounded overflow-x-auto max-h-40">${v10Esc(latest.code)}</pre>
               </div>
             </div>
