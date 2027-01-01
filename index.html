@@ -2880,7 +2880,8 @@ export default function MonitoringApp() {
             headers.apikey = sbKey;
             if (sbKey.startsWith('eyJ')) headers.Authorization = `Bearer ${sbKey}`;
           }
-          const res = await fetch(`${cleanUrl}/rest/v1/`, { method: 'GET', headers });
+          // Resmi Supabase docs: /rest/v1/ menolak publishable key dengan 401; gunakan /auth/v1/health untuk cek validitas key
+          const res = await fetch(`${cleanUrl}/auth/v1/health`, { method: 'GET', headers });
           if (res.ok) {
             engineStatus.supabase.status = 'CONNECTED';
             engineStatus.supabase.detail = `HTTP ${res.status}`;
