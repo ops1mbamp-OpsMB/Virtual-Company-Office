@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI VIRTUAL COMPANY OFFICE — V11 Master (PT Ardina Mulya Perkasa)</title>
+  <title>AI VIRTUAL COMPANY OFFICE — V11 Master (Sabda Alam Official)</title>
   <style>
     :root {
       --bg-dark: #060b14;
@@ -383,7 +383,7 @@
       <div class="brand-icon">🏢</div>
       <div>
         <h1>AI VIRTUAL COMPANY OFFICE <span class="badge-v11">V11 MASTER</span></h1>
-        <p>PT Ardina Mulya Perkasa • CEO: <strong style="color:var(--gold)">M. SOHEH</strong> • 14 AI Agents Autonomous Workplace</p>
+        <p>Sabda Alam Official • CEO: <strong style="color:var(--gold)">M. SOHEH</strong> • 14 AI Agents Autonomous Workplace</p>
       </div>
     </div>
     <div class="header-controls">
@@ -436,6 +436,11 @@
             </div>
           </div>
 
+          <div class="quick-cmd" style="margin-top:0;margin-bottom:8px;">
+            <input id="quickCeoCmd" type="text" placeholder="Instruksi cepat CEO (mis: Buatkan konten video islami cerita nabi Yusuf AS 30 detik)..." onkeydown="if(event.key==='Enter')dispatchQuickCommand()" />
+            <button class="btn btn-primary" type="button" onclick="dispatchQuickCommand()">▶ Kirim ke Tim AI</button>
+          </div>
+
           <div class="canvas-wrap">
             <canvas id="officeCanvas" width="1200" height="680"></canvas>
             <div class="cam-overlay">
@@ -455,13 +460,37 @@
             </div>
           </div>
 
-          <div class="quick-cmd">
-            <input id="quickCeoCmd" type="text" placeholder="Instruksi cepat CEO (mis: Buatkan aplikasi monitoring karyawan HTML/JS & Supabase)..." onkeydown="if(event.key==='Enter')dispatchQuickCommand()" />
-            <button class="btn btn-primary" type="button" onclick="dispatchQuickCommand()">▶ Kirim ke Tim AI</button>
-          </div>
+
         </div>
 
         <div style="display:flex;flex-direction:column;gap:12px;">
+          <!-- LIVE VIDEO MONITOR PiP (TETAP DI TAB 1 TANPA MENUTUP KANTOR 2D) -->
+          <div id="liveVideoPip" class="card" style="display:block;border-color:var(--gold);background:#0a1222;padding:11px;">
+            <div class="card-title" style="margin-bottom:6px;">
+              <span style="color:var(--gold);font-size:11px;">🎬 MONITOR VIDEO LIVE (0–100%)</span>
+              <span id="pipStatusBadge" class="status-badge st-idle">SIAGA</span>
+            </div>
+            <div style="position:relative;width:100%;max-width:150px;margin:0 auto;">
+              <canvas id="pipVideoCanvas" width="360" height="640" style="width:100%;aspect-ratio:9/16;border-radius:8px;border:1px solid var(--border-light);background:#020617;display:block;"></canvas>
+              <video id="pipVideoPlayer" controls style="width:100%;max-height:240px;border-radius:8px;border:1px solid var(--green);background:#000;display:none;"></video>
+            </div>
+            <div style="margin-top:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:3px;">
+                <span id="pipTitleLabel">Siap render video di layar</span>
+                <span id="pipProgPct">0%</span>
+              </div>
+              <div style="height:7px;background:#1e293b;border-radius:999px;overflow:hidden;">
+                <div id="pipProgFill" style="height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width 0.15s;"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:7px;">
+              <button class="btn btn-sm btn-gold" type="button" onclick="quickDemoVideo()">▶ Tes Video</button>
+              <button id="pipDownloadBtn" class="btn btn-sm btn-green" type="button" onclick="downloadRenderedVideo()" disabled>⬇ Unduh</button>
+              <button class="btn btn-sm btn-primary" type="button" onclick="playVideoNarration()">🔊 Narasi</button>
+              <button class="btn btn-sm" type="button" onclick="switchTab('tab2', document.querySelectorAll('.tab-btn')[1])">Detail</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-title">
               <span>KONTROL AUDIO & RUANG</span>
@@ -515,6 +544,7 @@
             <option value="python">Output: Python (FastAPI)</option>
             <option value="react">Output: React JSX Component</option>
             <option value="json">Output: JSON Config</option>
+            <option value="video">Output: Video Konten (.WebM Siap Putar & Unduh)</option>
             <option value="docs">Output: Dokumentasi Teknis (MD)</option>
           </select>
         </div>
@@ -572,6 +602,39 @@
             <div class="card-title" style="margin-bottom:6px;"><span>EXECUTION HISTORY</span></div>
             <div id="execHistoryBox" class="log-box" style="height:170px;">
               <div style="color:var(--muted);font-size:11px;">Belum ada riwayat eksekusi.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUILT-IN AUTONOMOUS VIDEO RENDERER STUDIO -->
+        <div id="videoStudioCard" class="card" style="margin-top:12px;background:#0a1222;border-color:var(--gold);display:none;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span style="color:var(--gold);">🎬 VIDEO STUDIO OTOMATIS (RENDER .WebM LANGSUNG DI BROWSER)</span>
+            <span id="videoRenderStatus" class="pill sim">Siap Render</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(260px, 340px) minmax(0, 1fr);gap:14px;align-items:start;">
+            <div>
+              <canvas id="videoRenderCanvas" width="720" height="1280" style="width:100%;max-width:290px;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--border-light);background:#020617;display:block;margin:0 auto;"></canvas>
+              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:3px;">
+                  <span>Progres Render Video</span><span id="videoProgPct">0%</span>
+                </div>
+                <div style="height:8px;background:#1e293b;border-radius:999px;overflow:hidden;">
+                  <div id="videoProgFill" style="height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width 0.15s;"></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+                <button id="btnRenderVideoNow" class="btn btn-sm btn-gold" type="button" onclick="startRealVideoRender()">▶ Render Video</button>
+                <button id="btnDownloadWebm" class="btn btn-sm btn-green" type="button" onclick="downloadRenderedVideo()" disabled>⬇ Unduh Video (.WebM)</button>
+                <button id="btnReadNarration" class="btn btn-sm btn-primary" type="button" onclick="playVideoNarration()">🔊 Bacakan Naskah</button>
+              </div>
+            </div>
+            <div>
+              <video id="videoOutputPlayer" controls style="width:100%;max-height:360px;border-radius:10px;border:1px solid var(--border-light);background:#000;display:none;margin-bottom:10px;"></video>
+              <div style="font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:6px;">STORYBOARD & NASKAH ADEGAN (DIHASILKAN AI):</div>
+              <div id="videoStoryboardList" class="log-box" style="height:260px;">
+                <div style="color:var(--muted);font-size:11px;">Jalankan perintah video (contoh: "Buatkan konten video islami cerita tentang nabi Yusuf AS durasi 30 detik") untuk membuat adegan otomatis.</div>
+              </div>
             </div>
           </div>
         </div>
@@ -912,7 +975,7 @@
 
     // All 14 named employees preserved with full anatomical appearance, roles, skills, memory, real status
     const employees = [
-      { id: 'EMP-01', name: 'Riska', role: 'CEO Assistant', division: 'Executive', room: 'ceo', homeX: 196, homeY: 162, seatFacing: 1, x: 196, y: 162, targetX: 196, targetY: 162, skin: '#e8be9e', hair: '#1e1b18', hijab: '#d97706', shirt: '#1e3a5f', pants: '#0f172a', accent: '#facc15', voicePitch: 1.25, voiceRate: 1.0, skills: ['Manajemen Instruksi CEO', 'Koordinasi Lintas Divisi', 'Penjadwalan'], task: 'Menyiapkan ringkasan operasional PT AMP untuk Pak Soheh', status: 'Working', action: 'typing', progress: 65, startedAt: '08:30', result: 'Agenda briefing siap', blocker: '-', memory: ['Prioritas CEO: Monitoring kualitas & ketepatan waktu.'] },
+      { id: 'EMP-01', name: 'Riska', role: 'CEO Assistant', division: 'Executive', room: 'ceo', homeX: 196, homeY: 162, seatFacing: 1, x: 196, y: 162, targetX: 196, targetY: 162, skin: '#e8be9e', hair: '#1e1b18', hijab: '#d97706', shirt: '#1e3a5f', pants: '#0f172a', accent: '#facc15', voicePitch: 1.25, voiceRate: 1.0, skills: ['Manajemen Instruksi CEO', 'Koordinasi Lintas Divisi', 'Penjadwalan'], task: 'Menyiapkan ringkasan operasional Sabda Alam Official untuk Pak Soheh', status: 'Working', action: 'typing', progress: 65, startedAt: '08:30', result: 'Agenda briefing siap', blocker: '-', memory: ['Prioritas CEO: Monitoring kualitas & ketepatan waktu.'] },
       { id: 'EMP-02', name: 'Supriyadi', role: 'Software Engineer', division: 'IT & Tech', room: 'it', homeX: 500, homeY: 160, seatFacing: 1, x: 500, y: 160, targetX: 500, targetY: 160, skin: '#d9a47e', hair: '#1f1c18', shirt: '#0369a1', pants: '#1e293b', accent: '#38bdf8', voicePitch: 0.88, voiceRate: 0.98, skills: ['Arsitektur Software', 'Fullstack Logic', 'Debugging'], task: 'Optimalisasi modul monitoring real-time', status: 'Working', action: 'typing', progress: 58, startedAt: '08:40', result: 'Core module tersusun', blocker: '-', memory: ['Pastikan kode teruji sebelum rilis.'] },
       { id: 'EMP-03', name: 'Rizky B', role: 'Frontend Developer', division: 'IT & Tech', room: 'it', homeX: 604, homeY: 160, seatFacing: 1, x: 604, y: 160, targetX: 604, targetY: 160, skin: '#e1b18c', hair: '#111827', glasses: true, shirt: '#0284c7', pants: '#0f172a', accent: '#0ea5e9', voicePitch: 0.96, voiceRate: 1.04, skills: ['HTML5/CSS3', 'JavaScript ES6+', 'UI Canvas 2D'], task: 'Memeriksa responsivitas dashboard & kamera 2D', status: 'Testing', action: 'testing', progress: 72, startedAt: '08:35', result: 'UI responsif 1280px–390px', blocker: '-', memory: ['Jaga kompatibilitas Windows 10 Chrome.'] },
       { id: 'EMP-04', name: 'Dede Rusmana', role: 'Backend Developer', division: 'IT & Tech', room: 'it', homeX: 708, homeY: 160, seatFacing: 1, x: 708, y: 160, targetX: 708, targetY: 160, skin: '#cfa07a', hair: '#27272a', shirt: '#0e7490', pants: '#1e293b', accent: '#22d3ee', voicePitch: 0.84, voiceRate: 0.95, skills: ['FastAPI', 'REST API', 'Auth & Integrasi'], task: 'Integrasi endpoint backend & fallback offline', status: 'Reviewing', action: 'typing', progress: 60, startedAt: '08:45', result: 'Skema API terverifikasi', blocker: 'Menunggu konfirmasi server lokal', memory: ['Jangan simpan secret key di frontend.'] },
@@ -1254,7 +1317,7 @@
       employees.forEach(e => {
         e.targetX = e.homeX;
         e.targetY = e.homeY;
-        if (e.status === 'Discussing') e.status = 'Working';
+        if (e.status === 'Discussing') e.status = 'Idle';
         e.action = 'typing';
       });
       setCamMode('wide', document.getElementById('camBtnWide'));
@@ -1498,7 +1561,7 @@
         c.fillStyle = '#020617'; c.strokeStyle = '#f59e0b'; c.lineWidth = 1.5;
         roundRectPath(c, r.x + 110, r.y + 36, 150, 48, 4); c.fill(); c.stroke();
         c.fillStyle = '#f59e0b'; c.font = 'bold 8px Segoe UI';
-        c.fillText('AMP COMMAND MONITOR', r.x + 128, r.y + 49);
+        c.fillText('SABDA ALAM MONITOR', r.x + 128, r.y + 49);
         c.fillStyle = '#34d399'; c.font = '7.5px Consolas';
         c.fillText(`AGENTS: 14 AKTIF | MODE: ${engineStatus.gemini.status === 'CONNECTED' ? 'GEMINI' : 'AUTO'}`, r.x + 119, r.y + 62);
         for (let b = 0; b < 8; b++) {
@@ -2030,12 +2093,32 @@
     // =========================================================================
     // TAB 1 QUICK CEO COMMAND
     // =========================================================================
+    function quickDemoVideo() {
+      document.getElementById('quickCeoCmd').value = 'Buatkan konten video islami cerita tentang nabi Yusuf AS durasi 30 detik';
+      dispatchQuickCommand();
+    }
+
     function dispatchQuickCommand() {
       const txt = document.getElementById('quickCeoCmd').value.trim();
       if (!txt) { showToast('Tulis instruksi CEO terlebih dahulu.', 'warn'); return; }
       document.getElementById('cmdInput').value = txt;
       document.getElementById('quickCeoCmd').value = '';
-      switchTab('tab2', document.querySelectorAll('.tab-btn')[1]);
+      const isVid = /\b(video|mp4|reels|tiktok|shorts|animasi video|konten video)\b/i.test(txt);
+      if (isVid) {
+        // Stay right on Tab 1 so CEO watches BOTH the 2D office AND live 0-100% video monitor!
+        document.getElementById('outputType').value = 'video';
+        const pip = document.getElementById('liveVideoPip');
+        pip.style.display = 'block';
+        document.getElementById('pipVideoCanvas').style.display = 'block';
+        document.getElementById('pipVideoPlayer').style.display = 'none';
+        document.getElementById('pipDownloadBtn').disabled = true;
+        document.getElementById('pipTitleLabel').textContent = 'Menyusun adegan...';
+        document.getElementById('pipProgPct').textContent = '0%';
+        document.getElementById('pipProgFill').style.width = '0%';
+        document.getElementById('pipStatusBadge').textContent = '0%';
+      } else {
+        switchTab('tab2', document.querySelectorAll('.tab-btn')[1]);
+      }
       runPipeline();
     }
 
@@ -2058,7 +2141,7 @@
 
     function buildSmartLocalFiles(cmd, outputType) {
       const slug = slugify(cmd);
-      const title = cmd.replace(/buatkan|buat|tolong|mohon/gi, '').trim() || 'Aplikasi PT Ardina Mulya Perkasa';
+      const title = cmd.replace(/buatkan|buat|tolong|mohon/gi, '').trim() || 'Aplikasi Sabda Alam Official';
       const capTitle = title.charAt(0).toUpperCase() + title.slice(1);
       const isMonitoring = /monitor|karyawan|absensi|pegawai|hr|kpi|sla|dashboard/i.test(cmd);
       const tableName = isMonitoring ? `amp_${slug.slice(0, 20)}` : `amp_records_${slug.slice(0, 14)}`;
@@ -2067,7 +2150,7 @@
         name: 'schema.sql',
         lang: 'sql',
         content: `-- ================================================================
--- PT ARDINA MULYA PERKASA — Skema Database Supabase (PostgreSQL)
+-- SABDA ALAM OFFICIAL — Skema Database Supabase (PostgreSQL)
 -- Proyek: ${capTitle}
 -- Dibuat oleh: Irfan (Database Engineer)
 -- ================================================================
@@ -2094,7 +2177,7 @@ CREATE POLICY "amp_read_authenticated"
   ON public.${tableName} FOR SELECT
   USING (auth.role() = 'authenticated' OR auth.role() = 'anon');
 
--- Contoh seed data awal PT AMP
+-- Contoh seed data awal Sabda Alam Official
 INSERT INTO public.${tableName} (nama_karyawan, divisi, status, progres, catatan)
 VALUES
   ('Riska', 'Executive', 'Aktif', 85, 'Koordinasi laporan CEO'),
@@ -2175,14 +2258,14 @@ render();`
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(capTitle)} — PT Ardina Mulya Perkasa</title>
+  <title>${escapeHtml(capTitle)} — Sabda Alam Official</title>
   <style>${cssFile.content}</style>
 </head>
 <body>
   <header>
     <div>
       <h1>${escapeHtml(capTitle)}</h1>
-      <div class="sub">PT Ardina Mulya Perkasa • Dibuat otomatis oleh AI Virtual Company Office V11 Master</div>
+      <div class="sub">Sabda Alam Official • Dibuat otomatis oleh AI Virtual Company Office V11 Master</div>
     </div>
     <input id="search" type="text" placeholder="Cari data..." style="max-width:220px;" />
   </header>
@@ -2216,7 +2299,7 @@ render();`
         name: 'main.py',
         lang: 'python',
         content: `"""
-PT Ardina Mulya Perkasa — FastAPI Backend
+Sabda Alam Official — FastAPI Backend
 Proyek: ${capTitle}
 Dibuat oleh: Dede Rusmana (Backend Developer)
 Catatan: Simpan SUPABASE_URL & GEMINI_API_KEY di file .env (jangan di frontend).
@@ -2308,7 +2391,7 @@ export default function MonitoringApp() {
         name: 'config.json',
         lang: 'json',
         content: JSON.stringify({
-          company: 'PT Ardina Mulya Perkasa',
+          company: 'Sabda Alam Official',
           ceo: 'M. SOHEH',
           project: capTitle,
           version: 'V11-MASTER',
@@ -2322,7 +2405,7 @@ export default function MonitoringApp() {
         name: 'README.md',
         lang: 'markdown',
         content: `# ${capTitle}
-**PT Ardina Mulya Perkasa** — Dihasilkan oleh AI Virtual Company Office V11 Master
+**Sabda Alam Official** — Dihasilkan oleh AI Virtual Company Office V11 Master
 
 ## Ringkasan Proyek
 - **Instruksi Awal CEO:** ${cmd}
@@ -2413,7 +2496,7 @@ export default function MonitoringApp() {
         try {
           const model = cfg.geminiModel || 'gemini-2.5-flash';
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-          const prompt = `Anda adalah tim engineer PT Ardina Mulya Perkasa. Buat kode lengkap & siap pakai dalam Bahasa Indonesia untuk instruksi CEO: "${cmd}". Format utama: ${outputType}. Kembalikan langsung kode tanpa penjelasan panjang.`;
+          const prompt = `Anda adalah tim engineer Sabda Alam Official. Buat kode lengkap & siap pakai dalam Bahasa Indonesia untuk instruksi CEO: "${cmd}". Format utama: ${outputType}. Kembalikan langsung kode tanpa penjelasan panjang.`;
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2502,13 +2585,26 @@ export default function MonitoringApp() {
         renderEmpTable();
 
         if (i === 6) {
-          const ext = await callExternalAIIfConfigured(cmd, outputType);
-          if (ext) {
-            usedEngine = ext.engine;
-            files = ext.files;
+          const wantsVideo = outputType === 'video' || /\b(video|mp4|reels|tiktok|shorts|animasi video|konten video)\b/i.test(cmd);
+          if (wantsVideo) {
+            const sb = await generateStoryboardAI(cmd);
+            renderStoryboardUI(sb);
+            usedEngine = sb.engine || 'Video Studio Otomatis';
+            files = [
+              { name: 'storyboard.json', lang: 'json', content: JSON.stringify(sb, null, 2) },
+              { name: 'naskah_video.md', lang: 'markdown', content: `# ${sb.title}\nDurasi: ${sb.duration} detik\n\n` + sb.scenes.map(sc => `## ${sc.heading} (${sc.seconds} dtk)\n${sc.subtitle}`).join('\n\n') }
+            ];
+            // Trigger real WebM video render automatically right inside Tab 2
+            setTimeout(() => { startRealVideoRender(); }, 400);
           } else {
-            files = buildSmartLocalFiles(cmd, outputType);
-            usedEngine = 'LOKAL OTOMATIS (OFFLINE — Hubungkan API untuk AI Cloud)';
+            const ext = await callExternalAIIfConfigured(cmd, outputType);
+            if (ext) {
+              usedEngine = ext.engine;
+              files = ext.files;
+            } else {
+              files = buildSmartLocalFiles(cmd, outputType);
+              usedEngine = 'LOKAL OTOMATIS (OFFLINE — Hubungkan API untuk AI Cloud)';
+            }
           }
           generatedFiles = files;
           activeFileIndex = 0;
@@ -2526,11 +2622,28 @@ export default function MonitoringApp() {
         stages[i].classList.add(i === 7 && testReport.errors > 0 ? 'err' : 'done');
       }
 
-      document.getElementById('pipelineEngineBadge').textContent = `ENGINE: ${usedEngine}`;
-      document.getElementById('pipelineEngineBadge').className = usedEngine.includes('OFFLINE') ? 'pill sim' : 'pill connected';
-      document.getElementById('pipelineStatus').textContent = `Status: Selesai (${testReport.errors === 0 ? 'SEMUA UJI LULUS' : testReport.errors + ' ERROR PERLU CEK'}). ${generatedFiles.length} file siap digunakan.`;
+      const isVideoReq = /\b(video|mp4|reels|tiktok|shorts|animasi video)\b/i.test(cmd);
+      const videoNote = (outputType === 'video' || isVideoReq)
+        ? ' — Video Studio di bawah sedang merender file video .WebM siap putar & unduh!'
+        : '';
 
       const involved = [...new Set(stepAgents.map(a => a.name))];
+      const doneTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
+      involved.forEach(name => {
+        const em = employees.find(x => x.name === name);
+        if (em) {
+          em.status = testReport.errors === 0 ? 'Completed' : 'Reviewing';
+          em.progress = 100;
+          em.action = 'reading';
+          em.blocker = isVideoReq ? 'Render MP4 butuh engine video eksternal (FFmpeg/CapCut/Veo)' : '-';
+          em.result = `Selesai ${doneTime} WIB${isVideoReq ? ' (naskah/kode)' : ''}`;
+        }
+      });
+      renderEmpTable();
+
+      document.getElementById('pipelineEngineBadge').textContent = `ENGINE: ${usedEngine}`;
+      document.getElementById('pipelineEngineBadge').className = usedEngine.includes('OFFLINE') ? 'pill sim' : 'pill connected';
+      document.getElementById('pipelineStatus').textContent = `Status: Selesai ${doneTime} WIB (${testReport.errors === 0 ? 'SEMUA UJI LULUS' : testReport.errors + ' ERROR PERLU CEK'}). ${generatedFiles.length} file siap digunakan.${videoNote}`;
       const reportObj = {
         id: 'RPT-' + Date.now(),
         project: cmd.slice(0, 60),
@@ -2635,7 +2748,7 @@ export default function MonitoringApp() {
 
     function downloadAllFilesBundle() {
       if (!generatedFiles.length) { showToast('Belum ada proyek untuk diunduh.', 'warn'); return; }
-      const bundle = { company: 'PT Ardina Mulya Perkasa', command: lastCommand, exported_at: new Date().toISOString(), files: generatedFiles };
+      const bundle = { company: 'Sabda Alam Official', command: lastCommand, exported_at: new Date().toISOString(), files: generatedFiles };
       const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2748,7 +2861,7 @@ export default function MonitoringApp() {
 
     function exportReportsHtml() {
       const hist = lsGet('amp_cmd_history', []);
-      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan CEO PT Ardina Mulya Perkasa</title><style>body{font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a}h1{color:#0284c7}.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:12px}</style></head><body><h1>Laporan Eksekutif CEO — PT Ardina Mulya Perkasa</h1><p>CEO: <strong>M. SOHEH</strong> | Diekspor: ${new Date().toLocaleString('id-ID')}</p>${hist.map(h => `<div class="card"><h3>${escapeHtml(h.project || h.cmd)}</h3><p><strong>Waktu:</strong> ${escapeHtml(h.time)} | <strong>Status:</strong> ${escapeHtml(h.finalStatus || 'SELESAI')}</p><p><strong>Instruksi:</strong> ${escapeHtml(h.command || h.cmd)}</p><p><strong>File:</strong> ${(h.files || []).join(', ')}</p><p><strong>Uji:</strong> ${h.testPassed || 0}/${h.testTotal || 0} lulus</p></div>`).join('')}</body></html>`;
+      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan CEO Sabda Alam Official</title><style>body{font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a}h1{color:#0284c7}.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:12px}</style></head><body><h1>Laporan Eksekutif CEO — Sabda Alam Official</h1><p>CEO: <strong>M. SOHEH</strong> | Diekspor: ${new Date().toLocaleString('id-ID')}</p>${hist.map(h => `<div class="card"><h3>${escapeHtml(h.project || h.cmd)}</h3><p><strong>Waktu:</strong> ${escapeHtml(h.time)} | <strong>Status:</strong> ${escapeHtml(h.finalStatus || 'SELESAI')}</p><p><strong>Instruksi:</strong> ${escapeHtml(h.command || h.cmd)}</p><p><strong>File:</strong> ${(h.files || []).join(', ')}</p><p><strong>Uji:</strong> ${h.testPassed || 0}/${h.testTotal || 0} lulus</p></div>`).join('')}</body></html>`;
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2924,6 +3037,492 @@ export default function MonitoringApp() {
       statusEl.style.color = '#fbbf24';
       statusEl.textContent = 'Pemeriksaan selesai. Hanya status CONNECTED yang mendapat respons HTTP valid; engine lokal Ollama/FastAPI harus dijalankan di Windows 10 Anda.';
       addAuditLog('ENGINE_TEST', `Supabase: ${engineStatus.supabase.status}, Gemini: ${engineStatus.gemini.status}, Ollama: ${engineStatus.ollama.status}, FastAPI: ${engineStatus.fastapi.status}`, 'info');
+    }
+
+    // =========================================================================
+    // AUTONOMOUS VIDEO STUDIO (GEMINI STORYBOARD + CANVAS MEDIARECORDER .WebM)
+    // =========================================================================
+    let currentStoryboard = null;
+    let renderedVideoBlobUrl = null;
+    let renderedVideoFilename = 'amp_video.webm';
+    let isRenderingVideo = false;
+
+    function parseRequestedDuration(cmd) {
+      const m = String(cmd || '').match(/(\d{1,3})\s*(detik|dtk|sec|s)\b/i);
+      const val = m ? Number(m[1]) : 30;
+      return Math.max(8, Math.min(60, val || 30));
+    }
+
+    function buildLocalStoryboard(cmd) {
+      const duration = parseRequestedDuration(cmd);
+      const isIslamic = /islam|nabi|yusuf|rasul|quran|allah|doa|hijrah|surga|sabar|dakwah/i.test(cmd);
+      const isYusuf = /yusuf/i.test(cmd);
+      const title = isYusuf
+        ? 'Kisah Nabi Yusuf AS — Buah Kesabaran'
+        : cmd.replace(/buatkan|buat|konten|video|durasi|\d+\s*(detik|dtk)/gi, '').trim().slice(0, 48) || 'Konten Video Sabda Alam Official';
+
+      const scenes = isYusuf ? [
+        { heading: 'Adengan 1 • Mimpi Mulia', subtitle: 'Sejak kecil, Nabi Yusuf AS dikaruniai mimpi sebelas bintang, matahari, dan bulan yang bersujud.', mood: 'night' },
+        { heading: 'Adengan 2 • Ujian & Kesabaran', subtitle: 'Meski diuji oleh rasa iri saudara dan ditinggalkan di sumur tua, beliau tetap bersabar dan bertawakal.', mood: 'desert' },
+        { heading: 'Adengan 3 • Kejujuran di Penjara', subtitle: 'Fitnah membawanya ke penjara, namun kejujuran dan ilmunya menafsirkan mimpi tetap bersinar.', mood: 'dawn' },
+        { heading: 'Adengan 4 • Kemuliaan & Memaafkan', subtitle: 'Allah mengangkat derajatnya menjadi pemimpin yang amanah dan beliau memaafkan saudara-saudaranya.', mood: 'gold' },
+        { heading: 'Pesan Hikmah', subtitle: 'Sesungguhnya bersama kesulitan selalu ada kemudahan bagi mereka yang sabar dan jujur.', mood: 'dawn' }
+      ] : isIslamic ? [
+        { heading: 'Pembuka', subtitle: 'Bismillah — Renungan singkat penuh hikmah untuk menyejukkan hati hari ini.', mood: 'night' },
+        { heading: 'Pesan Utama', subtitle: `${title}. Mari perbaiki niat dan tetap sabar dalam setiap langkah.`, mood: 'dawn' },
+        { heading: 'Refleksi', subtitle: 'Allah selalu melihat setiap usaha baik dan doa yang tulus dari hamba-Nya.', mood: 'desert' },
+        { heading: 'Penutup', subtitle: 'Semoga bermanfaat dan membawa keberkahan bagi kita semua.', mood: 'gold' }
+      ] : [
+        { heading: 'Opening', subtitle: title, mood: 'tech' },
+        { heading: 'Poin Utama', subtitle: 'Solusi terstruktur, cepat, dan terukur dari tim Sabda Alam Official.', mood: 'dawn' },
+        { heading: 'Eksekusi', subtitle: 'Dukungan penuh AI Agent untuk monitoring, kualitas, dan laporan real-time.', mood: 'tech' },
+        { heading: 'Call to Action', subtitle: 'Siap melangkah lebih maju bersama Sabda Alam Official.', mood: 'gold' }
+      ];
+
+      const perScene = Number((duration / scenes.length).toFixed(1));
+      return {
+        title,
+        duration,
+        theme: isIslamic ? 'islamic' : 'corporate',
+        scenes: scenes.map((sc, i) => ({ ...sc, index: i + 1, seconds: perScene }))
+      };
+    }
+
+    async function generateStoryboardAI(cmd) {
+      const duration = parseRequestedDuration(cmd);
+      const cfg = window.ENGINE_CONFIG || {};
+      if (cfg.geminiKey && engineStatus.gemini.status === 'CONNECTED') {
+        try {
+          const model = cfg.geminiModel || 'gemini-2.5-flash';
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+          const prompt = `Buat storyboard video vertikal berbahasa Indonesia untuk instruksi: "${cmd}". Durasi total: ${duration} detik.
+Balas HANYA JSON murni (tanpa markdown) dengan format:
+{"title":"judul singkat","duration":${duration},"theme":"islamic","scenes":[{"heading":"Adegan 1","subtitle":"narasi singkat 1-2 kalimat","mood":"night","seconds":6}]}
+Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tech. Total seconds harus mendekati ${duration}.`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+            const jsonStr = raw.replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
+            const parsed = JSON.parse(jsonStr);
+            if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length >= 2) {
+              return {
+                title: parsed.title || 'Konten Video AI',
+                duration: Number(parsed.duration) || duration,
+                theme: parsed.theme || 'islamic',
+                engine: `Gemini API (${model})`,
+                scenes: parsed.scenes.map((sc, i) => ({
+                  index: i + 1,
+                  heading: String(sc.heading || `Adegan ${i + 1}`),
+                  subtitle: String(sc.subtitle || ''),
+                  mood: ['night', 'desert', 'dawn', 'gold', 'tech'].includes(sc.mood) ? sc.mood : 'night',
+                  seconds: Math.max(2, Number(sc.seconds) || (duration / parsed.scenes.length))
+                }))
+              };
+            }
+          }
+        } catch (e) {}
+      }
+      return { ...buildLocalStoryboard(cmd), engine: 'Lokal Otomatis (Storyboard Generator)' };
+    }
+
+    function syncPipFrame() {
+      const src = document.getElementById('videoRenderCanvas');
+      const dst = document.getElementById('pipVideoCanvas');
+      if (!src || !dst) return;
+      const dctx = dst.getContext('2d');
+      dctx.clearRect(0, 0, dst.width, dst.height);
+      dctx.drawImage(src, 0, 0, dst.width, dst.height);
+    }
+
+    function renderStoryboardUI(sb) {
+      currentStoryboard = sb;
+      const card = document.getElementById('videoStudioCard');
+      card.style.display = 'block';
+      // Always reveal Live Video Monitor PiP in Tab 1 so office + video stay visible together
+      const pip = document.getElementById('liveVideoPip');
+      if (pip) {
+        pip.style.display = 'block';
+        document.getElementById('pipVideoCanvas').style.display = 'block';
+        document.getElementById('pipVideoPlayer').style.display = 'none';
+        document.getElementById('pipTitleLabel').textContent = sb.title.slice(0, 26);
+        document.getElementById('pipDownloadBtn').disabled = true;
+      }
+      if (document.getElementById('tab2').classList.contains('active')) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+      document.getElementById('videoStoryboardList').innerHTML = sb.scenes.map(sc => `
+        <div class="log-item" style="border-left-color:var(--gold);">
+          <div class="meta"><span><strong>${escapeHtml(sc.heading)}</strong></span><span>${sc.seconds} dtk • ${escapeHtml(sc.mood)}</span></div>
+          <div>${escapeHtml(sc.subtitle)}</div>
+        </div>
+      `).join('');
+      drawVideoFrame(sb, 0);
+    }
+
+    function wrapCanvasText(c, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let line = '';
+      words.forEach(w => {
+        const test = line ? line + ' ' + w : w;
+        if (c.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else line = test;
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawVideoFrame(sb, elapsedSec) {
+      const cv = document.getElementById('videoRenderCanvas');
+      if (!cv || !sb) return;
+      const c = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+
+      // Determine active scene
+      let acc = 0, active = sb.scenes[sb.scenes.length - 1], sceneLocal = 0;
+      for (const sc of sb.scenes) {
+        if (elapsedSec <= acc + sc.seconds) { active = sc; sceneLocal = elapsedSec - acc; break; }
+        acc += sc.seconds;
+      }
+      const sp = Math.min(1, Math.max(0, sceneLocal / (active.seconds || 1)));
+
+      // Mood gradient palettes
+      const palettes = {
+        night: ['#04091a', '#0c1f3f', '#1d3557'],
+        desert: ['#2d1b12', '#6c3e1e', '#d97706'],
+        dawn: ['#0f172a', '#1e3a5f', '#0284c7'],
+        gold: ['#1f1407', '#78350f', '#f59e0b'],
+        tech: ['#030712', '#0c2a42', '#0284c7']
+      };
+      const pal = palettes[active.mood] || palettes.night;
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, pal[0]);
+      g.addColorStop(0.58, pal[1]);
+      g.addColorStop(1, pal[2]);
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+
+      // Twinkling stars / floating golden dust
+      for (let i = 0; i < 42; i++) {
+        const sx = ((i * 173 + elapsedSec * 8) % W);
+        const sy = ((i * 97 + Math.sin(elapsedSec + i) * 14) % (H * 0.65));
+        const alpha = 0.25 + 0.55 * Math.abs(Math.sin(elapsedSec * 1.7 + i));
+        c.fillStyle = `rgba(254, 243, 199, ${alpha.toFixed(2)})`;
+        c.beginPath(); c.arc(sx, sy, 1.5 + (i % 3), 0, Math.PI * 2); c.fill();
+      }
+
+      // Celestial crescent moon / sun orb
+      const orbY = 300 + Math.sin(elapsedSec * 0.6) * 10;
+      c.fillStyle = 'rgba(250, 204, 21, 0.16)';
+      c.beginPath(); c.arc(W / 2, orbY, 130 + sp * 14, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#fef08a';
+      c.beginPath(); c.arc(W / 2, orbY, 68, 0, Math.PI * 2); c.fill();
+      if (active.mood === 'night' || active.mood === 'dawn') {
+        c.fillStyle = pal[0];
+        c.beginPath(); c.arc(W / 2 + 24, orbY - 12, 60, 0, Math.PI * 2); c.fill();
+      }
+
+      // Soft animated volumetric light rays from sky orb (cinematic motion)
+      c.save();
+      c.translate(W / 2, orbY);
+      c.rotate(elapsedSec * 0.04);
+      for (let r = 0; r < 6; r++) {
+        c.rotate(Math.PI / 3);
+        const rg = c.createLinearGradient(0, 0, 0, 520);
+        rg.addColorStop(0, 'rgba(254, 240, 138, 0.11)');
+        rg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        c.fillStyle = rg;
+        c.beginPath(); c.moveTo(-26, 0); c.lineTo(26, 0); c.lineTo(95, 520); c.lineTo(-95, 520); c.closePath(); c.fill();
+      }
+      c.restore();
+
+      // Slow drifting translucent clouds
+      for (let cl = 0; cl < 3; cl++) {
+        const cx = ((cl * 310 + elapsedSec * (12 + cl * 5)) % (W + 280)) - 140;
+        const cy = 220 + cl * 85;
+        c.fillStyle = 'rgba(255, 255, 255, 0.055)';
+        c.beginPath(); c.ellipse(cx, cy, 120, 28, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(cx + 55, cy - 12, 70, 22, 0, 0, Math.PI * 2); c.fill();
+      }
+
+      // Silhouetted horizon (dunes / mosque domes for Islamic, skyline for corporate)
+      c.fillStyle = 'rgba(2, 6, 23, 0.85)';
+      c.beginPath();
+      c.moveTo(0, H);
+      for (let x = 0; x <= W; x += 20) {
+        const wave = Math.sin((x + elapsedSec * 18) * 0.008) * 28;
+        c.lineTo(x, H - 230 + wave);
+      }
+      c.lineTo(W, H); c.closePath(); c.fill();
+
+      if (sb.theme === 'islamic') {
+        // Stylized mosque dome & minarets silhouette
+        c.fillRect(W / 2 - 120, H - 290, 240, 80);
+        c.beginPath(); c.arc(W / 2, H - 290, 74, Math.PI, 0); c.fill();
+        c.fillRect(W / 2 - 145, H - 380, 22, 160);
+        c.fillRect(W / 2 + 123, H - 380, 22, 160);
+        c.beginPath(); c.moveTo(W / 2 - 148, H - 380); c.lineTo(W / 2 - 134, H - 418); c.lineTo(W / 2 - 120, H - 380); c.fill();
+        c.beginPath(); c.moveTo(W / 2 + 120, H - 380); c.lineTo(W / 2 + 134, H - 418); c.lineTo(W / 2 + 148, H - 380); c.fill();
+
+        // Smooth animated stylized traveler silhouettes walking across horizon (cinematic storytelling)
+        const walkers = 2;
+        for (let wIdx = 0; wIdx < walkers; wIdx++) {
+          const wx = ((elapsedSec * (26 + wIdx * 5) + wIdx * 72 + 120) % (W + 120)) - 60;
+          const baseY = H - 236 + Math.sin((wx + elapsedSec * 18) * 0.008) * 28;
+          const bob = Math.sin(elapsedSec * 5 + wIdx * 1.4) * 3;
+          const swing = Math.sin(elapsedSec * 5 + wIdx * 1.4) * 6;
+          c.save();
+          c.translate(wx, baseY + bob);
+          c.fillStyle = '#050b16';
+          // robe body
+          c.beginPath(); c.moveTo(-9, 0); c.lineTo(9, 0); c.lineTo(13, -44); c.lineTo(-11, -44); c.closePath(); c.fill();
+          // flowing cloak
+          c.beginPath(); c.moveTo(-8, -42); c.lineTo(-18 - swing * 0.5, -14); c.lineTo(-5, -10); c.closePath(); c.fill();
+          // head + turban/headwrap
+          c.beginPath(); c.arc(1, -53, 8.5, 0, Math.PI * 2); c.fill();
+          // walking staff
+          c.strokeStyle = '#1e293b'; c.lineWidth = 2.5;
+          c.beginPath(); c.moveTo(9, -36); c.lineTo(13 + swing * 0.4, 2); c.stroke();
+          // glowing lantern
+          const lx = 14 + swing * 0.3, ly = -24;
+          const lg = c.createRadialGradient(lx, ly, 1, lx, ly, 24);
+          lg.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+          lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          c.fillStyle = lg;
+          c.beginPath(); c.arc(lx, ly, 24, 0, Math.PI * 2); c.fill();
+          c.restore();
+        }
+      }
+
+      // Fade envelope
+      const fade = sp < 0.12 ? sp / 0.12 : (sp > 0.88 ? (1 - sp) / 0.12 : 1);
+
+      // Top brand badge & main title
+      c.fillStyle = 'rgba(2, 6, 23, 0.65)';
+      roundRectPath(c, W / 2 - 190, 62, 380, 44, 22); c.fill();
+      c.fillStyle = '#fbbf24'; c.font = 'bold 20px Segoe UI'; c.textAlign = 'center';
+      c.fillText('SABDA ALAM OFFICIAL', W / 2, 91);
+
+      c.fillStyle = '#f8fafc'; c.font = 'bold 34px Segoe UI';
+      wrapCanvasText(c, sb.title, W - 100).forEach((ln, idx) => c.fillText(ln, W / 2, 165 + idx * 42));
+
+      // Scene heading pill
+      c.globalAlpha = Math.max(0.15, fade);
+      c.fillStyle = 'rgba(15, 23, 42, 0.8)';
+      c.strokeStyle = '#fbbf24'; c.lineWidth = 2;
+      roundRectPath(c, W / 2 - 210, 560, 420, 52, 26); c.fill(); c.stroke();
+      c.fillStyle = '#fde047'; c.font = 'bold 24px Segoe UI';
+      c.fillText(active.heading, W / 2, 594);
+
+      // Subtitle box
+      c.fillStyle = 'rgba(2, 6, 23, 0.84)';
+      roundRectPath(c, 52, 650, W - 104, 300, 22); c.fill();
+      c.fillStyle = '#f8fafc'; c.font = 'bold 34px Segoe UI';
+      const lines = wrapCanvasText(c, active.subtitle, W - 160);
+      const startY = 800 - ((lines.length - 1) * 46) / 2;
+      lines.forEach((ln, idx) => c.fillText(ln, W / 2, startY + idx * 46));
+      c.globalAlpha = 1;
+
+      // Bottom progress bar + timer
+      const totalProg = Math.min(1, elapsedSec / (sb.duration || 1));
+      c.fillStyle = 'rgba(255,255,255,0.2)';
+      roundRectPath(c, 64, H - 72, W - 128, 12, 6); c.fill();
+      c.fillStyle = '#fbbf24';
+      roundRectPath(c, 64, H - 72, (W - 128) * totalProg, 12, 6); c.fill();
+      c.fillStyle = '#cbd5e1'; c.font = '20px Consolas';
+      c.fillText(`${elapsedSec.toFixed(1)}s / ${sb.duration}s`, W / 2, H - 34);
+      c.textAlign = 'left';
+    }
+
+    function playVideoNarration() {
+      if (!currentStoryboard) return;
+      currentStoryboard.scenes.forEach(sc => {
+        enqueueSpeech(employees.find(e => e.name === 'Tamam'), `${sc.heading}. ${sc.subtitle}`);
+      });
+    }
+
+    async function startRealVideoRender() {
+      if (isRenderingVideo || !currentStoryboard) return;
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('Browser ini tidak mendukung perekaman video MediaRecorder. Gunakan Google Chrome.', 'err');
+        return;
+      }
+
+      isRenderingVideo = true;
+      document.getElementById('btnRenderVideoNow').disabled = true;
+      document.getElementById('btnDownloadWebm').disabled = true;
+      document.getElementById('videoRenderStatus').className = 'pill sim';
+      document.getElementById('videoRenderStatus').textContent = 'Merender Video...';
+
+      const cv = document.getElementById('videoRenderCanvas');
+      const stream = cv.captureStream(24);
+
+      // Real rhythmic musical backsound (Hijaz/Eastern harmonic progression + oud pluck melody + soft duf percussion)
+      let audioCtx = null;
+      let musicTimer = null;
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        const dest = audioCtx.createMediaStreamDestination();
+        const master = audioCtx.createGain();
+        master.gain.value = 0.38;
+        const lpf = audioCtx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.value = 2400;
+        lpf.connect(master);
+        master.connect(dest);
+
+        const isIslamic = currentStoryboard && currentStoryboard.theme === 'islamic';
+        // Chord roots & melodies
+        const chords = isIslamic
+          ? [[146.83, 220.00, 293.66], [130.81, 196.00, 261.63], [116.54, 174.61, 233.08], [110.00, 164.81, 220.00]]
+          : [[130.81, 196.00, 246.94], [146.83, 220.00, 261.63], [164.81, 246.94, 329.63], [196.00, 246.94, 293.66]];
+        // Hijaz-inspired soft melody notes (Hz)
+        const melody = isIslamic
+          ? [293.66, 311.13, 369.99, 392.00, 440.00, 392.00, 369.99, 311.13, 293.66, 293.66, 369.99, 440.00, 466.16, 440.00, 392.00, 369.99]
+          : [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66];
+
+        let beat = 0;
+        const beatMs = 460; // ~130 BPM gentle eighth feel
+
+        function playPad(freqs, dur) {
+          const now = audioCtx.currentTime;
+          freqs.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.11, now + 0.35);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(g); g.connect(lpf);
+            osc.start(now); osc.stop(now + dur + 0.05);
+          });
+        }
+
+        function playPluck(freq, vol) {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+          osc.connect(g); g.connect(lpf);
+          osc.start(now); osc.stop(now + 0.45);
+        }
+
+        function playDuf(accent) {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(accent ? 115 : 88, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+          g.gain.setValueAtTime(accent ? 0.32 : 0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + 0.21);
+        }
+
+        function scheduleStep() {
+          if (beat % 8 === 0) {
+            const cIdx = Math.floor(beat / 8) % chords.length;
+            playPad(chords[cIdx], (beatMs * 8) / 1000);
+          }
+          if (beat % 2 === 0) playPluck(melody[beat % melody.length], 0.16);
+          else if (beat % 4 === 3) playPluck(melody[(beat + 2) % melody.length] * 0.5, 0.09);
+          if (beat % 4 === 0) playDuf(true);
+          else if (beat % 4 === 2) playDuf(false);
+          beat++;
+        }
+
+        scheduleStep();
+        musicTimer = setInterval(scheduleStep, beatMs);
+        dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+      } catch (e) {}
+
+      let mimeType = 'video/webm;codecs=vp9,opus';
+      if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm';
+
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, { mimeType });
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+      recorder.start(250);
+
+      const totalSec = currentStoryboard.duration;
+      const startTime = performance.now();
+
+      await new Promise(resolve => {
+        function step() {
+          const elapsed = (performance.now() - startTime) / 1000;
+          drawVideoFrame(currentStoryboard, Math.min(totalSec, elapsed));
+          syncPipFrame();
+          const pct = Math.min(100, Math.round((elapsed / totalSec) * 100));
+          document.getElementById('videoProgPct').textContent = pct + '%';
+          document.getElementById('videoProgFill').style.width = pct + '%';
+          const pp = document.getElementById('pipProgPct');
+          if (pp) {
+            pp.textContent = pct + '%';
+            document.getElementById('pipProgFill').style.width = pct + '%';
+            document.getElementById('pipStatusBadge').textContent = pct + '%';
+          }
+          if (elapsed < totalSec) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
+
+      recorder.stop();
+      await donePromise;
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+
+      const blob = new Blob(chunks, { type: mimeType });
+      if (renderedVideoBlobUrl) URL.revokeObjectURL(renderedVideoBlobUrl);
+      renderedVideoBlobUrl = URL.createObjectURL(blob);
+      renderedVideoFilename = `amp_video_${slugify(currentStoryboard.title)}.webm`;
+
+      const player = document.getElementById('videoOutputPlayer');
+      player.src = renderedVideoBlobUrl;
+      player.style.display = 'block';
+      document.getElementById('btnDownloadWebm').disabled = false;
+
+      const pipPlayer = document.getElementById('pipVideoPlayer');
+      if (pipPlayer) {
+        document.getElementById('pipVideoCanvas').style.display = 'none';
+        pipPlayer.src = renderedVideoBlobUrl;
+        pipPlayer.style.display = 'block';
+        document.getElementById('pipDownloadBtn').disabled = false;
+        document.getElementById('pipStatusBadge').className = 'status-badge st-completed';
+        document.getElementById('pipStatusBadge').textContent = '100% SIAP';
+        document.getElementById('pipTitleLabel').textContent = `Selesai (${(blob.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+      document.getElementById('btnRenderVideoNow').disabled = false;
+      document.getElementById('videoRenderStatus').className = 'pill connected';
+      document.getElementById('videoRenderStatus').textContent = `SELESAI (${(blob.size / 1024 / 1024).toFixed(2)} MB)`;
+      isRenderingVideo = false;
+      addAuditLog('VIDEO_RENDER', `Video "${renderedVideoFilename}" selesai dirender (${totalSec} dtk, ${(blob.size / 1024).toFixed(0)} KB).`, 'ok');
+      showToast('Video .WebM selesai dirender! Siap diputar dan diunduh.', 'ok');
+    }
+
+    function downloadRenderedVideo() {
+      if (!renderedVideoBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = renderedVideoBlobUrl;
+      a.download = renderedVideoFilename;
+      a.click();
+      showToast(`Mengunduh ${renderedVideoFilename}...`, 'ok');
     }
 
     // =========================================================================
