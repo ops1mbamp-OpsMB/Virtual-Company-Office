@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI VIRTUAL COMPANY OFFICE — V11 Master (PT Ardina Mulya Perkasa)</title>
+  <title>SABDA ALAM OFFICIAL — AI-POWERED DIGITAL CREATOR COMMAND CENTER</title>
   <style>
     :root {
-      --bg-dark: #060b14;
-      --bg-panel: #0f172a;
-      --bg-card: #131c31;
-      --bg-deep: #0b1220;
-      --border: #1e293b;
-      --border-light: #334155;
-      --cyan: #38bdf8;
-      --cyan-dark: #0284c7;
+      --bg-dark: #07090f;
+      --bg-panel: #0e121b;
+      --bg-card: #141925;
+      --bg-deep: #090d14;
+      --border: #1f2737;
+      --border-light: #2e384c;
+      --cyan: #f59e0b;
+      --cyan-dark: #b45309;
       --gold: #f59e0b;
       --green: #10b981;
       --red: #ef4444;
@@ -42,7 +42,7 @@
 
     /* HEADER */
     header {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(10, 13, 20, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-light);
       padding: 10px 18px;
@@ -58,10 +58,10 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
       width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      background: linear-gradient(135deg, #d97706, #92400e);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; border: 1px solid var(--cyan);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.28);
     }
     .brand h1 { font-size: 15px; letter-spacing: 0.4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .badge-v11 {
@@ -87,11 +87,11 @@
       cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 5px;
       white-space: nowrap;
     }
-    .btn:hover { background: #1e293b; border-color: var(--cyan); }
+    .btn:hover { background: #1f2737; border-color: var(--gold); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-sm { padding: 4px 9px; font-size: 11px; }
     .btn-primary { background: var(--cyan-dark); border-color: var(--cyan); color: #fff; }
-    .btn-primary:hover { background: #0369a1; }
+    .btn-primary:hover { background: #92400e; }
     .btn-green { background: #059669; border-color: #10b981; color: #fff; }
     .btn-green:hover { background: #047857; }
     .btn-gold { background: #d97706; border-color: var(--gold); color: #fff; }
@@ -103,7 +103,7 @@
     /* NAV TABS */
     nav.tabs {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px;
-      background: #09101d; border-bottom: 1px solid var(--border);
+      background: #0a0d14; border-bottom: 1px solid var(--border);
     }
     .tab-btn {
       padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -112,8 +112,8 @@
     }
     .tab-btn:hover { color: var(--text); border-color: #475569; }
     .tab-btn.active {
-      background: #0c2a42; color: var(--cyan); border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+      background: rgba(245, 158, 11, 0.14); color: var(--gold); border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
     }
 
     /* MAIN */
@@ -334,10 +334,10 @@
     /* FLOATING SETTINGS BUTTON & MODALS */
     #btnOpenSettings {
       position: fixed; bottom: 18px; right: 18px; z-index: 999;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #fff; border: 1px solid #7dd3fc; padding: 10px 16px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff; border: 1px solid #fde68a; padding: 10px 16px;
       border-radius: 999px; font-weight: 700; font-size: 12.5px;
-      cursor: pointer; box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+      cursor: pointer; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
     }
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 10000;
@@ -636,10 +636,10 @@
   <!-- HEADER -->
   <header>
     <div class="brand">
-      <div class="brand-icon">🏢</div>
+      <div class="brand-icon">🎬</div>
       <div>
-        <h1>AI VIRTUAL COMPANY OFFICE <span class="badge-v11">V11 MASTER</span></h1>
-        <p>PT Ardina Mulya Perkasa • CEO: <strong style="color:var(--gold)">M. SOHEH</strong> • 14 AI Agents Autonomous Workplace</p>
+        <h1>SABDA ALAM OFFICIAL <span class="badge-v11">CREATOR V11</span></h1>
+        <p>AI-POWERED DIGITAL CREATOR COMMAND CENTER • Founder: <strong style="color:var(--gold)">M. SOHEH</strong> • 14 AI Creator Agents</p>
       </div>
     </div>
     <div class="header-controls">
@@ -653,11 +653,11 @@
 
   <!-- TABS -->
   <nav class="tabs">
-    <button class="tab-btn" type="button" onclick="switchTab('tab1', this)">1. Live Office 2D & Komunikasi</button>
-    <button class="tab-btn" type="button" onclick="switchTab('tab2', this)">2. AI Execution Pipeline & Code</button>
-    <button class="tab-btn" type="button" onclick="switchTab('tab3', this)">3. Monitoring 7 Status & Karyawan</button>
-    <button class="tab-btn" type="button" onclick="switchTab('tab4', this)">4. Laporan & Keamanan CEO</button>
-    <button class="tab-btn active" type="button" id="tabBtn3d" onclick="switchTab('tab3d', this)" style="border-color:#0284c7;">🏢 5. Virtual Office 3D (Overview)</button>
+    <button class="tab-btn" type="button" onclick="switchTab('tab1', this)">1. Virtual Creator Office 2D & Studio</button>
+    <button class="tab-btn" type="button" onclick="switchTab('tab2', this)">2. AI Content Production Pipeline</button>
+    <button class="tab-btn" type="button" onclick="switchTab('tab3', this)">3. AI Creator Workforce Monitoring</button>
+    <button class="tab-btn" type="button" onclick="switchTab('tab4', this)">4. Creator Performance Reports</button>
+    <button class="tab-btn active" type="button" id="tabBtn3d" onclick="switchTab('tab3d', this)" style="border-color:#f59e0b;">🎬 5. Virtual Creator Office 3D</button>
     <button class="tab-btn" type="button" id="tabBtnGraph" onclick="switchTab('tabGraph', this)">🔗 6. Workflow Graph & QC Loop</button>
     <button class="tab-btn" type="button" id="tabBtnQA" onclick="switchTab('tabQA', this)">✅ 7. Acceptance Test (15 Cek)</button>
     <button class="tab-btn" type="button" id="tabBtnData" onclick="switchTab('tabData', this)">📁 8. Data & Foto (Supabase)</button>
@@ -678,12 +678,12 @@
               <button class="btn btn-sm" id="camBtnMulti" type="button" onclick="setCamMode('multi', this)">Multi-Room</button>
               <select id="roomSelect" style="width:auto;padding:4px 8px;font-size:11px;" onchange="focusRoom(this.value)">
                 <option value="all">Fokus Ruangan...</option>
-                <option value="ceo">Ruang CEO / Command Center</option>
-                <option value="it">IT & Tech Lab</option>
-                <option value="creative">Creative Studio</option>
-                <option value="meeting">Ruang Rapat & Diskusi</option>
-                <option value="finance">Finance & Audit Room</option>
-                <option value="strategy">Strategy & Analytics</option>
+                <option value="ceo">Creator Command Center</option>
+                <option value="it">Video Production Lab</option>
+                <option value="creative">Digital Content Studio</option>
+                <option value="meeting">Content Planning Room</option>
+                <option value="finance">Monetization & Finance</option>
+                <option value="strategy">Creator Analytics</option>
               </select>
               <select id="empFollowSelect" style="width:auto;padding:4px 8px;font-size:11px;" onchange="followEmployeeById(this.value)">
                 <option value="">Ikuti Karyawan...</option>
@@ -791,12 +791,12 @@
     <section id="tab2" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>COMMAND DISPATCH & AUTONOMOUS PIPELINE (12 LANGKAH)</span>
+          <span>AI CONTENT PRODUCTION PIPELINE (12 LANGKAH)</span>
           <span id="pipelineEngineBadge" class="pill sim">ENGINE: LOKAL OTOMATIS (OFFLINE)</span>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 220px;gap:10px;margin-bottom:10px;">
-          <textarea id="cmdInput" rows="2" placeholder="Contoh: Buatkan aplikasi monitoring karyawan berbasis HTML, CSS, JavaScript dan database Supabase..."></textarea>
+          <textarea id="cmdInput" rows="2" placeholder="Contoh: Buatkan konten video pendek islami tentang sabar 30 detik lengkap dengan naskah dan storyboard..."></textarea>
           <select id="outputType">
             <option value="fullstack">Output: Paket Fullstack (HTML/CSS/JS/SQL)</option>
             <option value="html">Output: HTML / Web App</option>
@@ -905,7 +905,7 @@
     <section id="tab3" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>MONITORING 14 KARYAWAN AI & STATUS TUGAS REAL-TIME</span>
+          <span>AI CREATOR WORKFORCE MONITORING (14 AGENTS REAL-TIME)</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <input id="empSearch" type="text" placeholder="Cari nama / jabatan / tugas..." style="width:200px;padding:5px 9px;font-size:11px;" oninput="renderEmpTable()" />
             <select id="empStatusFilter" style="width:auto;padding:5px 9px;font-size:11px;" onchange="renderEmpTable()">
@@ -951,7 +951,7 @@
       <div class="report-grid">
         <div class="card">
           <div class="card-title">
-            <span>RIWAYAT PERINTAH & LAPORAN CEO</span>
+            <span>CREATOR PERFORMANCE REPORTS & RIWAYAT</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-green" type="button" onclick="exportReportsHtml()">⬇ Ekspor Laporan (.HTML)</button>
               <button class="btn btn-sm btn-danger" type="button" onclick="confirmClearHistory()">Hapus Riwayat</button>
@@ -998,7 +998,7 @@
             <input id="dNama" required maxlength="120" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);" /></div>
           <div><label style="font-size:11px;color:var(--muted);">Divisi</label>
             <select id="dDivisi" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);">
-              <option>Executive</option><option>IT &amp; Tech</option><option>Creative Studio</option><option>Finance &amp; Audit</option><option>Strategy &amp; Analytics</option><option>PMO &amp; Operations</option>
+              <option>Creator Command Center</option><option>Video Production</option><option>Digital Content Studio</option><option>Monetization &amp; Finance</option><option>Creator Analytics</option><option>Content Planning</option>
             </select></div>
           <div><label style="font-size:11px;color:var(--muted);">Status</label>
             <select id="dStatus" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);">
@@ -1046,7 +1046,7 @@
       <div class="grid-3d">
         <div class="card">
           <div class="card-title" style="margin-bottom:8px;">
-            <span>🏢 KANTOR VIRTUAL 3D — PT ARDINA MULYA PERKASA (FULL OVERVIEW)</span>
+            <span>🎬 VIRTUAL CREATOR OFFICE 3D — SABDA ALAM OFFICIAL</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <span class="pill live" id="navMeshBadge">● NavMesh A* Aktif</span>
               <button class="btn btn-sm btn-green" type="button" onclick="window.AMP3D && AMP3D.togglePaths(this)">Garis Rute: ON</button>
@@ -1065,12 +1065,12 @@
             <button class="btn btn-sm" data-cam3d="iso" type="button" onclick="AMP3D.setCameraPreset('iso', this)">Isometric</button>
             <select id="cam3dRoomSelect" style="width:auto;padding:4px 8px;font-size:11px;" onchange="AMP3D.focusRoom(this.value)">
               <option value="">Ruangan...</option>
-              <option value="ceo">Ruang CEO / Command Center</option>
-              <option value="it">IT & Tech Lab</option>
-              <option value="creative">Creative Studio</option>
-              <option value="meeting">Ruang Rapat & Diskusi</option>
-              <option value="finance">Finance & Audit Room</option>
-              <option value="strategy">Strategy & Analytics</option>
+              <option value="ceo">Creator Command Center</option>
+              <option value="it">Video Production Lab</option>
+              <option value="creative">Digital Content Studio</option>
+              <option value="meeting">Content Planning Room</option>
+              <option value="finance">Monetization & Finance</option>
+              <option value="strategy">Creator Analytics</option>
             </select>
             <select id="cam3dEmpSelect" style="width:auto;padding:4px 8px;font-size:11px;" onchange="AMP3D.followEmployee(this.value)">
               <option value="">Follow Employee...</option>
@@ -1114,13 +1114,13 @@
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <input id="ccTaskCmd" type="text" value="Generate Monthly Operational Report & Operational Dashboard" placeholder="Masukkan perintah Administrator..." style="flex:1;min-width:220px;" />
+              <input id="ccTaskCmd" type="text" value="Generate Creator Performance Report & Content Production Plan" placeholder="Masukkan perintah Administrator..." style="flex:1;min-width:220px;" />
               <button class="btn btn-primary btn-sm" type="button" onclick="AMP3D.startAutonomousTask()">Kirim ke Orchestrator</button>
             </div>
             <div class="goal-grid">
-              <div class="goal-field"><label>GOAL (Hasil Akhir)</label><input id="goalInput" type="text" value="Membuat dashboard & laporan operasional bulanan yang akurat dan terverifikasi." /></div>
+              <div class="goal-field"><label>GOAL (Hasil Akhir)</label><input id="goalInput" type="text" value="Menyusun laporan performa konten, rencana produksi video, dan analitik audiens yang terverifikasi." /></div>
               <div class="goal-field"><label>CRITERIA (Indikator Berhasil)</label><input id="criteriaInput" type="text" value="Data tampil lengkap, metrik valid, filter aktif, dan bebas error syntax." /></div>
-              <div class="goal-field"><label>CONSTRAINTS (Batasan)</label><input id="constraintsInput" type="text" value="Tidak menghapus atau mengubah modul existing V11 Master." /></div>
+              <div class="goal-field"><label>CONSTRAINTS (Batasan)</label><input id="constraintsInput" type="text" value="Mempertahankan seluruh fungsi existing V11 Master & konfigurasi SABDA ALAM OFFICIAL." /></div>
               <div class="goal-field"><label>DELIVERABLE (Output Nyata)</label><input id="deliverableInput" type="text" value="Paket file laporan, skema data, & bukti verifikasi QC Sub-Agent." /></div>
               <div class="goal-field" style="grid-column:1 / -1;"><label>VERIFICATION (Cara Pembuktian)</label><input id="verificationInput" type="text" value="Inspeksi 9 indikator bukti aktual oleh AI Quality Control & Verification Agent." /></div>
             </div>
@@ -1471,30 +1471,30 @@
     };
 
     const rooms = [
-      { id: 'ceo', name: 'RUANG CEO / COMMAND CENTER', short: 'CAM-01 CEO', x: 24, y: 36, w: 368, h: 288, color: '#f59e0b', floor: '#2a2219', floorAlt: '#32281e' },
-      { id: 'it', name: 'IT & TECH LAB', short: 'CAM-02 IT LAB', x: 412, y: 36, w: 380, h: 288, color: '#38bdf8', floor: '#101d2e', floorAlt: '#14243a' },
-      { id: 'creative', name: 'CREATIVE STUDIO', short: 'CAM-03 CREATIVE', x: 812, y: 36, w: 364, h: 288, color: '#a855f7', floor: '#1d162e', floorAlt: '#241b38' },
-      { id: 'meeting', name: 'RUANG RAPAT & DISKUSI', short: 'CAM-04 RAPAT', x: 24, y: 344, w: 368, h: 312, color: '#0ea5e9', floor: '#142033', floorAlt: '#19273e' },
-      { id: 'finance', name: 'FINANCE & AUDIT ROOM', short: 'CAM-05 FINANCE', x: 412, y: 344, w: 380, h: 312, color: '#10b981', floor: '#112622', floorAlt: '#16302a' },
-      { id: 'strategy', name: 'STRATEGY & ANALYTICS', short: 'CAM-06 STRATEGY', x: 812, y: 344, w: 364, h: 312, color: '#06b6d4', floor: '#12222c', floorAlt: '#172b37' }
+      { id: 'ceo', name: 'CREATOR COMMAND CENTER', short: 'CAM-01 COMMAND', x: 24, y: 36, w: 368, h: 288, color: '#f59e0b', floor: '#2a2219', floorAlt: '#32281e' },
+      { id: 'it', name: 'VIDEO PRODUCTION LAB', short: 'CAM-02 VIDEO', x: 412, y: 36, w: 380, h: 288, color: '#38bdf8', floor: '#101d2e', floorAlt: '#14243a' },
+      { id: 'creative', name: 'DIGITAL CONTENT STUDIO', short: 'CAM-03 STUDIO', x: 812, y: 36, w: 364, h: 288, color: '#a855f7', floor: '#1d162e', floorAlt: '#241b38' },
+      { id: 'meeting', name: 'CONTENT PLANNING ROOM', short: 'CAM-04 PLANNING', x: 24, y: 344, w: 368, h: 312, color: '#0ea5e9', floor: '#142033', floorAlt: '#19273e' },
+      { id: 'finance', name: 'MONETIZATION & FINANCE', short: 'CAM-05 MONETIZE', x: 412, y: 344, w: 380, h: 312, color: '#10b981', floor: '#112622', floorAlt: '#16302a' },
+      { id: 'strategy', name: 'CREATOR ANALYTICS', short: 'CAM-06 ANALYTICS', x: 812, y: 344, w: 364, h: 312, color: '#06b6d4', floor: '#12222c', floorAlt: '#172b37' }
     ];
 
     // All 14 named employees preserved with full anatomical appearance, roles, skills, memory, real status
     const employees = [
-      { id: 'EMP-01', name: 'Riska', role: 'CEO Assistant', division: 'Executive', room: 'ceo', homeX: 196, homeY: 162, seatFacing: 1, x: 196, y: 162, targetX: 196, targetY: 162, skin: '#e8be9e', hair: '#1e1b18', hijab: '#d97706', shirt: '#1e3a5f', pants: '#0f172a', accent: '#facc15', voicePitch: 1.25, voiceRate: 1.0, skills: ['Manajemen Instruksi CEO', 'Koordinasi Lintas Divisi', 'Penjadwalan'], task: 'Menyiapkan ringkasan operasional PT AMP untuk Pak Soheh', status: 'Working', action: 'typing', progress: 65, startedAt: '08:30', result: 'Agenda briefing siap', blocker: '-', memory: ['Prioritas CEO: Monitoring kualitas & ketepatan waktu.'] },
-      { id: 'EMP-02', name: 'Supriyadi', role: 'Software Engineer', division: 'IT & Tech', room: 'it', homeX: 500, homeY: 160, seatFacing: 1, x: 500, y: 160, targetX: 500, targetY: 160, skin: '#d9a47e', hair: '#1f1c18', shirt: '#0369a1', pants: '#1e293b', accent: '#38bdf8', voicePitch: 0.88, voiceRate: 0.98, skills: ['Arsitektur Software', 'Fullstack Logic', 'Debugging'], task: 'Optimalisasi modul monitoring real-time', status: 'Working', action: 'typing', progress: 58, startedAt: '08:40', result: 'Core module tersusun', blocker: '-', memory: ['Pastikan kode teruji sebelum rilis.'] },
-      { id: 'EMP-03', name: 'Rizky B', role: 'Frontend Developer', division: 'IT & Tech', room: 'it', homeX: 604, homeY: 160, seatFacing: 1, x: 604, y: 160, targetX: 604, targetY: 160, skin: '#e1b18c', hair: '#111827', glasses: true, shirt: '#0284c7', pants: '#0f172a', accent: '#0ea5e9', voicePitch: 0.96, voiceRate: 1.04, skills: ['HTML5/CSS3', 'JavaScript ES6+', 'UI Canvas 2D'], task: 'Memeriksa responsivitas dashboard & kamera 2D', status: 'Testing', action: 'testing', progress: 72, startedAt: '08:35', result: 'UI responsif 1280px–390px', blocker: '-', memory: ['Jaga kompatibilitas Windows 10 Chrome.'] },
-      { id: 'EMP-04', name: 'Dede Rusmana', role: 'Backend Developer', division: 'IT & Tech', room: 'it', homeX: 708, homeY: 160, seatFacing: 1, x: 708, y: 160, targetX: 708, targetY: 160, skin: '#cfa07a', hair: '#27272a', shirt: '#0e7490', pants: '#1e293b', accent: '#22d3ee', voicePitch: 0.84, voiceRate: 0.95, skills: ['FastAPI', 'REST API', 'Auth & Integrasi'], task: 'Integrasi endpoint backend & fallback offline', status: 'Reviewing', action: 'typing', progress: 60, startedAt: '08:45', result: 'Skema API terverifikasi', blocker: 'Menunggu konfirmasi server lokal', memory: ['Jangan simpan secret key di frontend.'] },
-      { id: 'EMP-05', name: 'Tamam', role: 'UI/UX Designer', division: 'Creative Studio', room: 'creative', homeX: 896, homeY: 158, seatFacing: 1, x: 896, y: 158, targetX: 896, targetY: 158, skin: '#e4b896', hair: '#1c1917', shirt: '#6d28d9', pants: '#1e293b', accent: '#c084fc', voicePitch: 1.02, voiceRate: 1.01, skills: ['UI/UX Design', 'Design System', 'Prototyping'], task: 'Pembaruan estetika tema navy-cyan-gold AMP', status: 'Working', action: 'typing', progress: 70, startedAt: '09:00', result: 'Palet konsisten', blocker: '-', memory: ['Pertahankan kontras tinggi & tata ruang rapi.'] },
-      { id: 'EMP-06', name: 'Tegar', role: 'Quality Assurance', division: 'Creative & QA', room: 'creative', homeX: 1004, homeY: 158, seatFacing: 1, x: 1004, y: 158, targetX: 1004, targetY: 158, skin: '#d69e76', hair: '#0f172a', shirt: '#7e22ce', pants: '#0f172a', accent: '#a855f7', voicePitch: 0.92, voiceRate: 0.97, skills: ['Automated Testing', 'Static Validation', 'QA Audit'], task: 'Pengujian fungsional tombol & pipeline kode', status: 'Testing', action: 'reading', progress: 68, startedAt: '09:05', result: 'Checklist uji 90% lulus', blocker: '-', memory: ['Cek error syntax sebelum menyatakan selesai.'] },
-      { id: 'EMP-07', name: 'Irfan', role: 'Database Engineer', division: 'Data & Tech', room: 'creative', homeX: 908, homeY: 256, seatFacing: -1, x: 908, y: 256, targetX: 908, targetY: 256, skin: '#dcab84', hair: '#18181b', shirt: '#9d174d', pants: '#1e293b', accent: '#f472b6', voicePitch: 0.86, voiceRate: 0.99, skills: ['PostgreSQL', 'Supabase RLS', 'Optimasi Query'], task: 'Validasi skema SQL tabel monitoring tugas', status: 'Completed', action: 'reading', progress: 100, startedAt: '08:25', result: 'Skema DDL & RLS siap pakai', blocker: '-', memory: ['Selalu aktifkan Row Level Security di Supabase.'] },
-      { id: 'EMP-08', name: 'Dede Purnama', role: 'AI Integration Engineer', division: 'AI & Automation', room: 'creative', homeX: 1054, homeY: 256, seatFacing: -1, x: 1054, y: 256, targetX: 1054, targetY: 256, skin: '#d29c74', hair: '#1c1917', glasses: true, shirt: '#be123c', pants: '#0f172a', accent: '#fb7185', voicePitch: 0.94, voiceRate: 1.03, skills: ['Gemini API', 'Ollama Local', 'Prompt Engineering'], task: 'Penyelarasan router engine Gemini / Ollama / Lokal', status: 'Working', action: 'typing', progress: 74, startedAt: '08:50', result: 'Fallback chain aktif', blocker: 'API key opsional belum diisi', memory: ['Tampilkan status koneksi secara jujur.'] },
-      { id: 'EMP-09', name: 'Yan Saputra', role: 'Security Engineer', division: 'Finance & Audit', room: 'finance', homeX: 520, homeY: 486, seatFacing: 1, x: 520, y: 486, targetX: 520, targetY: 486, skin: '#e0b08a', hair: '#111827', shirt: '#047857', pants: '#0f172a', accent: '#34d399', voicePitch: 0.82, voiceRate: 0.94, skills: ['Security Audit', 'Risk Gate', 'Credential Hygiene'], task: 'Audit keamanan kredensial & otorisasi CEO', status: 'Reviewing', action: 'reading', progress: 80, startedAt: '08:30', result: 'Tidak ada secret key hardcoded', blocker: '-', memory: ['Tindakan destruktif wajib approval CEO.'] },
-      { id: 'EMP-10', name: 'Andi', role: 'Finance Officer', division: 'Finance & Audit', room: 'finance', homeX: 668, homeY: 486, seatFacing: 1, x: 668, y: 486, targetX: 668, targetY: 486, skin: '#d5a17a', hair: '#27272a', shirt: '#065f46', pants: '#1e293b', accent: '#10b981', voicePitch: 0.90, voiceRate: 0.96, skills: ['Administrasi Biaya', 'Audit Anggaran', 'Rekonsiliasi'], task: 'Verifikasi estimasi biaya & administrasi proyek', status: 'Planning', action: 'writing', progress: 45, startedAt: '09:10', result: 'Draf anggaran disiapkan', blocker: '-', memory: ['Catat setiap estimasi biaya secara transparan.'] },
-      { id: 'EMP-11', name: 'Dadang', role: 'Data Analyst', division: 'Strategy & Analytics', room: 'strategy', homeX: 924, homeY: 486, seatFacing: 1, x: 924, y: 486, targetX: 924, targetY: 486, skin: '#daa880', hair: '#18181b', glasses: true, shirt: '#0e7490', pants: '#0f172a', accent: '#38bdf8', voicePitch: 0.85, voiceRate: 0.95, skills: ['Analisis KPI', 'Statistik Kinerja', 'Visualisasi Data'], task: 'Analisis metrik produktivitas & SLA bulanan', status: 'Working', action: 'typing', progress: 62, startedAt: '08:55', result: 'Tren SLA stabil', blocker: '-', memory: ['Gunakan data aktual, jangan estimasi tanpa dasar.'] },
-      { id: 'EMP-12', name: 'Tati', role: 'Reporting Officer', division: 'Strategy & Analytics', room: 'strategy', homeX: 1068, homeY: 486, seatFacing: 1, x: 1068, y: 486, targetX: 1068, targetY: 486, skin: '#ecc2a2', hair: '#1e1b18', hijab: '#0284c7', shirt: '#1d4ed8', pants: '#0f172a', accent: '#60a5fa', voicePitch: 1.22, voiceRate: 1.02, skills: ['Executive Reporting', 'Dokumentasi', 'QC Laporan'], task: 'Menyusun template laporan eksekutif CEO', status: 'Reviewing', action: 'writing', progress: 76, startedAt: '09:00', result: 'Format laporan terstandar', blocker: '-', memory: ['Laporkan bagian selesai maupun yang tertunda.'] },
-      { id: 'EMP-13', name: 'Zein', role: 'Project Manager', division: 'PMO & Operations', room: 'meeting', homeX: 138, homeY: 500, seatFacing: 1, x: 138, y: 500, targetX: 138, targetY: 500, skin: '#d8a37c', hair: '#1f2937', shirt: '#b45309', pants: '#1e293b', accent: '#f59e0b', voicePitch: 0.83, voiceRate: 0.96, skills: ['Perencanaan Proyek', 'Delegasi Tim', 'Tracking Progres'], task: 'Koordinasi pembagian kerja 14 AI Agent', status: 'Discussing', action: 'pointing', progress: 68, startedAt: '08:30', result: 'Sprint backlog aktif', blocker: '-', memory: ['Bagi tugas jelas sesuai spesialisasi divisi.'] },
-      { id: 'EMP-14', name: 'Iswanto', role: 'System Analyst', division: 'PMO & Architecture', room: 'meeting', homeX: 274, homeY: 500, seatFacing: -1, x: 274, y: 500, targetX: 274, targetY: 500, skin: '#e1b28e', hair: '#111827', glasses: true, shirt: '#92400e', pants: '#0f172a', accent: '#fbbf24', voicePitch: 0.89, voiceRate: 0.94, skills: ['Analisis Kebutuhan', 'Spesifikasi Sistem', 'Diagram Alur'], task: 'Memetakan arsitektur & dependensi antar modul', status: 'Planning', action: 'reading', progress: 55, startedAt: '08:42', result: 'Spesifikasi teknis 80% siap', blocker: '-', memory: ['Validasi kesesuaian output terhadap instruksi CEO.'] }
+      { id: 'EMP-01', name: 'Riska', role: 'Content Strategist', division: 'Creator Command Center', room: 'ceo', homeX: 196, homeY: 162, seatFacing: 1, x: 196, y: 162, targetX: 196, targetY: 162, skin: '#e8be9e', hair: '#1e1b18', hijab: '#d97706', shirt: '#1e3a5f', pants: '#0f172a', accent: '#facc15', voicePitch: 1.25, voiceRate: 1.0, skills: ['Manajemen Instruksi CEO', 'Koordinasi Lintas Divisi', 'Penjadwalan'], task: 'Menyiapkan ringkasan operasional SABDA ALAM OFFICIAL untuk Pak Soheh', status: 'Working', action: 'typing', progress: 65, startedAt: '08:30', result: 'Strategi konten & jadwal produksi siap', blocker: '-', memory: ['Prioritas CEO: Monitoring kualitas & ketepatan waktu.'] },
+      { id: 'EMP-02', name: 'Supriyadi', role: 'Video Producer', division: 'Video Production', room: 'it', homeX: 500, homeY: 160, seatFacing: 1, x: 500, y: 160, targetX: 500, targetY: 160, skin: '#d9a47e', hair: '#1f1c18', shirt: '#0369a1', pants: '#1e293b', accent: '#38bdf8', voicePitch: 0.88, voiceRate: 0.98, skills: ['Arsitektur Software', 'Fullstack Logic', 'Debugging'], task: 'Mengelola produksi video & pipeline render konten digital', status: 'Working', action: 'typing', progress: 58, startedAt: '08:40', result: 'Alur produksi video siap', blocker: '-', memory: ['Pastikan kode teruji sebelum rilis.'] },
+      { id: 'EMP-03', name: 'Rizky B', role: 'Video Editor', division: 'Video Production', room: 'it', homeX: 604, homeY: 160, seatFacing: 1, x: 604, y: 160, targetX: 604, targetY: 160, skin: '#e1b18c', hair: '#111827', glasses: true, shirt: '#0284c7', pants: '#0f172a', accent: '#0ea5e9', voicePitch: 0.96, voiceRate: 1.04, skills: ['HTML5/CSS3', 'JavaScript ES6+', 'UI Canvas 2D'], task: 'Finalisasi editing visual, pacing, dan rasio 9:16', status: 'Testing', action: 'testing', progress: 72, startedAt: '08:35', result: 'Preset editing vertikal siap', blocker: '-', memory: ['Jaga kompatibilitas Windows 10 Chrome.'] },
+      { id: 'EMP-04', name: 'Dede Rusmana', role: 'Publishing Manager', division: 'Digital Publishing', room: 'it', homeX: 708, homeY: 160, seatFacing: 1, x: 708, y: 160, targetX: 708, targetY: 160, skin: '#cfa07a', hair: '#27272a', shirt: '#0e7490', pants: '#1e293b', accent: '#22d3ee', voicePitch: 0.84, voiceRate: 0.95, skills: ['FastAPI', 'REST API', 'Auth & Integrasi'], task: 'Menjadwalkan distribusi konten ke seluruh kanal digital', status: 'Reviewing', action: 'typing', progress: 60, startedAt: '08:45', result: 'Kalender publikasi terverifikasi', blocker: 'Menunggu konfirmasi server lokal', memory: ['Jangan simpan secret key di frontend.'] },
+      { id: 'EMP-05', name: 'Tamam', role: 'Creative Director', division: 'Digital Content Studio', room: 'creative', homeX: 896, homeY: 158, seatFacing: 1, x: 896, y: 158, targetX: 896, targetY: 158, skin: '#e4b896', hair: '#1c1917', shirt: '#6d28d9', pants: '#1e293b', accent: '#c084fc', voicePitch: 1.02, voiceRate: 1.01, skills: ['UI/UX Design', 'Design System', 'Prototyping'], task: 'Mengarahkan identitas visual studio hitam-charcoal-gold SABDA ALAM OFFICIAL', status: 'Working', action: 'typing', progress: 70, startedAt: '09:00', result: 'Arahan visual konsisten', blocker: '-', memory: ['Pertahankan kontras tinggi & tata ruang rapi.'] },
+      { id: 'EMP-06', name: 'Tegar', role: 'Quality Control Agent', division: 'Digital Content Studio', room: 'creative', homeX: 1004, homeY: 158, seatFacing: 1, x: 1004, y: 158, targetX: 1004, targetY: 158, skin: '#d69e76', hair: '#0f172a', shirt: '#7e22ce', pants: '#0f172a', accent: '#a855f7', voicePitch: 0.92, voiceRate: 0.97, skills: ['Automated Testing', 'Static Validation', 'QA Audit'], task: 'Inspeksi kualitas video, naskah, audio, dan validasi teknis', status: 'Testing', action: 'reading', progress: 68, startedAt: '09:05', result: 'Checklist QC 90% lulus', blocker: '-', memory: ['Cek error syntax sebelum menyatakan selesai.'] },
+      { id: 'EMP-07', name: 'Irfan', role: 'Content Researcher', division: 'Content Research', room: 'creative', homeX: 908, homeY: 256, seatFacing: -1, x: 908, y: 256, targetX: 908, targetY: 256, skin: '#dcab84', hair: '#18181b', shirt: '#9d174d', pants: '#1e293b', accent: '#f472b6', voicePitch: 0.86, voiceRate: 0.99, skills: ['PostgreSQL', 'Supabase RLS', 'Optimasi Query'], task: 'Riset tren topik, referensi cerita, dan kata kunci potensial', status: 'Completed', action: 'reading', progress: 100, startedAt: '08:25', result: 'Bank ide konten tersimpan', blocker: '-', memory: ['Selalu aktifkan Row Level Security di Supabase.'] },
+      { id: 'EMP-08', name: 'Dede Purnama', role: 'Script Writer', division: 'AI Content Production', room: 'creative', homeX: 1054, homeY: 256, seatFacing: -1, x: 1054, y: 256, targetX: 1054, targetY: 256, skin: '#d29c74', hair: '#1c1917', glasses: true, shirt: '#be123c', pants: '#0f172a', accent: '#fb7185', voicePitch: 0.94, voiceRate: 1.03, skills: ['Gemini API', 'Ollama Local', 'Prompt Engineering'], task: 'Menyusun naskah narasi, hook pembuka, dan storyboard adegan', status: 'Working', action: 'typing', progress: 74, startedAt: '08:50', result: 'Draft naskah siap direview', blocker: 'API key opsional belum diisi', memory: ['Tampilkan status koneksi secara jujur.'] },
+      { id: 'EMP-09', name: 'Yan Saputra', role: 'SEO Specialist', division: 'Monetization & Finance', room: 'finance', homeX: 520, homeY: 486, seatFacing: 1, x: 520, y: 486, targetX: 520, targetY: 486, skin: '#e0b08a', hair: '#111827', shirt: '#047857', pants: '#0f172a', accent: '#34d399', voicePitch: 0.82, voiceRate: 0.94, skills: ['Security Audit', 'Risk Gate', 'Credential Hygiene'], task: 'Optimasi judul, deskripsi, tag, dan kepatuhan kebijakan platform', status: 'Reviewing', action: 'reading', progress: 80, startedAt: '08:30', result: 'Metadata SEO & keamanan siap', blocker: '-', memory: ['Tindakan destruktif wajib approval CEO.'] },
+      { id: 'EMP-10', name: 'Andi', role: 'Monetization Analyst', division: 'Monetization & Finance', room: 'finance', homeX: 668, homeY: 486, seatFacing: 1, x: 668, y: 486, targetX: 668, targetY: 486, skin: '#d5a17a', hair: '#27272a', shirt: '#065f46', pants: '#1e293b', accent: '#10b981', voicePitch: 0.90, voiceRate: 0.96, skills: ['Administrasi Biaya', 'Audit Anggaran', 'Rekonsiliasi'], task: 'Analisis estimasi monetisasi, RPM, dan biaya produksi konten', status: 'Planning', action: 'writing', progress: 45, startedAt: '09:10', result: 'Laporan monetisasi disiapkan', blocker: '-', memory: ['Catat setiap estimasi biaya secara transparan.'] },
+      { id: 'EMP-11', name: 'Dadang', role: 'Audience Analyst', division: 'Creator Analytics', room: 'strategy', homeX: 924, homeY: 486, seatFacing: 1, x: 924, y: 486, targetX: 924, targetY: 486, skin: '#daa880', hair: '#18181b', glasses: true, shirt: '#0e7490', pants: '#0f172a', accent: '#38bdf8', voicePitch: 0.85, voiceRate: 0.95, skills: ['Analisis KPI', 'Statistik Kinerja', 'Visualisasi Data'], task: 'Analisis retensi penonton, watch time, dan performa konten', status: 'Working', action: 'typing', progress: 62, startedAt: '08:55', result: 'Tren audiens stabil', blocker: '-', memory: ['Gunakan data aktual, jangan estimasi tanpa dasar.'] },
+      { id: 'EMP-12', name: 'Tati', role: 'Social Media Manager', division: 'Creator Analytics', room: 'strategy', homeX: 1068, homeY: 486, seatFacing: 1, x: 1068, y: 486, targetX: 1068, targetY: 486, skin: '#ecc2a2', hair: '#1e1b18', hijab: '#0284c7', shirt: '#1d4ed8', pants: '#0f172a', accent: '#60a5fa', voicePitch: 1.22, voiceRate: 1.02, skills: ['Executive Reporting', 'Dokumentasi', 'QC Laporan'], task: 'Mengelola performa kanal media sosial & laporan eksekutif', status: 'Reviewing', action: 'writing', progress: 76, startedAt: '09:00', result: 'Format laporan kreator terstandar', blocker: '-', memory: ['Laporkan bagian selesai maupun yang tertunda.'] },
+      { id: 'EMP-13', name: 'Zein', role: 'Engagement Manager', division: 'Content Planning', room: 'meeting', homeX: 138, homeY: 500, seatFacing: 1, x: 138, y: 500, targetX: 138, targetY: 500, skin: '#d8a37c', hair: '#1f2937', shirt: '#b45309', pants: '#1e293b', accent: '#f59e0b', voicePitch: 0.83, voiceRate: 0.96, skills: ['Perencanaan Proyek', 'Delegasi Tim', 'Tracking Progres'], task: 'Koordinasi respon audiens dan pembagian tugas 14 AI Creator Agent', status: 'Discussing', action: 'pointing', progress: 68, startedAt: '08:30', result: 'Rencana engagement aktif', blocker: '-', memory: ['Bagi tugas jelas sesuai spesialisasi divisi.'] },
+      { id: 'EMP-14', name: 'Iswanto', role: 'Graphic Designer', division: 'Content Planning', room: 'meeting', homeX: 274, homeY: 500, seatFacing: -1, x: 274, y: 500, targetX: 274, targetY: 500, skin: '#e1b28e', hair: '#111827', glasses: true, shirt: '#92400e', pants: '#0f172a', accent: '#fbbf24', voicePitch: 0.89, voiceRate: 0.94, skills: ['Analisis Kebutuhan', 'Spesifikasi Sistem', 'Diagram Alur'], task: 'Merancang thumbnail, poster, dan aset grafis pendukung', status: 'Planning', action: 'reading', progress: 55, startedAt: '08:42', result: 'Template thumbnail 80% siap', blocker: '-', memory: ['Validasi kesesuaian output terhadap instruksi CEO.'] }
     ];
 
     // Pre-populate follow employee select
@@ -2067,7 +2067,7 @@
         c.fillStyle = '#020617'; c.strokeStyle = '#f59e0b'; c.lineWidth = 1.5;
         roundRectPath(c, r.x + 110, r.y + 36, 150, 48, 4); c.fill(); c.stroke();
         c.fillStyle = '#f59e0b'; c.font = 'bold 8px Segoe UI';
-        c.fillText('AMP COMMAND MONITOR', r.x + 128, r.y + 49);
+        c.fillText('SABDA ALAM STUDIO', r.x + 128, r.y + 49);
         c.fillStyle = '#34d399'; c.font = '7.5px Consolas';
         c.fillText(`AGENTS: 14 AKTIF | MODE: ${engineStatus.gemini.status === 'CONNECTED' ? 'GEMINI' : 'AUTO'}`, r.x + 119, r.y + 62);
         for (let b = 0; b < 8; b++) {
@@ -2851,12 +2851,12 @@
     }
 
     function slugify(s) {
-      return (s || 'proyek_amp').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'proyek_amp';
+      return (s || 'sabda_alam_project').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'sabda_alam_project';
     }
 
     function buildSmartLocalFiles(cmd, outputType) {
       const slug = slugify(cmd);
-      const title = cmd.replace(/buatkan|buat|tolong|mohon/gi, '').trim() || 'Aplikasi PT Ardina Mulya Perkasa';
+      const title = cmd.replace(/buatkan|buat|tolong|mohon/gi, '').trim() || 'Proyek SABDA ALAM OFFICIAL';
       const capTitle = title.charAt(0).toUpperCase() + title.slice(1);
       const isMonitoring = /monitor|karyawan|absensi|pegawai|hr|kpi|sla|dashboard/i.test(cmd);
       const tableName = isMonitoring ? `amp_${slug.slice(0, 20)}` : `amp_records_${slug.slice(0, 14)}`;
@@ -2865,7 +2865,7 @@
         name: 'schema.sql',
         lang: 'sql',
         content: `-- ================================================================
--- PT ARDINA MULYA PERKASA — Skema Database Supabase (PostgreSQL)
+-- SABDA ALAM OFFICIAL — Skema Database Supabase (PostgreSQL)
 -- Proyek: ${capTitle}
 -- Dibuat oleh: Irfan (Database Engineer)
 -- ================================================================
@@ -2892,7 +2892,7 @@ CREATE POLICY "amp_read_authenticated"
   ON public.${tableName} FOR SELECT
   USING (auth.role() = 'authenticated' OR auth.role() = 'anon');
 
--- Contoh seed data awal PT AMP
+-- Contoh seed data awal SABDA ALAM OFFICIAL
 INSERT INTO public.${tableName} (nama_karyawan, divisi, status, progres, catatan)
 VALUES
   ('Riska', 'Executive', 'Aktif', 85, 'Koordinasi laporan CEO'),
@@ -2904,7 +2904,7 @@ ON CONFLICT DO NOTHING;`
       const cssFile = {
         name: 'styles.css',
         lang: 'css',
-        content: `:root { --bg: #070e1a; --card: #111b2e; --border: #25344f; --cyan: #38bdf8; --green: #10b981; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
+        content: `:root { --bg: #070e1a; --card: #111b2e; --border: #25344f; --cyan: #f59e0b; --green: #10b981; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
 body { background: var(--bg); color: var(--text); padding: 20px; }
 header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
@@ -2918,7 +2918,7 @@ h1 { font-size: 18px; color: var(--cyan); }
 form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 input, select, button { padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: #0a1222; color: var(--text); font-size: 12px; }
 button { background: #0284c7; border-color: var(--cyan); cursor: pointer; font-weight: 700; }
-button:hover { background: #0369a1; }
+button:hover { background: #92400e; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); }
 th { color: var(--cyan); }
@@ -2973,14 +2973,14 @@ render();`
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(capTitle)} — PT Ardina Mulya Perkasa</title>
+  <title>${escapeHtml(capTitle)} — SABDA ALAM OFFICIAL</title>
   <style>${cssFile.content}</style>
 </head>
 <body>
   <header>
     <div>
       <h1>${escapeHtml(capTitle)}</h1>
-      <div class="sub">PT Ardina Mulya Perkasa • Dibuat otomatis oleh AI Virtual Company Office V11 Master</div>
+      <div class="sub">SABDA ALAM OFFICIAL • AI-POWERED DIGITAL CREATOR COMMAND CENTER</div>
     </div>
     <input id="search" type="text" placeholder="Cari data..." style="max-width:220px;" />
   </header>
@@ -3014,7 +3014,7 @@ render();`
         name: 'main.py',
         lang: 'python',
         content: `"""
-PT Ardina Mulya Perkasa — FastAPI Backend
+SABDA ALAM OFFICIAL — FastAPI Backend
 Proyek: ${capTitle}
 Dibuat oleh: Dede Rusmana (Backend Developer)
 Catatan: Simpan SUPABASE_URL & GEMINI_API_KEY di file .env (jangan di frontend).
@@ -3106,7 +3106,7 @@ export default function MonitoringApp() {
         name: 'config.json',
         lang: 'json',
         content: JSON.stringify({
-          company: 'PT Ardina Mulya Perkasa',
+          company: 'SABDA ALAM OFFICIAL',
           ceo: 'M. SOHEH',
           project: capTitle,
           version: 'V11-MASTER',
@@ -3120,7 +3120,7 @@ export default function MonitoringApp() {
         name: 'README.md',
         lang: 'markdown',
         content: `# ${capTitle}
-**PT Ardina Mulya Perkasa** — Dihasilkan oleh AI Virtual Company Office V11 Master
+**SABDA ALAM OFFICIAL** — AI-POWERED DIGITAL CREATOR COMMAND CENTER
 
 ## Ringkasan Proyek
 - **Instruksi Awal CEO:** ${cmd}
@@ -3211,7 +3211,7 @@ export default function MonitoringApp() {
         try {
           const model = cfg.geminiModel || 'gemini-2.5-flash';
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-          const prompt = `Anda adalah tim engineer PT Ardina Mulya Perkasa. Buat kode lengkap & siap pakai dalam Bahasa Indonesia untuk instruksi CEO: "${cmd}". Format utama: ${outputType}. Kembalikan langsung kode tanpa penjelasan panjang.`;
+          const prompt = `Anda adalah tim kreator dan engineer digital SABDA ALAM OFFICIAL. Buat kode lengkap & siap pakai dalam Bahasa Indonesia untuk instruksi CEO: "${cmd}". Format utama: ${outputType}. Kembalikan langsung kode tanpa penjelasan panjang.`;
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -3463,7 +3463,7 @@ export default function MonitoringApp() {
 
     function downloadAllFilesBundle() {
       if (!generatedFiles.length) { showToast('Belum ada proyek untuk diunduh.', 'warn'); return; }
-      const bundle = { company: 'PT Ardina Mulya Perkasa', command: lastCommand, exported_at: new Date().toISOString(), files: generatedFiles };
+      const bundle = { company: 'SABDA ALAM OFFICIAL', command: lastCommand, exported_at: new Date().toISOString(), files: generatedFiles };
       const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -3576,11 +3576,11 @@ export default function MonitoringApp() {
 
     function exportReportsHtml() {
       const hist = lsGet('amp_cmd_history', []);
-      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan CEO PT Ardina Mulya Perkasa</title><style>body{font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a}h1{color:#0284c7}.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:12px}</style></head><body><h1>Laporan Eksekutif CEO — PT Ardina Mulya Perkasa</h1><p>CEO: <strong>M. SOHEH</strong> | Diekspor: ${new Date().toLocaleString('id-ID')}</p>${hist.map(h => `<div class="card"><h3>${escapeHtml(h.project || h.cmd)}</h3><p><strong>Waktu:</strong> ${escapeHtml(h.time)} | <strong>Status:</strong> ${escapeHtml(h.finalStatus || 'SELESAI')}</p><p><strong>Instruksi:</strong> ${escapeHtml(h.command || h.cmd)}</p><p><strong>File:</strong> ${(h.files || []).join(', ')}</p><p><strong>Uji:</strong> ${h.testPassed || 0}/${h.testTotal || 0} lulus</p></div>`).join('')}</body></html>`;
+      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Creator Performance Report — SABDA ALAM OFFICIAL</title><style>body{font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a}h1{color:#0284c7}.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:12px}</style></head><body><h1>Creator Performance Report — SABDA ALAM OFFICIAL</h1><p>CEO: <strong>M. SOHEH</strong> | Diekspor: ${new Date().toLocaleString('id-ID')}</p>${hist.map(h => `<div class="card"><h3>${escapeHtml(h.project || h.cmd)}</h3><p><strong>Waktu:</strong> ${escapeHtml(h.time)} | <strong>Status:</strong> ${escapeHtml(h.finalStatus || 'SELESAI')}</p><p><strong>Instruksi:</strong> ${escapeHtml(h.command || h.cmd)}</p><p><strong>File:</strong> ${(h.files || []).join(', ')}</p><p><strong>Uji:</strong> ${h.testPassed || 0}/${h.testTotal || 0} lulus</p></div>`).join('')}</body></html>`;
       const blob = new Blob([html], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'laporan_ceo_pt_amp.html';
+      a.download = 'laporan_creator_sabda_alam_official.html';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       showToast('Laporan CEO diekspor ke HTML.', 'ok');
@@ -3591,7 +3591,7 @@ export default function MonitoringApp() {
       const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'audit_log_pt_amp.json';
+      a.download = 'audit_log_sabda_alam_official.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       showToast('Audit log diekspor ke JSON.', 'ok');
@@ -3779,7 +3779,7 @@ export default function MonitoringApp() {
     // =========================================================================
     let currentStoryboard = null;
     let renderedVideoBlobUrl = null;
-    let renderedVideoFilename = 'amp_video.webm';
+    let renderedVideoFilename = 'sabda_alam_video.webm';
     let isRenderingVideo = false;
 
     function parseRequestedDuration(cmd) {
@@ -3794,7 +3794,7 @@ export default function MonitoringApp() {
       const isYusuf = /yusuf/i.test(cmd);
       const title = isYusuf
         ? 'Kisah Nabi Yusuf AS — Buah Kesabaran'
-        : cmd.replace(/buatkan|buat|konten|video|durasi|\d+\s*(detik|dtk)/gi, '').trim().slice(0, 48) || 'Konten Video PT AMP';
+        : cmd.replace(/buatkan|buat|konten|video|durasi|\d+\s*(detik|dtk)/gi, '').trim().slice(0, 48) || 'Konten Video SABDA ALAM OFFICIAL';
 
       const scenes = isYusuf ? [
         { heading: 'Adengan 1 • Mimpi Mulia', subtitle: 'Sejak kecil, Nabi Yusuf AS dikaruniai mimpi sebelas bintang, matahari, dan bulan yang bersujud.', mood: 'night' },
@@ -3809,9 +3809,9 @@ export default function MonitoringApp() {
         { heading: 'Penutup', subtitle: 'Semoga bermanfaat dan membawa keberkahan bagi kita semua.', mood: 'gold' }
       ] : [
         { heading: 'Opening', subtitle: title, mood: 'tech' },
-        { heading: 'Poin Utama', subtitle: 'Solusi terstruktur, cepat, dan terukur dari tim PT Ardina Mulya Perkasa.', mood: 'dawn' },
+        { heading: 'Poin Utama', subtitle: 'Produksi konten digital kreatif dan terukur dari tim SABDA ALAM OFFICIAL.', mood: 'dawn' },
         { heading: 'Eksekusi', subtitle: 'Dukungan penuh AI Agent untuk monitoring, kualitas, dan laporan real-time.', mood: 'tech' },
-        { heading: 'Call to Action', subtitle: 'Siap melangkah lebih maju bersama PT Ardina Mulya Perkasa.', mood: 'gold' }
+        { heading: 'Call to Action', subtitle: 'Ikuti terus karya digital terbaru dari SABDA ALAM OFFICIAL.', mood: 'gold' }
       ];
 
       const perScene = Number((duration / scenes.length).toFixed(1));
@@ -4043,7 +4043,7 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
       c.fillStyle = 'rgba(2, 6, 23, 0.65)';
       roundRectPath(c, W / 2 - 190, 62, 380, 44, 22); c.fill();
       c.fillStyle = '#fbbf24'; c.font = 'bold 20px Segoe UI'; c.textAlign = 'center';
-      c.fillText('PT ARDINA MULYA PERKASA', W / 2, 91);
+      c.fillText('SABDA ALAM OFFICIAL', W / 2, 91);
 
       c.fillStyle = '#f8fafc'; c.font = 'bold 34px Segoe UI';
       wrapCanvasText(c, sb.title, W - 100).forEach((ln, idx) => c.fillText(ln, W / 2, 165 + idx * 42));
@@ -4226,7 +4226,7 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
       const blob = new Blob(chunks, { type: mimeType });
       if (renderedVideoBlobUrl) URL.revokeObjectURL(renderedVideoBlobUrl);
       renderedVideoBlobUrl = URL.createObjectURL(blob);
-      renderedVideoFilename = `amp_video_${slugify(currentStoryboard.title)}.webm`;
+      renderedVideoFilename = `sabda_alam_video_${slugify(currentStoryboard.title)}.webm`;
 
       const player = document.getElementById('videoOutputPlayer');
       player.src = renderedVideoBlobUrl;
@@ -4269,8 +4269,8 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
     renderExecHistory();
     renderAuditLog();
     updateSecurityCounters();
-    addLog('Sistem V11 Master', 'Kantor virtual 2D aktif dengan 14 AI Agent beranatomi manusia lengkap di 6 ruangan berpartisi. Gunakan kamera, picu diskusi spontan, atau jalankan perintah di Tab 2.', 'ok');
-    addAuditLog('SYSTEM_INIT', 'AI Virtual Company Office V11 Master siap melayani CEO M. SOHEH.', 'ok');
+    addLog('SABDA ALAM OFFICIAL', 'Virtual Creator Office 2D aktif dengan 14 AI Creator Agent di 6 ruangan studio. Gunakan kamera, picu diskusi spontan, atau jalankan produksi konten di Tab 2.', 'ok');
+    addAuditLog('SYSTEM_INIT', 'SABDA ALAM OFFICIAL Creator Command Center siap melayani M. SOHEH.', 'ok');
 
     // =========================================================================
     // MASTER SYSTEM UPGRADE: 3D VIRTUAL OFFICE, NAVMESH A*, MOVEMENT ENGINE,
@@ -4315,12 +4315,12 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
       const WORLD_W = 36;
       const WORLD_D = 22;
       const ROOMS_3D = [
-        { id: 'ceo',      name: 'RUANG CEO / COMMAND', x: 1,  z: 1,  w: 11, d: 8.5, doorX: 6.5,  doorZ: 9.5,  accent: 0xf59e0b, floor: 0x262018 },
-        { id: 'it',       name: 'IT & TECH LAB',       x: 12.5, z: 1, w: 11, d: 8.5, doorX: 18,   doorZ: 9.5,  accent: 0x38bdf8, floor: 0x101c2d },
-        { id: 'creative', name: 'CREATIVE STUDIO',     x: 24, z: 1,  w: 11, d: 8.5, doorX: 29.5, doorZ: 9.5,  accent: 0xa855f7, floor: 0x1e1730 },
-        { id: 'meeting',  name: 'RUANG RAPAT',         x: 1,  z: 12.5, w: 11, d: 8.5, doorX: 6.5, doorZ: 12.5, accent: 0x0ea5e9, floor: 0x132032 },
-        { id: 'finance',  name: 'FINANCE & AUDIT',     x: 12.5, z: 12.5, w: 11, d: 8.5, doorX: 18, doorZ: 12.5, accent: 0x10b981, floor: 0x112520 },
-        { id: 'strategy', name: 'STRATEGY & ANALYTICS',x: 24, z: 12.5, w: 11, d: 8.5, doorX: 29.5, doorZ: 12.5, accent: 0x06b6d4, floor: 0x11222b }
+        { id: 'ceo',      name: 'CREATOR COMMAND', x: 1,  z: 1,  w: 11, d: 8.5, doorX: 6.5,  doorZ: 9.5,  accent: 0xf59e0b, floor: 0x262018 },
+        { id: 'it',       name: 'VIDEO PRODUCTION',       x: 12.5, z: 1, w: 11, d: 8.5, doorX: 18,   doorZ: 9.5,  accent: 0x38bdf8, floor: 0x101c2d },
+        { id: 'creative', name: 'DIGITAL STUDIO',     x: 24, z: 1,  w: 11, d: 8.5, doorX: 29.5, doorZ: 9.5,  accent: 0xa855f7, floor: 0x1e1730 },
+        { id: 'meeting',  name: 'CONTENT PLANNING',         x: 1,  z: 12.5, w: 11, d: 8.5, doorX: 6.5, doorZ: 12.5, accent: 0x0ea5e9, floor: 0x132032 },
+        { id: 'finance',  name: 'MONETIZATION',     x: 12.5, z: 12.5, w: 11, d: 8.5, doorX: 18, doorZ: 12.5, accent: 0x10b981, floor: 0x112520 },
+        { id: 'strategy', name: 'CREATOR ANALYTICS',x: 24, z: 12.5, w: 11, d: 8.5, doorX: 29.5, doorZ: 12.5, accent: 0x06b6d4, floor: 0x11222b }
       ];
 
       // Individual workstation layout for all 14 existing agents (real meters, guaranteed no overlap)
@@ -4593,7 +4593,7 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
         g.add(cab);
 
         // 3. Monitor(s) sitting cleanly on desktop at y=0.76
-        const isDual = ['IT & Tech', 'Creative Studio', 'Strategy & Analytics'].includes(emp.division);
+        const isDual = ['Video Production', 'Digital Publishing', 'Digital Content Studio', 'Creator Analytics'].includes(emp.division);
         const offsets = isDual ? [-0.26, 0.26] : [0];
         offsets.forEach(ox => {
           const base = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.015, 0.14), darkMat);
@@ -5478,7 +5478,7 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
         { id: 'orch',   label: 'MASTER ORCHESTRATOR',  x: 168, y: 165, w: 136, h: 52, agent: 'Riska (EMP-01)',  dep: 'admin' },
         { id: 'anal',   label: 'TASK ANALYSIS',        x: 332, y: 80,  w: 125, h: 50, agent: 'Iswanto (EMP-14)',dep: 'orch' },
         { id: 'dist',   label: 'TASK DISTRIBUTION',    x: 332, y: 245, w: 125, h: 50, agent: 'Zein (EMP-13)',   dep: 'orch' },
-        { id: 'spec',   label: 'SPECIALIST AGENTS',    x: 492, y: 165, w: 130, h: 52, agent: 'Tim Divisi',      dep: 'anal, dist' },
+        { id: 'spec',   label: 'CREATOR AGENTS',    x: 492, y: 165, w: 130, h: 52, agent: 'Tim Kreator',      dep: 'anal, dist' },
         { id: 'exec',   label: 'EXECUTION',            x: 650, y: 80,  w: 120, h: 50, agent: 'Supriyadi / Rizky', dep: 'spec' },
         { id: 'verif',  label: 'SUB-AGENT VERIFY',     x: 650, y: 245, w: 128, h: 50, agent: 'AI QC Agent',     dep: 'exec' },
         { id: 'qc',     label: 'QUALITY CHECK',        x: 810, y: 165, w: 125, h: 52, agent: 'Tegar (EMP-06)',  dep: 'verif' },
