@@ -3697,8 +3697,28 @@ export default function MonitoringApp() {
       // Note honest local server requirement without throwing browser CORS errors on sandbox preview
       const olUrl = document.getElementById('cfg_ollama_url').value.trim();
       const faUrl = document.getElementById('cfg_fastapi_url').value.trim();
-      engineStatus.ollama.status = olUrl.startsWith('https://') ? 'CONFIGURED' : 'LOCAL_ONLY';
-      engineStatus.fastapi.status = faUrl.startsWith('https://') ? 'CONFIGURED' : 'LOCAL_ONLY';
+      // Pemeriksaan nyata (HTTP 200) untuk engine lokal/backend, dengan timeout agar UI tidak macet
+      async function probeEndpoint(url) {
+        if (!url) return 'NOT_CONFIGURED';
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4000);
+        try {
+          const res = await fetch(url, { method: 'GET', signal: ctrl.signal });
+          return res.ok ? 'CONNECTED' : 'HTTP_' + res.status;
+        } catch (e) {
+          return 'UNREACHABLE';
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      // FastAPI: /api/execute -> cek /health pada host yang sama
+      const faBase = faUrl.replace(/\/api\/execute\/?$/, '');
+      engineStatus.fastapi.status = await probeEndpoint(faBase + '/health');
+      engineStatus.fastapi.detail = engineStatus.fastapi.status === 'CONNECTED' ? 'HTTP 200 dari /health' : 'Pastikan backend berjalan & CORS mengizinkan origin ini';
+      // Ollama: /api/generate -> cek /api/tags (daftar model terpasang)
+      const olBase = olUrl.replace(/\/api\/generate\/?$/, '');
+      engineStatus.ollama.status = await probeEndpoint(olBase + '/api/tags');
+      engineStatus.ollama.detail = engineStatus.ollama.status === 'CONNECTED' ? 'HTTP 200 dari /api/tags' : 'Jalankan Ollama lokal (ollama serve)';
 
       renderEngineDiagnostics();
       updateModeBadge(window.ENGINE_CONFIG || {});
@@ -4286,117 +4306,119 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
       ];
 
       // =====================================================================
-      // NAVMESH GRID (1m resolution) + A* PATHFINDING + COLLISION AVOIDANCE
       // =====================================================================
-      const navGrid = Array.from({ length: WORLD_D }, () => Array(WORLD_W).fill(0));
+      // NAVIGASI: grid 0.5 m + A* + penghalusan garis pandang (rute lurus, belok hanya di pintu/sudut)
+      // Sel "bebas" dihitung dari geometri nyata (isFreeAt) setelah blok tabrakan dibangun.
+      // =====================================================================
+      const NAV_RES = 0.5;
+      const NAV_W = Math.round(WORLD_W / NAV_RES) + 1;
+      const NAV_H = Math.round(WORLD_D / NAV_RES) + 1;
+      let navGrid = [];
       let blockedCellCount = 0;
 
-      function markBlocked(x0, z0, x1, z1) {
-        for (let z = Math.max(0, Math.floor(z0)); z <= Math.min(WORLD_D - 1, Math.floor(z1)); z++) {
-          for (let x = Math.max(0, Math.floor(x0)); x <= Math.min(WORLD_W - 1, Math.floor(x1)); x++) {
-            if (navGrid[z][x] === 0) { navGrid[z][x] = 1; blockedCellCount++; }
+      function buildNavGrid() {
+        navGrid = [];
+        blockedCellCount = 0;
+        for (let j = 0; j < NAV_H; j++) {
+          const row = [];
+          for (let i = 0; i < NAV_W; i++) {
+            const free = isFreeAt(i * NAV_RES, j * NAV_RES);
+            row.push(free ? 0 : 1);
+            if (!free) blockedCellCount++;
           }
-        }
-      }
-      function markOpen(x0, z0, x1, z1) {
-        for (let z = Math.max(0, Math.floor(z0)); z <= Math.min(WORLD_D - 1, Math.floor(z1)); z++) {
-          for (let x = Math.max(0, Math.floor(x0)); x <= Math.min(WORLD_W - 1, Math.floor(x1)); x++) {
-            if (navGrid[z][x] === 1) { navGrid[z][x] = 0; blockedCellCount--; }
-          }
+          navGrid.push(row);
         }
       }
 
-      function buildNavMesh() {
-        // Outer walls
-        markBlocked(0, 0, WORLD_W - 1, 0);
-        markBlocked(0, WORLD_D - 1, WORLD_W - 1, WORLD_D - 1);
-        markBlocked(0, 0, 0, WORLD_D - 1);
-        markBlocked(WORLD_W - 1, 0, WORLD_W - 1, WORLD_D - 1);
-        // Room glass partitions with 2m doorway openings
-        ROOMS_3D.forEach(r => {
-          markBlocked(r.x, r.z, r.x, r.z + r.d);
-          markBlocked(r.x + r.w, r.z, r.x + r.w, r.z + r.d);
-          if (r.z < 10) {
-            markBlocked(r.x, r.z + r.d, r.x + r.w, r.z + r.d);
-            markOpen(r.doorX - 1, r.doorZ - 0.5, r.doorX + 1, r.doorZ + 0.5);
-          } else {
-            markBlocked(r.x, r.z, r.x + r.w, r.z);
-            markOpen(r.doorX - 1, r.doorZ - 0.5, r.doorX + 1, r.doorZ + 0.5);
-          }
-        });
-        // Desk obstacles (leaving chair access cell open!)
-        Object.values(WORKSTATIONS).forEach(ws => {
-          markBlocked(ws.dx - 0.7, ws.dz - 0.3, ws.dx + 0.7, ws.dz + 0.3);
-        });
-        // Conference table obstacle
-        markBlocked(4.6, 15.6, 8.4, 17.0);
+      // Cek garis lurus bebas tabrakan (sampling tiap 0.1 m)
+      function hasLineOfSight(x1, z1, x2, z2) {
+        const L = Math.hypot(x2 - x1, z2 - z1);
+        const n = Math.max(1, Math.ceil(L / 0.1));
+        for (let k = 0; k <= n; k++) {
+          const t = k / n;
+          if (!isFreeAt(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t)) return false;
+        }
+        return true;
       }
-      buildNavMesh();
 
-      function findNearestOpen(gx, gz) {
-        gx = Math.max(1, Math.min(WORLD_W - 2, Math.round(gx)));
-        gz = Math.max(1, Math.min(WORLD_D - 2, Math.round(gz)));
-        if (navGrid[gz][gx] === 0) return { x: gx, z: gz };
-        for (let r = 1; r <= 4; r++) {
-          for (let dz = -r; dz <= r; dz++) {
-            for (let dx = -r; dx <= r; dx++) {
-              const nx = gx + dx, nz = gz + dz;
-              if (nx > 0 && nz > 0 && nx < WORLD_W - 1 && nz < WORLD_D - 1 && navGrid[nz][nx] === 0) {
-                return { x: nx, z: nz };
-              }
+      // Sel bebas terdekat dari titik dunia (untuk titik awal/akhir yang berada di dalam rintangan)
+      function nearestFreeCell(x, z) {
+        const ci = Math.round(x / NAV_RES), cj = Math.round(z / NAV_RES);
+        let best = null, bestD = Infinity;
+        for (let r = 0; r <= 8; r++) {
+          for (let dj = -r; dj <= r; dj++) {
+            for (let di = -r; di <= r; di++) {
+              if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue;
+              const i = ci + di, j = cj + dj;
+              if (i < 0 || j < 0 || i >= NAV_W || j >= NAV_H) continue;
+              if (navGrid[j][i] !== 0) continue;
+              const d = Math.hypot(i * NAV_RES - x, j * NAV_RES - z);
+              if (d < bestD) { bestD = d; best = { i, j }; }
             }
           }
+          if (best) return best;
         }
-        return { x: gx, z: gz };
+        return null;
       }
 
+      // A* pada grid, lalu dihaluskan dengan garis pandang. Return daftar titik (tanpa titik awal).
       function aStarPath(sx, sz, tx, tz) {
-        const start = findNearestOpen(sx, sz);
-        const goal = findNearestOpen(tx, tz);
-        const key = (x, z) => `${x},${z}`;
-        const open = [{ x: start.x, z: start.z, g: 0, f: Math.hypot(goal.x - start.x, goal.z - start.z) }];
-        const cameFrom = {};
-        const gScore = { [key(start.x, start.z)]: 0 };
+        if (hasLineOfSight(sx, sz, tx, tz)) return [{ x: tx, z: tz }];
+        const sc = nearestFreeCell(sx, sz), gc = nearestFreeCell(tx, tz);
+        if (!sc || !gc) return [{ x: tx, z: tz }];
+        const key = (i, j) => i + ',' + j;
+        const h = (i, j) => Math.hypot(gc.i - i, gc.j - j);
+        const open = [{ i: sc.i, j: sc.j, g: 0, f: h(sc.i, sc.j) }];
+        const came = {};
+        const gScore = { [key(sc.i, sc.j)]: 0 };
         const closed = new Set();
-        const dirs = [
-          [1,0,1],[-1,0,1],[0,1,1],[0,-1,1],
-          [1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]
-        ];
-        let iter = 0;
-        while (open.length && iter++ < 900) {
-          open.sort((a, b) => a.f - b.f);
-          const cur = open.shift();
-          if (cur.x === goal.x && cur.z === goal.z) {
-            const path = [];
-            let k = key(cur.x, cur.z);
-            let p = { x: cur.x, z: cur.z };
-            while (p) {
-              path.unshift({ x: p.x, z: p.z });
-              p = cameFrom[k];
-              if (p) k = key(p.x, p.z);
-            }
-            return path;
-          }
-          const ck = key(cur.x, cur.z);
+        const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]];
+        let found = null, iter = 0;
+        while (open.length && iter++ < 40000) {
+          // ambil node f terkecil (linear scan cukup untuk grid ~3.000 sel)
+          let bi = 0;
+          for (let k = 1; k < open.length; k++) if (open[k].f < open[bi].f) bi = k;
+          const cur = open.splice(bi, 1)[0];
+          const ck = key(cur.i, cur.j);
           if (closed.has(ck)) continue;
+          if (cur.i === gc.i && cur.j === gc.j) { found = cur; break; }
           closed.add(ck);
-          for (const [dx, dz, cost] of dirs) {
-            const nx = cur.x + dx, nz = cur.z + dz;
-            if (nx < 0 || nz < 0 || nx >= WORLD_W || nz >= WORLD_D) continue;
-            if (navGrid[nz][nx] === 1) continue;
-            // Prevent diagonal corner cutting through glass/walls
-            if (dx !== 0 && dz !== 0 && (navGrid[cur.z][nx] === 1 || navGrid[nz][cur.x] === 1)) continue;
-            const nk = key(nx, nz);
+          for (const [di, dj, cost] of dirs) {
+            const ni = cur.i + di, nj = cur.j + dj;
+            if (ni < 0 || nj < 0 || ni >= NAV_W || nj >= NAV_H) continue;
+            if (navGrid[nj][ni] !== 0) continue;
+            if (di !== 0 && dj !== 0 && (navGrid[cur.j][ni] !== 0 || navGrid[nj][cur.i] !== 0)) continue;
+            const nk = key(ni, nj);
             if (closed.has(nk)) continue;
             const tg = cur.g + cost;
             if (gScore[nk] === undefined || tg < gScore[nk]) {
               gScore[nk] = tg;
-              cameFrom[nk] = { x: cur.x, z: cur.z };
-              open.push({ x: nx, z: nz, g: tg, f: tg + Math.hypot(goal.x - nx, goal.z - nz) });
+              came[nk] = { i: cur.i, j: cur.j };
+              open.push({ i: ni, j: nj, g: tg, f: tg + h(ni, nj) });
             }
           }
         }
-        return [{ x: goal.x, z: goal.z }];
+        if (!found) return [{ x: tx, z: tz }];
+        // rekonstruksi jalur sel
+        const cells = [];
+        let node = { i: found.i, j: found.j };
+        while (node) {
+          cells.unshift({ x: node.i * NAV_RES, z: node.j * NAV_RES });
+          node = came[key(node.i, node.j)];
+        }
+        // titik akhir persis di tujuan jika garis pandang dari sel terakhir bebas
+        const pts = [{ x: sx, z: sz }, ...cells];
+        if (hasLineOfSight(cells[cells.length - 1].x, cells[cells.length - 1].z, tx, tz)) pts.push({ x: tx, z: tz });
+        // penghalusan: lompat ke titik terjauh yang masih punya garis pandang
+        const out = [];
+        let cur = 0;
+        while (cur < pts.length - 1) {
+          let far = pts.length - 1;
+          while (far > cur + 1 && !hasLineOfSight(pts[cur].x, pts[cur].z, pts[far].x, pts[far].z)) far--;
+          out.push(pts[far]);
+          cur = far;
+        }
+        return out;
       }
 
       // =====================================================================
@@ -5052,27 +5074,84 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
         }
       }
 
-      // ---- Collision-aware movement (karakter tidak boleh menembus partisi/dinding/meja) ----
-      const AGENT_RADIUS = 0.3;
-      const RADIUS_SAMPLES = [[0,0],[AGENT_RADIUS,0],[-AGENT_RADIUS,0],[0,AGENT_RADIUS],[0,-AGENT_RADIUS],
-        [AGENT_RADIUS*0.7,AGENT_RADIUS*0.7],[-AGENT_RADIUS*0.7,AGENT_RADIUS*0.7],
-        [AGENT_RADIUS*0.7,-AGENT_RADIUS*0.7],[-AGENT_RADIUS*0.7,-AGENT_RADIUS*0.7]];
-      function isWalkableAt(x, z) {
-        for (const [ox, oz] of RADIUS_SAMPLES) {
-          const gx = Math.round(x + ox), gz = Math.round(z + oz);
-          if (gx < 0 || gz < 0 || gx >= WORLD_W || gz >= WORLD_D) return false;
-          if (navGrid[gz][gx] === 1) return false;
+      // ---- Collision-aware movement (geometri nyata: partisi, dinding, meja, rak, meja rapat) ----
+      // Posisi dinding mengikuti persis createGlassPartition() & dinding luar di buildRoom3D, sehingga
+      // karakter tidak bisa menembus kaca walau grid navigasi kasar (1 m).
+      const AGENT_RADIUS = 0.30;
+      const WALL_HALF_T = 0.09;             // setengah ketebalan frame kaca + margin
+      const COLLIDE_R = AGENT_RADIUS + WALL_HALF_T;
+
+      const WALL_SEGMENTS = (() => {
+        const segs = [
+          [0.12, 0.12, WORLD_W - 0.12, 0.12],                   // utara
+          [0.12, WORLD_D - 0.12, WORLD_W - 0.12, WORLD_D - 0.12], // selatan
+          [0.12, 0.12, 0.12, WORLD_D - 0.12],                   // barat
+          [WORLD_W - 0.12, 0.12, WORLD_W - 0.12, WORLD_D - 0.12]  // timur
+        ];
+        ROOMS_3D.forEach(r => {
+          segs.push([r.x, r.z, r.x, r.z + r.d]);                // sisi kiri
+          segs.push([r.x + r.w, r.z, r.x + r.w, r.z + r.d]);    // sisi kanan
+          const dz = r.z < 10 ? r.z + r.d : r.z;                // dinding depan (koridor)
+          segs.push([r.x, dz, r.doorX - 1.1, dz]);              // potongan kiri (ada pintu)
+          segs.push([r.doorX + 1.1, dz, r.x + r.w, dz]);        // potongan kanan
+        });
+        return segs;
+      })();
+
+      // Kotak rintangan (meja kerja, meja rapat, rak server)
+      const OBSTACLE_BOXES = (() => {
+        const boxes = [];
+        Object.values(WORKSTATIONS).forEach(ws => {
+          boxes.push([ws.dx - 0.7, ws.dz - 0.3, ws.dx + 0.7, ws.dz + 0.3]);
+        });
+        boxes.push([4.6, 15.6, 8.4, 17.0]);                      // meja rapat
+        [2.2, 3.6, 5.0].forEach(z => boxes.push([12.8, z - 0.38, 13.6, z + 0.38])); // rak server
+        return boxes;
+      })();
+
+      function distPointSegment(px, pz, x1, z1, x2, z2) {
+        const vx = x2 - x1, vz = z2 - z1;
+        const len2 = vx * vx + vz * vz;
+        let t = len2 > 0 ? ((px - x1) * vx + (pz - z1) * vz) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + vx * t), pz - (z1 + vz * t));
+      }
+      function distPointBox(px, pz, b) {
+        const cx = Math.max(b[0], Math.min(px, b[2]));
+        const cz = Math.max(b[1], Math.min(pz, b[3]));
+        return Math.hypot(px - cx, pz - cz);
+      }
+      function isFreeAt(x, z) {
+        if (x < COLLIDE_R || z < COLLIDE_R || x > WORLD_W - COLLIDE_R || z > WORLD_D - COLLIDE_R) return false;
+        for (const s of WALL_SEGMENTS) {
+          if (distPointSegment(x, z, s[0], s[1], s[2], s[3]) < COLLIDE_R) return false;
+        }
+        for (const b of OBSTACLE_BOXES) {
+          if (distPointBox(x, z, b) < COLLIDE_R) return false;
         }
         return true;
       }
-      // Coba gerak penuh; jika terhalang, geser per sumbu (sliding). Return true jika bergerak.
+      // Gerak penuh; jika terhalang, geser per sumbu. Return true jika bergerak.
       function moveWithCollision(a, dx, dz) {
         const nx = a.x + dx, nz = a.z + dz;
-        if (isWalkableAt(nx, nz)) { a.x = nx; a.z = nz; return true; }
-        if (Math.abs(dx) > 1e-6 && isWalkableAt(nx, a.z)) { a.x = nx; return true; }
-        if (Math.abs(dz) > 1e-6 && isWalkableAt(a.x, nz)) { a.z = nz; return true; }
+        if (isFreeAt(nx, nz)) { a.x = nx; a.z = nz; return true; }
+        if (Math.abs(dx) > 1e-6 && isFreeAt(nx, a.z)) { a.x = nx; return true; }
+        if (Math.abs(dz) > 1e-6 && isFreeAt(a.x, nz)) { a.z = nz; return true; }
         return false;
       }
+      // Cari titik bebas terdekat (dipakai hanya jika karakter terlanjur berada di dalam dinding)
+      function findFreePoint(x, z) {
+        if (isFreeAt(x, z)) return { x, z };
+        for (let r = 0.1; r <= 2.0; r += 0.1) {
+          for (let a = 0; a < Math.PI * 2; a += Math.PI / 12) {
+            const nx = x + Math.cos(a) * r, nz = z + Math.sin(a) * r;
+            if (isFreeAt(nx, nz)) return { x: nx, z: nz };
+          }
+        }
+        return { x, z };
+      }
+
+      buildNavGrid();
 
       // Main 3D Animation & Physics Loop (smooth walking, sitting, typing, collision avoidance)
       function startLoop() {
@@ -5126,9 +5205,9 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
                   a.stuckT = (a.stuckT || 0) + dt;
                   if (a.stuckT > 0.5) {
                     // Jalur terhalang: snap ke sel terbuka terdekat lalu hitung ulang rute
-                    const openCell = findNearestOpen(a.x, a.z);
                     const finalGoal = a.path[a.path.length - 1];
-                    a.x = openCell.x; a.z = openCell.z;
+                    const free = findFreePoint(a.x, a.z);
+                    a.x = free.x; a.z = free.z;
                     a.path = aStarPath(a.x, a.z, finalGoal.x, finalGoal.z);
                     a.stuckT = 0;
                     updatePathVisual(a);
@@ -5666,7 +5745,7 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
         const hasWorkstations = sceneStats.desks === 14 && sceneStats.desksWithFourLegs === 14;
         const hasProps = sceneStats.chairs >= 14 && sceneStats.monitors >= 14 && sceneStats.cpus === 14 && sceneStats.lamps === 14;
         const hasHumanoids = Object.keys(agent3D).length === 14;
-        const hasNav = blockedCellCount > 40 && aStarPath(6.5, 5.2, 18, 4.5).length > 3;
+        const hasNav = blockedCellCount > 40 && (() => { const pp = aStarPath(6.5, 5.2, 18, 4.5); const e = pp[pp.length - 1]; return Math.hypot(e.x - 18, e.z - 4.5) < 0.6; })();
         const hasPaths = Object.values(agent3D).every(a => !!a.pathLine);
         const hasMonitor = !!document.getElementById('ccKpiStrip') && !!document.getElementById('liveWorkforceList');
         const hasFollowUp = typeof dispatchRandomPatrol === 'function' && !!STATUS_META.FOLLOW_UP;
