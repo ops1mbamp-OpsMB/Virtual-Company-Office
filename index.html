@@ -660,6 +660,7 @@
     <button class="tab-btn active" type="button" id="tabBtn3d" onclick="switchTab('tab3d', this)" style="border-color:#0284c7;">🏢 5. Virtual Office 3D (Overview)</button>
     <button class="tab-btn" type="button" id="tabBtnGraph" onclick="switchTab('tabGraph', this)">🔗 6. Workflow Graph & QC Loop</button>
     <button class="tab-btn" type="button" id="tabBtnQA" onclick="switchTab('tabQA', this)">✅ 7. Acceptance Test (15 Cek)</button>
+    <button class="tab-btn" type="button" id="tabBtnData" onclick="switchTab('tabData', this)">📁 8. Data & Foto (Supabase)</button>
   </nav>
 
   <!-- MAIN CONTENT -->
@@ -983,6 +984,52 @@
     </section>
 
     <!-- TAB 5: REALISTIC 3D VIRTUAL OFFICE & COMMAND CENTER -->
+    <section id="tabData" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>📁 DATA & FOTO KARYAWAN (TERSIMPAN DI SUPABASE)</span>
+          <span id="dataKoneksi" class="pill">Belum terhubung</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Memakai koneksi Supabase dari menu <strong>⚙️ Settings Engine</strong>. Tabel <code>karyawan_tugas</code> dan bucket <code>foto-karyawan</code> harus sudah dibuat di proyek Supabase yang sama.
+        </p>
+        <form id="dataForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+          <div><label style="font-size:11px;color:var(--muted);">Nama karyawan / item</label>
+            <input id="dNama" required maxlength="120" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);" /></div>
+          <div><label style="font-size:11px;color:var(--muted);">Divisi</label>
+            <select id="dDivisi" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);">
+              <option>Executive</option><option>IT &amp; Tech</option><option>Creative Studio</option><option>Finance &amp; Audit</option><option>Strategy &amp; Analytics</option><option>PMO &amp; Operations</option>
+            </select></div>
+          <div><label style="font-size:11px;color:var(--muted);">Status</label>
+            <select id="dStatus" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);">
+              <option>Aktif</option><option>Ditinjau</option><option>Selesai</option>
+            </select></div>
+          <div><label style="font-size:11px;color:var(--muted);">Progres (%)</label>
+            <input id="dProgres" type="number" min="0" max="100" value="0" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);" /></div>
+          <div style="grid-column:1/-1"><label style="font-size:11px;color:var(--muted);">Catatan</label>
+            <textarea id="dCatatan" maxlength="500" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text);min-height:54px;"></textarea></div>
+          <div style="grid-column:1/-1"><label style="font-size:11px;color:var(--muted);">Foto (opsional, maks. 5 MB)</label>
+            <input id="dFoto" type="file" accept="image/*" style="width:100%;color:var(--text);" /></div>
+          <div style="grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" id="dSubmit">💾 Simpan ke Database</button>
+            <button type="button" class="btn" id="dRefresh">⟳ Muat ulang</button>
+            <span id="dMsg" style="font-size:12px;"></span>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>DAFTAR DATA <span id="dJumlah" style="color:var(--muted);font-weight:400;"></span></span></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr style="color:var(--cyan);text-align:left;">
+              <th style="padding:8px;">Foto</th><th style="padding:8px;">Nama</th><th style="padding:8px;">Divisi</th><th style="padding:8px;">Status</th><th style="padding:8px;">Progres</th><th style="padding:8px;">Catatan</th><th style="padding:8px;">Aksi</th>
+            </tr></thead>
+            <tbody id="dTbody"><tr><td colspan="7" style="padding:14px;text-align:center;color:var(--muted);">Buka tab ini setelah koneksi Supabase diuji di Settings Engine.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="tab3d" class="tab-panel active">
       <!-- SIMPLIFIED COMMAND CENTER KPI STRIP (Section 12) -->
       <div class="cc-kpi-strip" id="ccKpiStrip">
@@ -5844,5 +5891,137 @@ Gunakan 4 sampai 6 adegan, nilai mood pilih dari: night, desert, dawn, gold, tec
     })();
   </script>
 
+<script>
+// === MODUL DATA & FOTO: memakai koneksi Supabase dari Settings Engine (window.ENGINE_CONFIG) ===
+(function () {
+  const TABLE = 'karyawan_tugas';
+  const BUCKET = 'foto-karyawan';
+  const $d = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const setMsg = (t, ok) => { const el = $d('dMsg'); el.textContent = t; el.style.color = ok === true ? '#34d399' : ok === false ? '#f87171' : 'var(--muted)'; };
+  const setKoneksi = (t, ok) => { const el = $d('dataKoneksi'); el.textContent = t; el.style.color = ok ? '#34d399' : '#f87171'; el.style.borderColor = ok ? '#10b981' : '#ef4444'; };
+
+  function cfg() {
+    const c = window.ENGINE_CONFIG || {};
+    if (!c.supabaseUrl || !c.supabaseKey) return null;
+    return { url: String(c.supabaseUrl).replace(/\/+$/, ''), key: c.supabaseKey };
+  }
+  function hdr(c, extra) { return Object.assign({ apikey: c.key, Authorization: 'Bearer ' + c.key }, extra || {}); }
+
+  async function muat() {
+    const c = cfg();
+    if (!c) {
+      setKoneksi('Belum terhubung', false);
+      $d('dTbody').innerHTML = '<tr><td colspan="7" style="padding:14px;text-align:center;color:var(--muted);">Isi URL & kunci Supabase di ⚙️ Settings Engine, lalu klik Test Koneksi.</td></tr>';
+      return;
+    }
+    try {
+      const res = await fetch(c.url + '/rest/v1/' + TABLE + '?select=*&order=created_at.desc', { headers: hdr(c) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const rows = await res.json();
+      setKoneksi('Terhubung', true);
+      $d('dJumlah').textContent = '(' + rows.length + ' data)';
+      if (!rows.length) {
+        $d('dTbody').innerHTML = '<tr><td colspan="7" style="padding:14px;text-align:center;color:var(--muted);">Belum ada data. Tambahkan dari form di atas.</td></tr>';
+        return;
+      }
+      $d('dTbody').innerHTML = rows.map(r => {
+        const foto = r.foto_url ? '<img src="' + esc(r.foto_url) + '" alt="foto" style="width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--border-light);" />' : '—';
+        const aktif = String(r.status || '').toLowerCase() === 'aktif';
+        return '<tr style="border-top:1px solid var(--border);">' +
+          '<td style="padding:8px;">' + foto + '</td>' +
+          '<td style="padding:8px;"><strong>' + esc(r.nama) + '</strong></td>' +
+          '<td style="padding:8px;">' + esc(r.divisi) + '</td>' +
+          '<td style="padding:8px;"><span style="font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid ' + (aktif ? '#10b981;color:#34d399' : '#f59e0b;color:#fbbf24') + ';">' + esc(r.status) + '</span></td>' +
+          '<td style="padding:8px;">' + esc(r.progres) + '%</td>' +
+          '<td style="padding:8px;">' + esc(r.catatan) + '</td>' +
+          '<td style="padding:8px;"><button type="button" class="btn btn-sm" style="background:#dc2626;border-color:#ef4444;color:#fff;" data-del="' + esc(r.id) + '">Hapus</button></td>' +
+          '</tr>';
+      }).join('');
+    } catch (e) {
+      setKoneksi('Gagal terhubung', false);
+      $d('dTbody').innerHTML = '<tr><td colspan="7" style="padding:14px;text-align:center;color:#f87171;">Gagal memuat data: ' + esc(e.message) + '</td></tr>';
+    }
+  }
+
+  async function uploadFoto(c, file) {
+    const aman = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = Date.now() + '_' + aman;
+    const res = await fetch(c.url + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(path), {
+      method: 'POST',
+      headers: hdr(c, { 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }),
+      body: file
+    });
+    if (!res.ok) {
+      const t = await res.text().catch(() => '');
+      throw new Error('Upload foto gagal (HTTP ' + res.status + ') ' + t.slice(0, 120));
+    }
+    return c.url + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(path);
+  }
+
+  $d('dataForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const c = cfg();
+    if (!c) { setMsg('Isi koneksi Supabase di ⚙️ Settings Engine dulu.', false); return; }
+    const file = $d('dFoto').files[0];
+    if (file && file.size > 5 * 1024 * 1024) { setMsg('Foto terlalu besar (maks. 5 MB).', false); return; }
+    const btn = $d('dSubmit');
+    btn.disabled = true;
+    setMsg('Menyimpan…', null);
+    try {
+      const fotoUrl = file ? await uploadFoto(c, file) : null;
+      const body = {
+        nama: $d('dNama').value.trim(),
+        divisi: $d('dDivisi').value,
+        status: $d('dStatus').value,
+        progres: Math.max(0, Math.min(100, parseInt($d('dProgres').value, 10) || 0)),
+        catatan: $d('dCatatan').value.trim(),
+        foto_url: fotoUrl
+      };
+      const res = await fetch(c.url + '/rest/v1/' + TABLE, {
+        method: 'POST',
+        headers: hdr(c, { 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const t = await res.text().catch(() => '');
+        throw new Error('Simpan gagal (HTTP ' + res.status + ') ' + t.slice(0, 160));
+      }
+      setMsg('Data berhasil disimpan.', true);
+      $d('dataForm').reset();
+      $d('dProgres').value = 0;
+      muat();
+    } catch (err) {
+      setMsg(err.message, false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $d('dRefresh').addEventListener('click', muat);
+
+  $d('dTbody').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-del]');
+    if (!b) return;
+    const c = cfg();
+    if (!c) return;
+    if (!confirm('Hapus data ini dari database?')) return;
+    try {
+      const res = await fetch(c.url + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(b.dataset.del), { method: 'DELETE', headers: hdr(c) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      muat();
+    } catch (err) {
+      alert('Gagal menghapus: ' + err.message);
+    }
+  });
+
+  // Muat data otomatis saat tab Data & Foto dibuka
+  const prevSwitch = window.switchTab;
+  window.switchTab = function (id, btn) {
+    if (typeof prevSwitch === 'function') prevSwitch(id, btn);
+    if (id === 'tabData') muat();
+  };
+})();
+</script>
 </body>
 </html>
